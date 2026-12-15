@@ -140,6 +140,11 @@ input.name:focus{border-color:var(--blue)}
 @keyframes inflate{0%{transform:translateX(-50%) scale(1)}30%{transform:translateX(-50%) scale(1.25) rotate(-4deg)}60%{transform:translateX(-50%) scale(1.5) rotate(4deg)}100%{transform:translateX(-50%) scale(1.85) rotate(-3deg)}}
 .bignum.popped{opacity:0;transform:translateX(-50%) scale(2.6)!important;transition:transform .15s,opacity .15s}
 .pusher{position:absolute;bottom:calc(86px + env(safe-area-inset-bottom));left:-70vw;height:40vh;max-height:380px;transition:left 1.3s cubic-bezier(.5,0,.5,1);filter:drop-shadow(0 14px 20px #000a)}
+.tap{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;margin-left:-110px;width:220px;text-align:center;color:#1d1b26;background:#ffd60a;border-radius:999px;padding:10px 0;font-weight:700;font-size:18px;z-index:4;animation:tp 1.2s ease-in-out infinite;pointer-events:none}
+.tap[hidden]{display:none}
+@keyframes tp{50%{opacity:.6;transform:translateY(-5px)}}
+.zsvg{position:absolute;top:27%;left:50%;width:min(50vw,250px);transform:translateX(-50%);overflow:visible;pointer-events:none}
+.tool{position:absolute;width:86px;height:86px;left:0;top:0;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 8px #0007)}
 .ov .btn{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;opacity:0;transition:opacity .4s}
 .ov .btn.show{opacity:1}
 .ov .bub2{position:absolute;top:calc(70px + env(safe-area-inset-top));inset-inline:16px;max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:12px 16px;font-weight:700;font-size:17px;text-align:center;opacity:0;transform:translateY(-10px);transition:.3s;box-shadow:0 10px 30px #0006}
@@ -181,7 +186,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const P=n=>"img/"+n+".webp", E=n=>"e/"+n+".webp";
 const POSES=["wave","cross","think","thumb","point","chest","peace","heart","finger","stop","phone","explain","computer","sofa","desk","yawn","relax","coffee"];
-const EMO=["horse","tropical_fish","cat","shark","two_hump_camel","racing_car","cow","snail","cockroach","candy","red_apple","key","watch","glasses","party_popper","mobile_phone","clown_face","face_with_tears_of_joy","rolling_on_the_floor_laughing","ewe","elephant","thong_sandal"];
+const EMO=["pencil","pin","horse","tropical_fish","cat","shark","two_hump_camel","racing_car","cow","snail","cockroach","candy","red_apple","key","watch","glasses","party_popper","mobile_phone","clown_face","face_with_tears_of_joy","rolling_on_the_floor_laughing","ewe","elephant","thong_sandal"];
 [...POSES.map(P),...EMO.map(E)].forEach(s=>{const i=new Image();i.src=s});
 
 let ac=null,muted=store.get("dg_mute",false);
@@ -213,8 +218,10 @@ function pose(p,fx="idle"){
   host.querySelector(".zzz")?.remove();
   if(p==="desk"||p==="sofa"){const z=document.createElement("span");z.className="zzz";z.textContent="Zz";host.querySelector(".who").appendChild(z)}
 }
-function say(text,p,fx,ms){
-  if(ms===undefined)ms=Math.max(4500,Array.from(text).length*85);else if(ms)ms=Math.max(ms,Array.from(text).length*75);
+let sayAt=0;
+document.addEventListener("pointerdown",()=>{if(hb.classList.contains("on")&&Date.now()-sayAt>700)hb.classList.remove("on")},true);
+function say(text,p,fx){
+  const ms=0;sayAt=Date.now();
   host.hidden=false;if(p)pose(p,fx||"hop");
   clearTimeout(sayT);clearInterval(typeT);
   hb.textContent="";hb.classList.add("on");
@@ -373,23 +380,54 @@ function react(){
 async function duelWin(mode){
   hush();host.hidden=true;G.score++;
   const ov=document.createElement("div");ov.className="ov";
-  ov.innerHTML=`<div class="cap" id="oc">${fill("{فزت|فزتي}! نقطة لك 🎉")}</div><div class="bignum" id="n1">1</div><img class="pusher" id="pu" src="${P(mode==="push"?"cross":"finger")}" alt="عمو سلمان"><div class="bub2" id="b2"></div><button class="btn main" id="ok">${fill("طيب… {بكمّل|بكمّل} 😶")}</button>`;
+  ov.innerHTML=`<div class="cap" id="oc">${fill("{فزت|فزتي}! نقطة لك 🎉")}</div><div class="bignum" id="n1">1</div><img class="pusher" id="pu" src="${P(mode==="push"?"cross":"finger")}" alt="عمو سلمان"><div class="bub2" id="b2"></div><div class="tap" id="tp" hidden>👆 اضغط على الشاشة</div><button class="btn main" id="ok"></button>`;
   document.body.appendChild(ov);
-  const n1=ov.querySelector("#n1"),pu=ov.querySelector("#pu"),cap=ov.querySelector("#oc"),b2=ov.querySelector("#b2");
-  await sleep(100);n1.classList.add("in");SFX.good();confetti();await sleep(2500);
-  pu.style.left="4vw";SFX.whoosh();await sleep(500);
+  const n1=ov.querySelector("#n1"),pu=ov.querySelector("#pu"),cap=ov.querySelector("#oc"),b2=ov.querySelector("#b2"),tp=ov.querySelector("#tp");
+  const waitTap=()=>new Promise(r=>{tp.hidden=false;const h=()=>{ov.removeEventListener("pointerdown",h);tp.hidden=true;r()};setTimeout(()=>ov.addEventListener("pointerdown",h),500)});
+  const talk=t=>{b2.textContent=t;b2.style.opacity=1;b2.style.transform="none"};
+  const shut=()=>{b2.style.opacity=0;b2.style.transform=""};
+  const hand=()=>{const r=pu.getBoundingClientRect();return{x:r.left+r.width*.88,y:r.top+r.height*.28}};
+  const tool=(name)=>{const t=document.createElement("img");t.className="tool";t.src=E(name);t.alt="";ov.appendChild(t);return t};
+  const place=(t,x,y,ms=0)=>{t.style.transition=ms?`transform ${ms}ms cubic-bezier(.5,0,.3,1)`:"none";t.style.transform=`translate(${x-8}px,${y-78}px)`};
+  await sleep(100);n1.classList.add("in");SFX.good();confetti();await sleep(900);
+  await waitTap();
+  pu.style.left="4vw";SFX.whoosh();await sleep(1300);
   cap.textContent=fill(mode==="push"?"لحظة لحظة… 🤚":"ترا {فزت|فزتي} بالحظ… 🎈");
-  b2.textContent=fill("ترا {فزت|فزتي} بالحظ و{أنت ما تعرف تلعب|أنتِ ما تعرفين تلعبين}! وأنا ما قلت لك {لا تتحداني|لا تتحديني}؟ بس {أنت ما تفهم|أنتِ ما تفهمين}. ايش {استفدت|استفدتي} الحين؟");b2.style.opacity=1;b2.style.transform="none";
-  await sleep(Math.max(6500,Array.from(b2.textContent).length*95));b2.style.opacity=0;
-  if(mode==="push"){pu.src=P("point");pu.style.left="34vw";await sleep(700);n1.classList.add("out");SFX.boing();buzz(200);cap.textContent="🚮 برّا!";await sleep(900)}
-  else{n1.classList.add("inflate");cap.textContent="🎈 النقطة تنفخ…";await sleep(1500);pu.src=P("point");n1.classList.remove("inflate");n1.classList.add("popped");tone("sawtooth",900,60,.25,.25);buzz(250);burst(["face_with_tears_of_joy"],6);await sleep(500)}
+  talk(fill("ترا {فزت|فزتي} بالحظ و{أنت ما تعرف تلعب|أنتِ ما تعرفين تلعبين}! وأنا ما قلت لك {لا تتحداني|لا تتحديني}؟ بس {أنت ما تفهم|أنتِ ما تفهمين}. ايش {استفدت|استفدتي} الحين؟"));
+  await waitTap();shut();
+  if(mode==="push"){
+    cap.textContent="🚮 برّا!";pu.src=P("point");pu.style.left="30vw";await sleep(900);
+    n1.classList.add("out");SFX.boing();buzz(200);await sleep(1000);
+    pu.style.left="4vw";await sleep(900);
+  }else{
+    cap.textContent="🎈 النقطة تنتفخ…";n1.classList.add("inflate");await sleep(1200);
+    const pin=tool("pin");const h=hand();place(pin,h.x,h.y);await sleep(50);
+    const nr=n1.getBoundingClientRect();place(pin,nr.left+nr.width/2,nr.top+nr.height/2,650);await sleep(700);
+    n1.classList.remove("inflate");n1.classList.add("popped");tone("sawtooth",900,60,.25,.25);buzz(250);burst(["face_with_tears_of_joy"],6);
+    await sleep(300);pin.remove();await sleep(500);
+  }
+  /* سلمان يكتب الصفر بنفسه */
+  cap.textContent="✏️ عمو سلمان يعدّل النتيجة…";pu.src=P("point");pu.classList.remove("laugh");
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 200 250");svg.setAttribute("class","zsvg");
+  const el=document.createElementNS(NS,"ellipse");el.setAttribute("cx","100");el.setAttribute("cy","125");el.setAttribute("rx","68");el.setAttribute("ry","98");
+  el.setAttribute("fill","none");el.setAttribute("stroke","#ef233c");el.setAttribute("stroke-width","30");el.setAttribute("stroke-linecap","round");
+  svg.appendChild(el);ov.appendChild(svg);
+  const L=el.getTotalLength?el.getTotalLength():520;el.style.strokeDasharray=L;el.style.strokeDashoffset=L;
+  const pen=tool("pencil");const h0=hand();place(pen,h0.x,h0.y);await sleep(60);
+  const sr=svg.getBoundingClientRect(),sc=sr.width/200;
+  const pt=a=>({x:sr.left+(100+68*Math.sin(a))*sc,y:sr.top+(125-98*Math.cos(a))*sc});
+  const p0=pt(0);place(pen,p0.x,p0.y,700);SFX.whoosh();await sleep(750);
+  await new Promise(res=>{const t0=performance.now(),D=1500;let last=0;
+    const f=now=>{const k=Math.min(1,(now-t0)/D),a=-k*Math.PI*2,p=pt(a);place(pen,p.x,p.y);el.style.strokeDashoffset=L*(1-k);
+      if(now-last>110){last=now;tone("triangle",300+Math.random()*120,0,.05,.05)}
+      if(k<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
   G.score--;
-  const n0=document.createElement("div");n0.className="bignum zero";n0.textContent="0";ov.appendChild(n0);await sleep(60);n0.classList.add("in");SFX.bad();
+  const hb2=hand();place(pen,hb2.x,hb2.y,600);await sleep(650);pen.remove();
   pu.src=P(mode==="push"?"thumb":"peace");pu.classList.add("laugh");SFX.laugh();burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing","clown_face"],12);
-  cap.textContent="صفر كبير 😂";
-  b2.textContent=fill(mode==="push"?"ما قلت لك {لا تتحداني|لا تتحديني}؟ ايش {استفدت|استفدتي} الحين؟ يلا {كمّل لعبك وأنت ساكت|كمّلي لعبك وأنتِ ساكتة} 🤫":"فرقعتها 🎈💥 قلت لك {لا تتحداني|لا تتحديني}. ايش {استفدت|استفدتي}؟ يلا {روح شوف نتيجتك وأنت ساكت|روحي شوفي نتيجتك وأنتِ ساكتة} 🤫");b2.style.opacity=1;b2.style.transform="none";
-  raise(5,3);
-  await sleep(2500);const ok=ov.querySelector("#ok");ok.textContent=mode==="push"?fill("طيب… بكمّل وأنا {ساكت|ساكتة} 😶"):"طيب… 😶";ok.classList.add("show");
+  cap.textContent="صفر كبير 😂";raise(5,3);
+  talk(fill(mode==="push"?"ما قلت لك {لا تتحداني|لا تتحديني}؟ ايش {استفدت|استفدتي} الحين؟ يلا {كمّل لعبك وأنت ساكت|كمّلي لعبك وأنتِ ساكتة} 🤫":"فرقعتها 🎈💥 وكتبت لك صفر بيدي. قلت لك {لا تتحداني|لا تتحديني}! ايش {استفدت|استفدتي}؟ يلا {روح شوف نتيجتك وأنت ساكت|روحي شوفي نتيجتك وأنتِ ساكتة} 🤫"));
+  await sleep(1500);const ok=ov.querySelector("#ok");ok.textContent=mode==="push"?fill("طيب… بكمّل وأنا {ساكت|ساكتة} 😶"):"طيب… 😶";ok.classList.add("show");
   ok.onclick=()=>{ov.remove();host.hidden=false;G.i++;run()};
 }
 const S={
