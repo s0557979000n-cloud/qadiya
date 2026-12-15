@@ -213,7 +213,8 @@ function pose(p,fx="idle"){
   host.querySelector(".zzz")?.remove();
   if(p==="desk"||p==="sofa"){const z=document.createElement("span");z.className="zzz";z.textContent="Zz";host.querySelector(".who").appendChild(z)}
 }
-function say(text,p,fx,ms=3800){
+function say(text,p,fx,ms){
+  if(ms===undefined)ms=Math.max(4500,Array.from(text).length*85);
   host.hidden=false;if(p)pose(p,fx||"hop");
   clearTimeout(sayT);clearInterval(typeT);
   hb.textContent="";hb.classList.add("on");
@@ -375,11 +376,11 @@ async function duelWin(mode){
   ov.innerHTML=`<div class="cap" id="oc">${fill("{فزت|فزتي}! نقطة لك 🎉")}</div><div class="bignum" id="n1">1</div><img class="pusher" id="pu" src="${P(mode==="push"?"cross":"finger")}" alt="عمو سلمان"><div class="bub2" id="b2"></div><button class="btn main" id="ok">${fill("طيب… {بكمّل|بكمّل} 😶")}</button>`;
   document.body.appendChild(ov);
   const n1=ov.querySelector("#n1"),pu=ov.querySelector("#pu"),cap=ov.querySelector("#oc"),b2=ov.querySelector("#b2");
-  await sleep(100);n1.classList.add("in");SFX.good();confetti();await sleep(1500);
+  await sleep(100);n1.classList.add("in");SFX.good();confetti();await sleep(2500);
   pu.style.left="4vw";SFX.whoosh();await sleep(500);
   cap.textContent=fill(mode==="push"?"لحظة لحظة… 🤚":"ترا {فزت|فزتي} بالحظ… 🎈");
   b2.textContent=fill("ترا {فزت|فزتي} بالحظ و{أنت ما تعرف تلعب|أنتِ ما تعرفين تلعبين}! وأنا ما قلت لك {لا تتحداني|لا تتحديني}؟ بس {أنت ما تفهم|أنتِ ما تفهمين}. ايش {استفدت|استفدتي} الحين؟");b2.style.opacity=1;b2.style.transform="none";
-  await sleep(3200);b2.style.opacity=0;
+  await sleep(Math.max(6500,Array.from(b2.textContent).length*95));b2.style.opacity=0;
   if(mode==="push"){pu.src=P("point");pu.style.left="34vw";await sleep(700);n1.classList.add("out");SFX.boing();buzz(200);cap.textContent="🚮 برّا!";await sleep(900)}
   else{n1.classList.add("inflate");cap.textContent="🎈 النقطة تنفخ…";await sleep(1500);pu.src=P("point");n1.classList.remove("inflate");n1.classList.add("popped");tone("sawtooth",900,60,.25,.25);buzz(250);burst(["face_with_tears_of_joy"],6);await sleep(500)}
   G.score--;
@@ -388,7 +389,7 @@ async function duelWin(mode){
   cap.textContent="صفر كبير 😂";
   b2.textContent=fill(mode==="push"?"ما قلت لك {لا تتحداني|لا تتحديني}؟ ايش {استفدت|استفدتي} الحين؟ يلا {كمّل لعبك وأنت ساكت|كمّلي لعبك وأنتِ ساكتة} 🤫":"فرقعتها 🎈💥 قلت لك {لا تتحداني|لا تتحديني}. ايش {استفدت|استفدتي}؟ يلا {روح شوف نتيجتك وأنت ساكت|روحي شوفي نتيجتك وأنتِ ساكتة} 🤫");b2.style.opacity=1;b2.style.transform="none";
   raise(5,3);
-  await sleep(1400);const ok=ov.querySelector("#ok");ok.textContent=mode==="push"?fill("طيب… بكمّل وأنا {ساكت|ساكتة} 😶"):"طيب… 😶";ok.classList.add("show");
+  await sleep(2500);const ok=ov.querySelector("#ok");ok.textContent=mode==="push"?fill("طيب… بكمّل وأنا {ساكت|ساكتة} 😶"):"طيب… 😶";ok.classList.add("show");
   ok.onclick=()=>{ov.remove();host.hidden=false;G.i++;run()};
 }
 const S={
