@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>ارفع ضغطك مع عمو سلمان</title>
-<meta name="description" content="عمو سلمان يتحداك في 30 مرحلة خبيثة: صور نصها مخفي، زر يهرب، أكواب، ألوان كذابة، وصرصور ما ينمسك. شارك نتيجتك وتحدى أهلك وأصحابك.">
+<title>تحدي الذكاء مع عمو سلمان</title>
+<meta name="description" content="اختبار ذكاء وسرعة بديهة من 30 سؤال مع عمو سلمان. جرّب نفسك وشارك نتيجتك مع أهلك وأصحابك.">
 <meta name="theme-color" content="#ffb703">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
@@ -23,6 +23,7 @@ img{-webkit-user-drag:none;user-select:none}
 <style>
 header{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#ffffffd9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 14px #0002}
 header .t{font-family:Lalezar;font-size:21px;color:var(--red);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp[hidden]{display:none}
 .bp{font-weight:700;font-size:14px;background:var(--red);color:#fff;border-radius:999px;padding:5px 10px;direction:ltr;display:flex;gap:4px;align-items:center}
 .ib{height:40px;min-width:40px;border:0;border-radius:12px;background:#f1f1f5;font-size:15px;font-weight:700;cursor:pointer;padding:0 10px}
 .ib.save{background:#e8f0ff;color:var(--blue)}
@@ -129,8 +130,43 @@ input.name:focus{border-color:var(--blue)}
 .mem{position:relative;border-radius:22px;aspect-ratio:3/2;overflow:hidden}
 .mem img{position:absolute;width:22%}
 .lie .btn{text-align:right;font-size:17px}
+.ov{position:fixed;inset:0;z-index:9;background:radial-gradient(circle at 50% 40%,#3a2d5c,#16121f);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ov .cap{position:absolute;top:calc(20px + env(safe-area-inset-top));inset-inline:16px;text-align:center;color:#fff;font-family:Lalezar;font-size:28px;line-height:1.3}
+.bignum{position:absolute;top:27%;left:50%;font-family:Lalezar;font-size:min(50vw,250px);line-height:1;color:#ffd60a;text-shadow:0 10px 0 #b8860b,0 24px 50px #000a;transform:translateX(-50%) scale(0);transition:transform .9s cubic-bezier(.6,-0.3,.4,1.3),opacity .4s}
+.bignum.in{transform:translateX(-50%) scale(1)}
+.bignum.out{transform:translateX(120vw) rotate(70deg) scale(.8)}
+.bignum.zero{color:#ef233c;text-shadow:0 10px 0 #7a0e1f,0 24px 50px #000a}
+.bignum.inflate{animation:inflate 1.6s ease-in forwards}
+@keyframes inflate{0%{transform:translateX(-50%) scale(1)}30%{transform:translateX(-50%) scale(1.25) rotate(-4deg)}60%{transform:translateX(-50%) scale(1.5) rotate(4deg)}100%{transform:translateX(-50%) scale(1.85) rotate(-3deg)}}
+.bignum.popped{opacity:0;transform:translateX(-50%) scale(2.6)!important;transition:transform .15s,opacity .15s}
+.pusher{position:absolute;bottom:calc(86px + env(safe-area-inset-bottom));left:-70vw;height:40vh;max-height:380px;transition:left 1.3s cubic-bezier(.5,0,.5,1);filter:drop-shadow(0 14px 20px #000a)}
+.ov .btn{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;opacity:0;transition:opacity .4s}
+.ov .btn.show{opacity:1}
+.ov .bub2{position:absolute;top:calc(70px + env(safe-area-inset-top));inset-inline:16px;max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:12px 16px;font-weight:700;font-size:17px;text-align:center;opacity:0;transform:translateY(-10px);transition:.3s;box-shadow:0 10px 30px #0006}
+.duel{display:flex;justify-content:space-around;align-items:center;margin:8px 0}
+.duel .h{font-size:76px;line-height:1;display:inline-block}
+.duel .h.shk{animation:fist .3s ease-in-out 3}
+@keyframes fist{50%{transform:translateY(-18px) rotate(-10deg)}}
+.duel small{display:block;text-align:center;font-weight:700;color:#666}
+.board{display:flex;justify-content:center;gap:16px;font-family:Lalezar;font-size:26px}
+.board b{color:var(--red)}
+.rps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rps .btn{margin:0;font-size:40px;min-height:96px;line-height:1.1}
+.rps .btn small{display:block;font-size:15px}
+.react{width:220px;height:220px;border-radius:50%;margin:10px auto;border:0;display:flex;align-items:center;justify-content:center;font-family:Lalezar;font-size:34px;color:#fff;cursor:pointer;background:#ef233c;box-shadow:0 10px 0 #7a0e1f;touch-action:none}
+.react.go{background:#16a34a;box-shadow:0 10px 0 #0e6b31}
+.react.idle{background:#2479ff;box-shadow:0 10px 0 #1450b8}
+.stars{display:flex;justify-content:center;gap:6px;direction:ltr;flex-wrap:wrap}
+.stars button{font-size:44px;background:none;border:0;cursor:pointer;filter:grayscale(1) opacity(.35);transition:transform .2s,filter .2s;padding:2px}
+.stars button.on{filter:none;transform:scale(1.15)}
+.stars .crown{font-size:54px}
+.rate .btn.x{text-decoration:line-through;opacity:.4}
+.rate .btn.best{background:linear-gradient(90deg,#ffd60a,#ff9f1c);box-shadow:0 5px 0 #b8860b;animation:pop .4s}
+.gsel{display:flex;gap:10px;margin:6px 0}
+.gsel button{flex:1;min-height:54px;border-radius:16px;border:3px solid #eee;background:#fff;font-weight:700;font-size:18px;cursor:pointer}
+.gsel button.on{border-color:var(--blue);background:#e8f0ff}
 </style>
-<header><span class="t" id="ttl">ارفع ضغطك 😤</span><span class="bp" id="bp">🩺 <b id="bpv">120/80</b></span><button class="ib save" id="sv" hidden>💾 احفظ</button><button class="ib" id="snd" aria-label="الصوت">🔊</button></header>
+<header><span class="t" id="ttl">تحدي الذكاء 🧠</span><span class="bp" id="bp" hidden>🩺 <b id="bpv">120/80</b></span><button class="ib save" id="sv" hidden>💾 احفظ</button><button class="ib" id="snd" aria-label="الصوت">🔊</button></header>
 <div class="prog"><i id="pg" style="width:0"></i></div>
 <main id="app"><div class="hero"><h1>ارفع ضغطك</h1><p>جاري التحميل…</p></div></main>
 <div id="host" hidden><div class="who"><img id="hi" alt="عمو سلمان"><span class="tag">عمو سلمان</span></div><div class="bub" id="hb"></div></div>
@@ -199,17 +235,17 @@ function confetti(){
   for(let i=0;i<46;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.top="-20px";d.style.background=rnd(C);d.style.setProperty("--dx",(Math.random()*120-60)+"px");d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 }
 
-let NAME=store.get("dg_name","");
+let NAME=store.get("dg_name","");let FEM=store.get("dg_fem",false);
 let G={i:0,score:0,max:0,sys:120,dia:80,saves:0};
 let prevSaves=store.get("dg_saves_total",0),visits=store.get("dg_visits",0);
 const setBP=()=>{$("#bpv").textContent=G.sys+"/"+G.dia};
-const raise=(s,d)=>{G.sys=Math.min(230,G.sys+s);G.dia=Math.min(140,G.dia+d);setBP();const b=$("#bp");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")};
+const raise=(s,d)=>{$("#bp").hidden=false;G.sys=Math.min(230,G.sys+s);G.dia=Math.min(140,G.dia+d);setBP();const b=$("#bp");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")};
 const N=()=>esc(NAME||"يا بطل");
-const fill=s=>s.replace(/\{n\}/g,N());
+const fill=s=>s.replace(/\{([^{}|]*)\|([^{}]*)\}/g,(m,a,b)=>FEM?b:a).replace(/\{n\}/g,N());
 
-const BURN=["{n}… أنت متأكد إنك خلصت الابتدائي؟ 🎒","يا {n} الإجابة كانت تصيح عليك وأنت مسوي نفسك ما تسمع 📢","ما شاء الله يا {n}، غلطة نظيفة بدون أي تدخل من العقل 🧼","حتى البلوتوث حقك أسرع منك يا {n} 📶","عطني جوالك يا {n} أجاوب عنك، أريح لنا كلنا 📱","{n}، مخك على وضع الطيران؟ ✈️","لو الغلط بطولة كان رفعت الكأس يا {n} 🏆","هذي الإجابة نحطها في المتحف ونكتب تحتها: صنع {n} 🖼️","أبشرك يا {n}، أنت الأول… من تحت 📉","شكلك جاوبت بإصبع رجلك يا {n} 🦶","{n} لا تزعل، بس الواي فاي اللي في راسك ضعيف 📡","عمو سلمان يقولك: ارجع نام يا {n} 😴","يا {n} حتى الصرصور حقنا أذكى منك 🪳","والله يا {n} لو سكت كان أحسن لك من هالإجابة 🤐","نشتري لك نظارة يا {n} ولا نحجز لك عند طبيب العيون؟ 👓","{n} يحتاج تحديث نظام… وما فيه مساحة 💾","كذا يا {n}؟ قدام الناس؟ 😳","يا {n} مخك فيه أحد ولا فاضي للإيجار؟ 🏚️","جدتي جاوبتها وهي تطبخ الكبسة يا {n} 👵","يا {n} خلّ أحد من أهلك يمسك الجوال عنك 🙏"];
-const PRAISE=["صح… أكيد أحد يغشّش لك يا {n} 🕵️","حتى الساعة الواقفة تصيب مرتين باليوم يا {n} ⏰","لا تفرح يا {n}، المرحلة الجاية أشد 😈","حلوة يا {n}… بس لا تشوف نفسك 😏","صح! تبي تصفيق؟ 👏 خلاص صفقنا، كمّل","أوه {n} طلع فيه مخ! مين كان يدري؟ 🧠"];
-const SAVE_LINES=["صدقت يا {n}؟ 😂 ما فيه حفظ ولا شي. كمّل عشان لا تعيد من الأول، شكل صبرك قليل","مرة ثانية يا {n}؟ قلنا لك ما فيه حفظ 🙃 الزر هذا للتجميل","تبي تحفظ ايش بالضبط؟ نتيجتك؟ صدقني يا {n} ما تستاهل الحفظ 📉","سجّلنا عندنا: {n} يضغط أي زر يشوفه 📝 بنتصل على أهلك","الزر هذا مثل وعودك يا {n}… ما ينفذ شي 😌","خلاص يا {n}! ضغطك صار يرفع أكثر منا 🩺"];
+const BURN=["{n}… {أنت متأكد|أنتِ متأكدة} إنك {خلصت|خلصتي} الابتدائي؟ 🎒","يا {n} الإجابة كانت تصيح عليك {وأنت مسوي نفسك ما تسمع|وأنتِ مسوية نفسك ما تسمعين} 📢","ما شاء الله يا {n}، غلطة نظيفة بدون أي تدخل من العقل 🧼","حتى البلوتوث حقك أسرع منك يا {n} 📶","{عطني|عطيني} جوالك يا {n} أجاوب عنك، أريح لنا كلنا 📱","{n}، مخك على وضع الطيران؟ ✈️","لو الغلط بطولة كان {رفعت|رفعتي} الكأس يا {n} 🏆","هذي الإجابة نحطها في المتحف ونكتب تحتها: صنع {n} 🖼️","أبشرك يا {n}، {أنت الأول|أنتِ الأولى}… من تحت 📉","شكلك {جاوبت|جاوبتي} بإصبع رجلك يا {n} 🦶","{n} {لا تزعل|لا تزعلين}، بس الواي فاي اللي في راسك ضعيف 📡","عمو سلمان يقولك: {ارجع نام|ارجعي نامي} يا {n} 😴","يا {n} حتى الصرصور حقنا أذكى منك 🪳","والله يا {n} {لو سكت|لو سكتي} كان أحسن لك من هالإجابة 🤐","نشتري لك نظارة يا {n} ولا نحجز لك عند طبيب العيون؟ 👓","{n} {يحتاج|تحتاج} تحديث نظام… وما فيه مساحة 💾","كذا يا {n}؟ قدام الناس؟ 😳","يا {n} مخك فيه أحد ولا فاضي للإيجار؟ 🏚️","جدتي جاوبتها وهي تطبخ الكبسة يا {n} 👵","يا {n} خلّ أحد من أهلك يمسك الجوال عنك 🙏"];
+const PRAISE=["صح… أكيد أحد يغشّش لك يا {n} 🕵️","حتى الساعة الواقفة تصيب مرتين باليوم يا {n} ⏰","{لا تفرح|لا تفرحين} يا {n}، المرحلة الجاية أشد 😈","حلوة يا {n}… بس {لا تشوف|لا تشوفين} نفسك 😏","صح! {تبي|تبين} تصفيق؟ 👏 خلاص صفقنا، {كمّل|كمّلي}","أوه {n} طلع فيه مخ! مين كان يدري؟ 🧠"];
+const SAVE_LINES=["{صدقت|صدقتي} يا {n}؟ 😂 ما فيه حفظ ولا شي. {كمّل|كمّلي} عشان {لا تعيد|لا تعيدين} من الأول، شكل صبرك قليل","مرة ثانية يا {n}؟ قلنا لك ما فيه حفظ 🙃 الزر هذا للتجميل","{تبي تحفظ|تبين تحفظين} ايش بالضبط؟ نتيجتك؟ صدقني يا {n} ما تستاهل الحفظ 📉","سجّلنا عندنا: {n} {يضغط|تضغط} أي زر يشوفه 📝 بنتصل على أهلك","الزر هذا مثل وعودك يا {n}… ما ينفذ شي 😌","خلاص يا {n}! ضغطك صار يرفع أكثر منا 🩺"];
 const WRONG_POSE=["point","cross","peace","finger"],RIGHT_POSE=["thumb","think","heart"];
 
 const STAGES=[
@@ -245,16 +281,18 @@ const STAGES=[
  {k:"final"}
 ];
 
+const FLOW=[{k:"duel1",sp:1},...STAGES,{k:"duel2",sp:1},{k:"rate",sp:1}];
+const stageNo=()=>FLOW.slice(0,G.i).filter(x=>!x.sp).length+1;
 let cleanup=[];
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);cleanup.push(()=>clearTimeout(t));return t};
 const every=(fn,ms)=>{const t=setInterval(fn,ms);cleanup.push(()=>clearInterval(t));return t};
 const stopAll=()=>{cleanup.forEach(f=>f());cleanup=[]};
-function frame(inner){app.innerHTML=inner;$("#pg").style.width=(G.i/STAGES.length*100)+"%";$("#sv").hidden=false;window.scrollTo(0,0)}
-const head=(t,sub="")=>`<span class="lvl">مرحلة ${G.i+1} من ${STAGES.length}</span><div class="q">${t}</div>${sub?`<p class="sub">${sub}</p>`:""}`;
+function frame(inner){app.innerHTML=inner;$("#pg").style.width=(G.i/FLOW.length*100)+"%";$("#sv").hidden=false;window.scrollTo(0,0)}
+const head=(t,sub="")=>`<span class="lvl">مرحلة ${stageNo()} من ${STAGES.length}</span><div class="q">${t}</div>${sub?`<p class="sub">${sub}</p>`:""}`;
 
 $("#sv").onclick=async()=>{
   G.saves++;prevSaves++;store.set("dg_saves_total",prevSaves);raise(3,2);SFX.laugh();buzz();
-  const line=G.saves<=SAVE_LINES.length?fill(SAVE_LINES[G.saves-1]):`هذي المرة رقم ${G.saves} يا ${N()}! ضغطك صار ${G.sys}/${G.dia} وأنت للحين تدور على زر الحفظ 🫠`;
+  const line=G.saves<=SAVE_LINES.length?fill(SAVE_LINES[G.saves-1]):fill(`هذي المرة رقم ${G.saves} يا {n}! ضغطك صار ${G.sys}/${G.dia} {وأنت للحين تدور|وأنتِ للحين تدورين} على زر الحفظ 🫠`);
   burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing"],8);
   await modal(`<img class="host laugh" src="${P(rnd(["phone","coffee","point"]))}" alt=""><div class="verdict bad">تم الحفظ… أمزح 🤣</div><p>${line}</p><button class="btn main" data-close>طيب طيب، بكمّل</button>`);
 };
@@ -274,42 +312,115 @@ async function finish(ok,{title,msg,pic,p}={}){
 }
 function run(){
   stopAll();
-  if(G.i>=STAGES.length)return results();
-  const s=STAGES[G.i];S[s.k](s);
+  if(G.i>=FLOW.length)return results();
+  const s=FLOW[G.i];S[s.k](s);
 }
 const opts=(o,attr="data-i")=>`<div>${o.map((x,i)=>`<button class="btn" ${attr}="${i}">${x}</button>`).join("")}</div>`;
 const timerBar=(ms)=>{const b=$("#tb");if(!b)return;b.style.transition="none";b.style.width="100%";void b.offsetWidth;b.style.transition=`width ${ms}ms linear`;b.style.width="0"};
 
+function duel(kind){
+  const first=kind==="rps";
+  frame(`<div class="card" style="text-align:center"><span class="lvl">${first?"تحدي البداية":"تحدي النهاية"}</span><div class="q">${fill(first?"عمو سلمان يتحداك في حجر ورقة مقص ✊✋✌️":"عمو سلمان يتحداك في سرعة الضغط ⚡")}</div><p class="sub">${fill(first?"3 جولات، وأنا ما أخسر 😏 {تقبل|تقبلين}؟":"مين أسرع؟ أنا ولا أنت؟ 😏")}</p><div class="row"><button class="btn green" id="yes">أقبل التحدي 💪</button><button class="btn" id="no">لا، ما أبي</button></div></div>`.replace("أنا ولا أنت","أنا ولا "+(FEM?"أنتِ":"أنت")));
+  say(fill(first?"{تتحداني|تتحديني} يا {n}؟ 😏":"مرة ثانية يا {n}؟ {تبي|تبين} تتفشّل؟ 😂"),"cross","enter",0);
+  $("#no").onclick=async()=>{SFX.laugh();
+    await modal(`<img class="host laugh" src="${P(first?"cross":"peace")}" alt=""><div class="verdict bad">${first?"هذا أفضل لك 😏":"خفت؟ 😂"}</div><p>${fill(first?"لأني أفضل منك يا {n}، {وأنت ضعيف|وأنتِ ضعيفة} 💪😌":"أحسن لك يا {n}، ما أبي أفشّلك مرتين. أنا أفضل منك {وأنت ضعيف|وأنتِ ضعيفة} 😏")}</p><button class="btn main" data-close>طيب… ${first?"نبدأ":"نشوف النتيجة"}</button>`);
+    G.i++;run()};
+  $("#yes").onclick=()=>first?rps():react();
+}
+const ICON={r:["✊","حجر"],p:["✋","ورقة"],s:["✌️","مقص"]};const BEAT={r:"p",p:"s",s:"r"},LOSE={r:"s",p:"r",s:"p"};
+function duelShell(title,inner){frame(`<div class="card" style="text-align:center"><span class="lvl">${title}</span><div class="board" id="bd" style="margin-top:8px">أنت <b id="me">0</b> — <b id="hm">0</b> عمو سلمان</div>${inner}<p class="note" id="dn">الجولة 1</p></div>`)}
+function rps(){
+  let round=0,mine=0,his=0,busy=false;
+  duelShell("حجر ورقة مقص",`<div class="duel"><div><span class="h" id="ph">✊</span><small>أنت</small></div><div class="big" style="font-size:34px">VS</div><div><span class="h" id="sh">✊</span><small>سلمان</small></div></div><div class="rps" id="rp">${Object.entries(ICON).map(([k,v])=>`<button class="btn" data-m="${k}">${v[0]}<small>${v[1]}</small></button>`).join("")}</div>`);
+  say(fill("{اختر|اختاري} يا {n}، أنا جاهز 😎"),"finger","hop",0);
+  $("#rp").onclick=async e=>{const b=e.target.closest("[data-m]");if(!b||busy)return;busy=true;round++;const m=b.dataset.m;
+    const win=round>=4,hm=win?LOSE[m]:BEAT[m];
+    $("#ph").textContent="✊";$("#sh").textContent="✊";$("#ph").className="h shk";$("#sh").className="h shk";
+    for(const w of ["حجر…","ورقة…","مقص!"]){$("#dn").textContent=w;SFX.tick();await sleep(300)}
+    $("#ph").className="h";$("#sh").className="h";$("#ph").textContent=ICON[m][0];$("#sh").textContent=ICON[hm][0];
+    if(win){mine++;$("#me").textContent=mine;SFX.good();$("#dn").textContent="فزت!! 😳";await sleep(900);return duelWin("push")}
+    his++;$("#hm").textContent=his;SFX.bad();buzz();
+    const lines=["هههه "+ICON[m][1]+"؟ {متوقعك|متوقعتك} من أول 😂","قريت أفكارك يا {n} 🧠","ثلاثة صفر 😂 {ارجع|ارجعي} البيت"];
+    $("#dn").textContent=`سلمان فاز بالجولة ${round}`;say(fill(lines[round-1]),"point","laugh",0);
+    if(round===3){await sleep(1600);SFX.laugh();burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing"],10);
+      await modal(`<img class="host laugh" src="${P("point")}" alt=""><div class="verdict bad">3 – 0 لعمو سلمان 🤣</div><p>${fill("ما {فزت|فزتي} ولا جولة يا {n}! طيب… {خذ|خذي} محاولة رابعة، شفقة عليك 🥲")}</p><button class="btn main" data-close>هات المحاولة الرابعة</button>`);
+      $("#dn").textContent="المحاولة الرابعة… الأخيرة";say("يلا، آخر فرصة لك 😏","cross","hop",0)}
+    busy=false};
+}
+function react(){
+  let round=0,mine=0,his=0,state="idle",t0=0,timer=null;
+  duelShell("مين أسرع؟",`<p class="sub" style="margin-top:8px">لما تصير الدائرة <b style="color:var(--green)">خضراء</b> اضغط بأسرع ما يمكن</p><button class="react idle" id="rc">ابدأ</button><div class="row small" id="tm"></div>`);
+  say(fill("أنا أسرع من البرق يا {n} ⚡"),"finger","hop",0);
+  const rc=$("#rc");
+  const arm=()=>{state="wait";rc.className="react";rc.textContent="انتظر…";timer=setTimeout(()=>{state="go";rc.className="react go";rc.textContent="اضغط!";t0=performance.now()},1400+Math.random()*2200)};
+  rc.addEventListener("pointerdown",async e=>{e.preventDefault();
+    if(state==="idle"){arm();return}
+    if(state==="wait"){clearTimeout(timer);state="busy";round++;his++;$("#hm").textContent=his;rc.className="react idle";rc.textContent="استعجلت! 😂";SFX.bad();buzz();$("#tm").textContent="ضغطت قبل الأخضر!";return after()}
+    if(state!=="go")return;state="busy";const me=(performance.now()-t0)/1000;round++;
+    const win=round>=4;const hs=win?me+0.08+Math.random()*.1:Math.max(.09,me-(.012+Math.random()*.03));
+    $("#tm").innerHTML=`<div>أنت: <b>${me.toFixed(3)}ث</b></div><div>سلمان: <b>${hs.toFixed(3)}ث</b></div>`;
+    if(win){mine++;$("#me").textContent=mine;SFX.good();rc.className="react idle";rc.textContent="فزت!! 😳";await sleep(1000);return duelWin("pop")}
+    his++;$("#hm").textContent=his;SFX.bad();buzz();rc.className="react idle";rc.textContent=`سبقتك بـ${Math.round((me-hs)*1000)} جزء من الثانية`;after()});
+  const after=async()=>{const lines=["ههههه بطيء يا {n} 🐢","حتى لو تدربت سنة ما بتسبقني 😂","ثلاثة صفر 😂 {نام|نامي} أحسن لك"];
+    say(fill(lines[Math.min(round,3)-1]),"point","laugh",0);
+    if(round===3){await sleep(1700);SFX.laugh();burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing"],10);
+      await modal(`<img class="host laugh" src="${P("peace")}" alt=""><div class="verdict bad">3 – 0 لعمو سلمان 🤣</div><p>${fill("{مسكين|مسكينة} يا {n}… {خذ|خذي} محاولة رابعة، وأنا بغمّض عيني 😌")}</p><button class="btn main" data-close>هات المحاولة الرابعة</button>`);
+      say("آخر فرصة… بغمّض عيني 😌","yawn","hop",0)}
+    else await sleep(900);
+    state="idle";rc.className="react idle";rc.textContent=round>=3?"المحاولة الأخيرة":"الجولة الجاية";$("#dn").textContent=`الجولة ${round+1}`};
+}
+async function duelWin(mode){
+  hush();host.hidden=true;G.score++;
+  const ov=document.createElement("div");ov.className="ov";
+  ov.innerHTML=`<div class="cap" id="oc">${fill("{فزت|فزتي}! نقطة لك 🎉")}</div><div class="bignum" id="n1">1</div><img class="pusher" id="pu" src="${P(mode==="push"?"cross":"finger")}" alt="عمو سلمان"><div class="bub2" id="b2"></div><button class="btn main" id="ok">${fill("طيب… {بكمّل|بكمّل} 😶")}</button>`;
+  document.body.appendChild(ov);
+  const n1=ov.querySelector("#n1"),pu=ov.querySelector("#pu"),cap=ov.querySelector("#oc"),b2=ov.querySelector("#b2");
+  await sleep(100);n1.classList.add("in");SFX.good();confetti();await sleep(1500);
+  pu.style.left="4vw";SFX.whoosh();await sleep(500);
+  cap.textContent=fill(mode==="push"?"لحظة لحظة… 🤚":"ترا {فزت|فزتي} بالحظ… 🎈");
+  b2.textContent=fill("ترا {فزت|فزتي} بالحظ و{أنت ما تعرف تلعب|أنتِ ما تعرفين تلعبين}! وأنا ما قلت لك {لا تتحداني|لا تتحديني}؟ بس {أنت ما تفهم|أنتِ ما تفهمين}. ايش {استفدت|استفدتي} الحين؟");b2.style.opacity=1;b2.style.transform="none";
+  await sleep(3200);b2.style.opacity=0;
+  if(mode==="push"){pu.src=P("point");pu.style.left="34vw";await sleep(700);n1.classList.add("out");SFX.boing();buzz(200);cap.textContent="🚮 برّا!";await sleep(900)}
+  else{n1.classList.add("inflate");cap.textContent="🎈 النقطة تنفخ…";await sleep(1500);pu.src=P("point");n1.classList.remove("inflate");n1.classList.add("popped");tone("sawtooth",900,60,.25,.25);buzz(250);burst(["face_with_tears_of_joy"],6);await sleep(500)}
+  G.score--;
+  const n0=document.createElement("div");n0.className="bignum zero";n0.textContent="0";ov.appendChild(n0);await sleep(60);n0.classList.add("in");SFX.bad();
+  pu.src=P(mode==="push"?"thumb":"peace");pu.classList.add("laugh");SFX.laugh();burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing","clown_face"],12);
+  cap.textContent="صفر كبير 😂";
+  b2.textContent=fill(mode==="push"?"ما قلت لك {لا تتحداني|لا تتحديني}؟ ايش {استفدت|استفدتي} الحين؟ يلا {كمّل لعبك وأنت ساكت|كمّلي لعبك وأنتِ ساكتة} 🤫":"فرقعتها 🎈💥 قلت لك {لا تتحداني|لا تتحديني}. ايش {استفدت|استفدتي}؟ يلا {روح شوف نتيجتك وأنت ساكت|روحي شوفي نتيجتك وأنتِ ساكتة} 🤫");b2.style.opacity=1;b2.style.transform="none";
+  raise(5,3);
+  await sleep(1400);const ok=ov.querySelector("#ok");ok.textContent=mode==="push"?fill("طيب… بكمّل وأنا {ساكت|ساكتة} 😶"):"طيب… 😶";ok.classList.add("show");
+  ok.onclick=()=>{ov.remove();host.hidden=false;G.i++;run()};
+}
 const S={
 half(s){
   const scored=s.ans!=null;if(scored)G.max++;
   frame(`<div class="card">${head(s.q,"نص الصورة مخفي، بس النص الثاني واضح… صح؟ 😇")}
    <div class="half"><img class="a" src="${E(s.a)}" alt=""><img class="b" src="${E(s.b)}" alt=""><div class="cur">؟</div></div>${opts(s.o)}</div>`);
-  say(fill(rnd(["سهلة يا {n}، حتى ولد أختي يعرفها","لا تفكر كثير يا {n}، واضحة","يا {n} شوف النص الظاهر وجاوب"])),"think");
+  say(fill(rnd(["سهلة يا {n}، حتى ولد أختي يعرفها","{لا تفكر|لا تفكرين} كثير يا {n}، واضحة","يا {n} {شوف|شوفي} النص الظاهر {وجاوب|وجاوبي}"])),"think");
   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=async()=>{
     app.querySelectorAll("[data-i]").forEach(x=>x.disabled=true);
     SFX.whoosh();$(".cur").classList.add("open");pose("point","laugh");await sleep(1500);
     const pic=`<div class="half pic"><img class="a" src="${E(s.a)}" alt=""><img class="b" src="${E(s.b)}" alt=""></div>`;
     if(scored){const ok=+b.dataset.i===s.ans;
-      finish(ok,ok?{pic,title:"أخيرًا تعلّمت! 🧠",msg:"هذا "+s.name+". صرت تشك في كل شي يا {n}، ممتاز 😏"}:{pic,title:"غلط ❌",msg:"هذا "+s.name+"! أربع صور يا {n} وللحين تصدّق النص اللي تشوفه؟ 🤦"})}
-    else finish(null,{pic,title:"غلط ❌ 😂",msg:"هذا "+s.name+"!<br>"+rnd(["نشتري لك نظارة يا {n} ولا إنك تقدمت بالعمر؟ 👓👴","وين عيونك يا {n}؟ الذيل كان باين… بالخيال 🙈","قلنا لك سهلة يا {n}، ما قلنا إنها صادقة 😈","يا {n} ما قلت لك لا تثق بأحد؟ حتى الصور 🖼️"])});
+      finish(ok,ok?{pic,title:"أخيرًا تعلّمت! 🧠",msg:"هذا "+s.name+". {صرت تشك|صرتي تشكين} في كل شي يا {n}، ممتاز 😏"}:{pic,title:"غلط ❌",msg:"هذا "+s.name+"! أربع صور يا {n} وللحين {تصدّق|تصدّقين} النص اللي تشوفه؟ 🤦"})}
+    else finish(null,{pic,title:"غلط ❌ 😂",msg:"هذا "+s.name+"!<br>"+rnd(["نشتري لك نظارة يا {n} ولا إنك {تقدمت|تقدمتي} بالعمر؟ 👓👴","وين عيونك يا {n}؟ الذيل كان باين… بالخيال 🙈","قلنا لك سهلة يا {n}، ما قلنا إنها صادقة 😈","يا {n} ما قلت لك {لا تثق|لا تثقين} بأحد؟ حتى الصور 🖼️"])});
   });
 },
 trick(s){
   G.max++;
   frame(`<div class="card">${head(s.q)}${opts(s.o)}</div>`);
-  say(fill(rnd(["خذ وقتك يا {n}… مو كأنه بيفرق 😏","هذا سؤال أطفال يا {n}","أحس إنك بتغلط يا {n}"])),"think");
+  say(fill(rnd(["{خذ|خذي} وقتك يا {n}… مو كأنه بيفرق 😏","هذا سؤال أطفال يا {n}","أحس إنك {بتغلط|بتغلطين} يا {n}"])),"think");
   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===s.a;finish(ok,{msg:(ok?rnd(PRAISE):rnd(BURN))+"<br><b>"+s.why+"</b>"})});
 },
 run(){
-  G.max++;let n=0;const lines=["ههههه 😝","قريب… مو قريب 😂","إصبعك بطيء يا {n}","يا الله شد حيلك 🐢","الزر يضحك عليك يا {n}","شوي شوي… لا 😜","آخر مرة… يمكن"];
+  G.max++;let n=0;const lines=["ههههه 😝","قريب… مو قريب 😂","إصبعك بطيء يا {n}","يا الله {شد|شدي} حيلك 🐢","الزر يضحك عليك يا {n}","شوي شوي… لا 😜","آخر مرة… يمكن"];
   frame(`<div class="card">${head("اضغط الزر عشان تعدّي","سهلة، زر واحد بس")}<div class="arena" id="ar"><button class="btn main runner" id="rb">اضغطني</button></div></div>`);
-  say(fill("زر واحد يا {n}، لا تفشلنا"),"explain");
+  say(fill("زر واحد يا {n}، {لا تفشلنا|لا تفشلينا}"),"explain");
   const ar=$("#ar"),rb=$("#rb");
   const place=()=>{rb.style.left=Math.random()*(ar.clientWidth-rb.offsetWidth)+"px";rb.style.top=Math.random()*(ar.clientHeight-rb.offsetHeight-10)+"px"};
   rb.style.left=(ar.clientWidth-150)/2+"px";rb.style.top="140px";
   rb.addEventListener("pointerdown",e=>{if(n<7){e.preventDefault();n++;SFX.boing();say(fill(lines[n-1]),n%2?"point":"peace","laugh",1800);place();if(n===7){rb.textContent="تعبت 😮‍💨 اضغط";rb.className="btn blue runner"}}});
-  rb.addEventListener("click",()=>{if(n>=7)finish(true,{title:"أخيرًا! 😮‍💨",msg:`احتجت ${n+1} محاولات يا {n} عشان تضغط زر واحد. إنجاز يدخل التاريخ 🏆`})});
+  rb.addEventListener("click",()=>{if(n>=7)finish(true,{title:"أخيرًا! 😮‍💨",msg:`{احتجت|احتجتي} ${n+1} محاولات يا {n} عشان {تضغط|تضغطين} زر واحد. إنجاز يدخل التاريخ 🏆`})});
 },
 colors(){
   G.max++;const C=[["أحمر","#ef233c"],["أزرق","#2479ff"],["أخضر","#16a34a"],["أصفر","#f4b400"]];let r=0,good=0,tm,ink=0;
@@ -324,7 +435,7 @@ colors(){
 },
 cups(){
   frame(`<div class="card">${head("وين الحلاوة؟ 🍬","عمو سلمان بيخبيها تحت فنجال، تابعها زين")}<div class="cups" id="cw"><img class="prize" id="pz" src="${E("candy")}" alt="">${[0,1,2].map(i=>`<button class="cup" data-c="${i}" aria-label="فنجال ${i+1}"><span class="body"></span><span class="band"></span><span class="rim"></span></button>`).join("")}</div><p class="note" id="cn">شوف الحلاوة…</p></div>`);
-  say(fill("ركّز يا {n}، عيونك عليها"),"explain");
+  say(fill("{ركّز|ركّزي} يا {n}، عيونك عليها"),"explain");
   const cw=$("#cw"),cups=[...cw.querySelectorAll(".cup")],pz=$("#pz");let pos=[0,1,2];let ready=false,alive=true;
   cleanup.push(()=>{alive=false});
   const W=()=>cw.clientWidth,slot=i=>W()*(.035+i*.335);
@@ -335,7 +446,7 @@ cups(){
     ready=true;$("#cn").textContent="وينها؟ اختار فنجال";say(fill("يلا يا {n}، وينها؟ 😏"),"cross");})();
   cups.forEach(c=>c.onclick=async()=>{if(!ready)return;ready=false;c.classList.add("up");await sleep(700);$("#cn").textContent="فاضي! 😮";
     pose("coffee","hop");await sleep(600);
-    finish(null,{p:"coffee",title:"فاضي! 😂",msg:"الحلاوة؟ كلتها أول ما بديت أخلط 😋🍬<br>من قال لك إنها بتبقى؟ لا تثق بعمو سلمان يا {n}"})});
+    finish(null,{p:"coffee",title:"فاضي! 😂",msg:"الحلاوة؟ كلتها أول ما بديت أخلط 😋🍬<br>من قال لك إنها بتبقى؟ {لا تثق|لا تثقين} بعمو سلمان يا {n}"})});
 },
 math(){
   G.max++;const Q=[["2 + 2 = ؟",["4","22","5","3"],"4"],["نص اثنين، زائد اثنين = ؟",["2","3","1","4"],"3"],["ساعتين إلا ربع = كم دقيقة؟",["115","95","105","120"],"105"],["3 × 0 + 1 = ؟",["0","1","3","4"],"1"]];let r=0,good=0,tm,sh;
@@ -352,17 +463,17 @@ math(){
 diff(){
   G.max++;let taps=0,left=15,done=false;
   frame(`<div class="card">${head("وين الفرق؟ 🔍","فيه فرق واحد بين الصورتين، اضغط عليه. معك 15 ثانية")}<div class="diff"><div class="p"><img src="${P("thumb")}" alt=""></div><div class="p"><img src="${P("thumb")}" alt=""></div></div><div class="timer"><i id="tb"></i></div><button class="btn" id="nd">ما فيه فرق!</button></div>`);
-  say(fill("الفرق واضح يا {n}، ركّز"),"think");timerBar(15000);
+  say(fill("الفرق واضح يا {n}، {ركّز|ركّزي}"),"think");timerBar(15000);
   app.querySelectorAll(".p").forEach(p=>p.addEventListener("pointerdown",e=>{if(done)return;taps++;const r=p.getBoundingClientRect();const m=document.createElement("i");m.className="mark";m.style.left=(e.clientX-r.left)+"px";m.style.top=(e.clientY-r.top)+"px";p.appendChild(m);SFX.bad();buzz(60);if(taps%3===0)say(fill(rnd(["لا مو هنا 😂","برد… برد…","يا {n} الفرق يضحك عليك"])),"point","laugh",1500)}));
-  $("#nd").onclick=()=>{if(done)return;done=true;finish(true,{title:"ذكي! 🦊",msg:taps?`صح ما فيه فرق 😂 بس ضغطت ${taps} مرة قبل ما تنتبه يا {n}`:"صح، ما فيه فرق أصلًا! ما صدّقت عمو سلمان يا {n}، شاطر 😏"})};
-  every(()=>{left--;if(left<=0&&!done){done=true;finish(false,{title:"ما فيه فرق أصلًا! 😂",msg:`ضيعت 15 ثانية من عمرك يا {n} تدور على فرق مو موجود${taps?`، وضغطت ${taps} مرة`:""} 🤣`})}},1000);
+  $("#nd").onclick=()=>{if(done)return;done=true;finish(true,{title:"ذكي! 🦊",msg:taps?`صح ما فيه فرق 😂 بس {ضغطت|ضغطتي} ${taps} مرة قبل ما {تنتبه|تنتبهين} يا {n}`:"صح، ما فيه فرق أصلًا! {ما صدّقت|ما صدّقتي} عمو سلمان يا {n}، {شاطر|شاطرة} 😏"})};
+  every(()=>{left--;if(left<=0&&!done){done=true;finish(false,{title:"ما فيه فرق أصلًا! 😂",msg:`{ضيعت|ضيعتي} 15 ثانية من عمرك يا {n} {تدور|تدورين} على فرق مو موجود${taps?`، وضغطت ${taps} مرة`:""} 🤣`})}},1000);
 },
 nope(){
-  G.max++;let left=12,done=false;const lines=["اضغط بس مرة وحدة 🥺","ترا محد بيدري يا {n} 🤫","فيه جائزة إذا ضغطت 🎁","الكل ضغط إلا أنت يا {n}","وش بيصير يعني؟ اضغط","يا {n} أنا أسمح لك، اضغط 😇"];
+  G.max++;let left=12,done=false;const lines=["{اضغط|اضغطي} بس مرة وحدة 🥺","ترا محد بيدري يا {n} 🤫","فيه جائزة إذا ضغطت 🎁","الكل ضغط {إلا أنت|إلا أنتِ} يا {n}","وش بيصير يعني؟ {اضغط|اضغطي}","يا {n} أنا أسمح لك، {اضغط|اضغطي} 😇"];
   frame(`<div class="card">${head("لا تضغط الزر الأحمر","بس اصبر 12 ثانية")}<div class="big" id="nc">12</div><button class="nope" id="nb">لا تضغط</button></div>`);
   say(fill("الزر هذا حلو… مرة 😏"),"relax");
-  $("#nb").onclick=()=>{if(done)return;done=true;finish(false,{title:"ضغطت!! 🤦",msg:`قلنا لك لا تضغط يا {n}! ما قدرت تمسك نفسك ${12-left} ثانية؟ 😂`})};
-  every(()=>{if(done)return;left--;$("#nc").textContent=left;if(left%2===0)say(fill(rnd(lines)),rnd(["relax","finger","heart"]),"hop",1900);if(left<=0){done=true;finish(true,{title:"صمدت! 💪",msg:"أول مرة نشوف أحد يسمع الكلام. أكيد ما قريت التعليمات أصلًا يا {n} 😏"})}},1000);
+  $("#nb").onclick=()=>{if(done)return;done=true;finish(false,{title:"ضغطت!! 🤦",msg:`قلنا لك {لا تضغط|لا تضغطين} يا {n}! ما {قدرت تمسك|قدرتي تمسكين} نفسك ${12-left} ثانية؟ 😂`})};
+  every(()=>{if(done)return;left--;$("#nc").textContent=left;if(left%2===0)say(fill(rnd(lines)),rnd(["relax","finger","heart"]),"hop",1900);if(left<=0){done=true;finish(true,{title:"صمدت! 💪",msg:"أول مرة نشوف أحد يسمع الكلام. أكيد ما {قريت|قريتي} التعليمات أصلًا يا {n} 😏"})}},1000);
 },
 tf(){
   G.max++;const T=[["الشمس تطلع من الغرب",0],["الرياض عاصمة السعودية",1],["العنكبوت حشرة",0],["الطماطم فاكهة",1],["البطريق يطير",0],["١٠٠ أكبر من ٩٩",1],["القمر يضيء بنوره",0],["الحوت سمكة",0]];let r=0,good=0,tm;
@@ -381,17 +492,17 @@ tf(){
 memory(){
   G.max++;const items=["red_apple","key","watch","glasses","cat"];const pos=[[6,10],[40,6],[72,14],[18,58],[58,56]];
   frame(`<div class="card">${head("الذاكرة الخارقة 🧠","احفظ الأشياء الخمسة كويس! معك 6 ثواني")}<div class="mem" style="background:linear-gradient(135deg,#7b2ff7,#9d4edd)">${items.map((n,i)=>`<img src="${E(n)}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" alt="">`).join("")}</div><div class="big" id="mc">6</div></div>`);
-  say(fill("احفظ يا {n}، بسألك عنها"),"chest");
+  say(fill("{احفظ|احفظي} يا {n}، بسألك عنها"),"chest");
   let n=6;every(()=>{n--;const c=$("#mc");if(c)c.textContent=n;if(n===0){stopAll();
     frame(`<div class="card">${head("طيب… وش كان لون الخلفية؟ 😈","ما قلنا بنسألك عن الأشياء")}${opts(shuffle(["بنفسجي","أزرق","أخضر","وردي"]),"data-v")}</div>`);
-    say(fill("هههه ما توقعتها يا {n}؟"),"point","laugh");
-    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.textContent==="بنفسجي";finish(ok,ok?{msg:"عيونك مثل الصقر يا {n} 🦅… أو حظك حلو"}:{msg:"كانت بنفسجي! كنت مشغول تحفظ التفاحة يا {n}؟ 🍎"})});
+    say(fill("هههه ما {توقعتها|توقعتيها} يا {n}؟"),"point","laugh");
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.textContent==="بنفسجي";finish(ok,ok?{msg:"عيونك مثل الصقر يا {n} 🦅… أو حظك حلو"}:{msg:"كانت بنفسجي! {كنت مشغول تحفظ|كنتي مشغولة تحفظين} التفاحة يا {n}؟ 🍎"})});
   }},1000);
 },
 roach(){
   G.max++;let hits=0,left=15,speed=900,done=false,mv;
   frame(`<div class="card">${head("امسك الصرصور! 🪳","اضربه 5 مرات قبل 15 ثانية")}<p class="sub" id="rz">ضربات 0 من 5 · باقي 15</p><div class="arena" id="ar"><button class="roach" id="rr" aria-label="الصرصور" style="left:120px;top:120px"><img src="${E("cockroach")}" alt=""></button></div></div>`);
-  say(fill("هذا صاحبي، ما بتمسكه يا {n} 😂"),"stop");
+  say(fill("هذا صاحبي، ما {بتمسكه|بتمسكينه} يا {n} 😂"),"stop");
   const ar=$("#ar"),rr=$("#rr");
   const move=()=>{rr.style.left=Math.random()*(ar.clientWidth-78)+"px";rr.style.top=Math.random()*(ar.clientHeight-78)+"px";rr.style.transform=`rotate(${Math.floor(Math.random()*360)}deg)`};
   mv=every(move,speed);
@@ -402,13 +513,13 @@ roach(){
     upd();move();
     if(hits>=5){done=true;return finish(true,{title:"مسكته! 🩴",msg:"صاحبي قدّم استقالته… بس ترا عنده إخوان يا {n} 🪳🪳",pic:`<img src="${E("thong_sandal")}" style="width:90px" alt="">`})}
     clearInterval(mv);speed=Math.max(360,speed-120);mv=every(move,speed)});
-  every(()=>{if(done)return;left--;upd();if(left<=0){done=true;finish(false,{title:"هرب! 🪳",msg:`ضربته ${hits} مرات بس. الصرصور الحين يحكي عنك لأهله يا {n} 😂`})}},1000);
+  every(()=>{if(done)return;left--;upd();if(left<=0){done=true;finish(false,{title:"هرب! 🪳",msg:`{ضربته|ضربتيه} ${hits} مرات بس. الصرصور الحين يحكي عنك لأهله يا {n} 😂`})}},1000);
 },
 lie(){
   G.max++;const L=[["أنا أحب القهوة العربية ☕",0],["أنا عمري ما خسرت في البلوت 🃏",1],["أنا آكل كبسة كل جمعة 🍚",0]];
   frame(`<div class="card lie">${head("اكتشف الكذبة 🤥","عمو سلمان بيقول 3 أشياء عن نفسه، وحدة منها كذب")}${opts(L.map(x=>x[0]))}</div>`);
   say("وحدة منهم كذب… بس أنا ما أكذب 😇","chest");
-  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=L[+b.dataset.i][1]===1;finish(ok,ok?{title:"كشفتني! 😳",msg:"أي خسرت مرة… ومرتين… بس لا تقول لأحد يا {n} 🤫",p:"stop"}:{msg:"أنا أحب القهوة والكبسة، تشكك فيني يا {n}؟ الكذبة إني ما أخسر بلوت 🃏😂"})});
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=L[+b.dataset.i][1]===1;finish(ok,ok?{title:"كشفتني! 😳",msg:"أي خسرت مرة… ومرتين… بس {لا تقول|لا تقولين} لأحد يا {n} 🤫",p:"stop"}:{msg:"أنا أحب القهوة والكبسة، {تشكك|تشككين} فيني يا {n}؟ الكذبة إني ما أخسر بلوت 🃏😂"})});
 },
 seq(){
   G.max++;const Q=[["2، 4، 8، 16، ؟",["20","24","32","18"],"32"],["1، 1، 2، 3، 5، ؟",["7","8","6","9"],"8"],["ي، ف، م، أ، م، ي، ؟",["ي","ن","أ","س"],"ي"]];let r=0,good=0;
@@ -435,7 +546,7 @@ loading(){
     if(p>=99){
       if(phase<2){$("#ln").textContent=msgs[phase];phase++;SFX.bad();say(rnd(["أوبس 😅","ههه عيد","معليش 🙃"]),phase===2?"sofa":"desk","zz",2000);return later(()=>{p=0;step()},2500)}
       $("#ln").textContent="99%… 99%… 99%…";return later(()=>{$("#lb").style.width="100%";$("#lp").textContent="100%";pose("yawn","nod");
-        later(()=>{const ok=taps<=3;finish(ok,ok?{title:"صبور! نادر 🧘",msg:"تحمّلت التحميل ثلاث مرات وما لمست الشاشة يا {n}. أنت تعيش وين؟ 😂",p:"yawn"}:{title:"صبرك خلص 😤",msg:`لمست الشاشة ${taps} مرة يا {n}! ترا التحميل وهمي أصلًا، كنت نايم 😴`,p:"yawn"})},1600)},3500)}
+        later(()=>{const ok=taps<=3;finish(ok,ok?{title:"صبور! نادر 🧘",msg:"{تحمّلت|تحمّلتي} التحميل ثلاث مرات وما {لمست|لمستي} الشاشة يا {n}. {أنت تعيش|أنتِ تعيشين} وين؟ 😂",p:"yawn"}:{title:"صبرك خلص 😤",msg:`{لمست|لمستي} الشاشة ${taps} مرة يا {n}! ترا التحميل وهمي أصلًا، كنت نايم 😴`,p:"yawn"})},1600)},3500)}
     later(step,130);
   };
   later(step,800);
@@ -449,10 +560,10 @@ type(){
   const draw=()=>{$("#kb").innerHTML=keys().map(c=>`<button class="btn" data-k="${esc(c)}">${esc(c)}</button>`).join("");$("#ty").textContent=typed.join("")||" "};
   draw();
   $("#kb").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||done)return;typed.push(b.dataset.k);SFX.tick();draw();
-    if(typed.join("")===target.join("")){done=true;finish(true,{msg:"عرفت تكتب اسمك يا {n}! نبي نعطيك شهادة ✍️🎓"})}
+    if(typed.join("")===target.join("")){done=true;finish(true,{msg:"{عرفت تكتب|عرفتي تكتبين} اسمك يا {n}! نبي نعطيك شهادة ✍️🎓"})}
     else if(typed.length>=target.length+3){typed=[];draw();say("ههه غلط، عيد من الأول 😂","point","laugh",1500);SFX.bad()}};
   $("#bk").onclick=()=>{typed.pop();draw()};
-  every(()=>{left--;if(left<=0&&!done){done=true;finish(false,{title:"ما عرفت تكتب اسمك! 🤦",msg:"30 ثانية يا {n} وما قدرت تكتب اسمك؟ وش بقى؟ 😂"})}},1000);
+  every(()=>{left--;if(left<=0&&!done){done=true;finish(false,{title:"ما {عرفت تكتب|عرفتي تكتبين} اسمك! 🤦",msg:"30 ثانية يا {n} وما {قدرت تكتب|قدرتي تكتبين} اسمك؟ وش بقى؟ 😂"})}},1000);
 },
 biggest(){
   G.max++;let r=0,good=0,tm,best;
@@ -471,8 +582,8 @@ press(){
   say(fill("50 بس يا {n}، يلا"),"thumb");
   $("#pb").onclick=()=>{n++;$("#pn").textContent=n;SFX.tick();
     if(n===49&&round===0){round=1;n=0;$("#pn").textContent=0;SFX.bad();buzz();raise(3,2);say("أوبس 😬 انمسح العداد… عيد","point","laugh",2400)}
-    else if(n===49&&round===1){$("#pb").disabled=true;finish(true,{title:"خلاص يكفي 😂",p:"chest",msg:"ضغطت 98 مرة يا {n} على زر ما يسوي شي…<br><b>لو استغفرت 50 مرة كان أحسن لك 🤲</b>"})}
-    else if(n%10===0)say(fill(rnd(["كمّل يا {n} 💪","إصبعك تعب؟","قربت… ولا؟ 😏","ما شاء الله عليك"])),"thumb","hop",1300)};
+    else if(n===49&&round===1){$("#pb").disabled=true;finish(true,{title:"خلاص يكفي 😂",p:"chest",msg:"{ضغطت|ضغطتي} 98 مرة يا {n} على زر ما يسوي شي…<br><b>لو {استغفرت|استغفرتي} 50 مرة كان أحسن لك 🤲</b>"})}
+    else if(n%10===0)say(fill(rnd(["{كمّل|كمّلي} يا {n} 💪","إصبعك تعب؟","قربت… ولا؟ 😏","ما شاء الله عليك"])),"thumb","hop",1300)};
 },
 hold(){
   G.max++;let t0=0,raf=0,tries=0,done=false,shown=false,warned=false;const need=8000;
@@ -481,12 +592,12 @@ hold(){
   const hd=$("#hd");
   const tick=()=>{const el=Date.now()-t0,p=Math.min(100,el/need*100);hd.style.setProperty("--p",p+"%");$("#hs").textContent=(Math.max(0,(need-el)/1000)).toFixed(1);
     if(el>3000&&!shown){shown=true;const f=document.createElement("div");f.className="fake";f.innerHTML=`<img src="${E("mobile_phone")}" alt=""><div><b>رسالة جديدة 📩</b><br>${N()} تعال بسرعة!! 🚨</div>`;document.body.appendChild(f);later(()=>f.remove(),2500);SFX.pop();buzz(300)}
-    if(el>5500&&!warned){warned=true;say(fill("يا {n} شيل إصبعك، فيه أحد يناديك!"),"point","hop",1500)}
+    if(el>5500&&!warned){warned=true;say(fill("يا {n} {شيل|شيلي} إصبعك، فيه أحد يناديك!"),"point","hop",1500)}
     if(el>=need){done=true;cancelAnimationFrame(raf);return finish(true,{title:"صبرت! 🧘",msg:"ما أثرت فيك الرسالة يا {n}؟ قلبك حجر 🪨"})}
     raf=requestAnimationFrame(tick)};
   hd.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();try{hd.setPointerCapture(e.pointerId)}catch(_){}t0=Date.now();shown=false;warned=false;raf=requestAnimationFrame(tick)});
   const up=()=>{if(done||!t0)return;cancelAnimationFrame(raf);t0=0;tries++;hd.style.setProperty("--p","0%");$("#hs").innerHTML="اضغط<br>ولا تشيل";SFX.bad();
-    if(tries>=3){done=true;return finish(false,{title:"شلت إصبعك! 😂",msg:"ثلاث محاولات يا {n} وما قدرت تمسك 8 ثواني؟ 🫠"})}
+    if(tries>=3){done=true;return finish(false,{title:"شلت إصبعك! 😂",msg:"ثلاث محاولات يا {n} وما {قدرت تمسك|قدرتي تمسكين} 8 ثواني؟ 🫠"})}
     $("#ht").textContent=`المحاولة ${tries+1} من 3`;say("ههه شلته 😂 عيد","peace","laugh",1500)};
   hd.addEventListener("pointerup",up);hd.addEventListener("pointercancel",up);
   hd.addEventListener("contextmenu",e=>e.preventDefault());
@@ -496,28 +607,52 @@ count(){
   G.max++;const sheep=6+Math.floor(Math.random()*3),ele=3;
   const items=shuffle([...Array(sheep).fill("ewe"),...Array(ele).fill("elephant")]);
   frame(`<div class="card">${head("عدّ الخرفان بسرعة! 🐑","معك 3 ثواني")}<div class="scatter">${items.map((n,i)=>`<img src="${E(n)}" style="left:${(i%4)*24+Math.random()*6}%;top:${Math.floor(i/4)*32+Math.random()*8}%" alt="">`).join("")}</div></div>`);
-  say(fill("عدّ الخرفان يا {n}!"),"finger");
+  say(fill("{عدّ|عدّي} الخرفان يا {n}!"),"finger");
   later(()=>{
     frame(`<div class="card">${head("كم فيل كان فيه؟ 🐘","😈 كنت تعد الخرفان؟")}${opts(["2","3","4","5"],"data-v")}</div>`);
     say(fill("هههه سألتك عن الفيلة يا {n}"),"point","laugh");
-    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.textContent==="3";finish(ok,ok?{msg:"عدّيت الفيلة بعد؟ أنت مو طبيعي يا {n} 🐘"}:{msg:"كانوا 3 فيلة! وأنت مشغول تعد الخرفان يا {n} 🐑😂"})})},3000);
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.textContent==="3";finish(ok,ok?{msg:"{عدّيت|عدّيتي} الفيلة بعد؟ {أنت مو طبيعي|أنتِ مو طبيعية} يا {n} 🐘"}:{msg:"كانوا 3 فيلة! {وأنت مشغول تعد|وأنتِ مشغولة تعدين} الخرفان يا {n} 🐑😂"})})},3000);
 },
 watch(){
   G.max++;
   frame(`<div class="card">${head("سؤال عن عمو سلمان 👀","كان قدامك طول اللعبة")}<div class="q" style="font-size:26px">ساعة عمو سلمان في أي يد؟</div>${opts(["اليمين","اليسار","ما يلبس ساعة"])}</div>`);
   hush();host.hidden=true;
-  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{host.hidden=false;const ok=+b.dataset.i===1;finish(ok,ok?{p:"heart",msg:"تراقبني يا {n}؟ 😳 حبيت الاهتمام ❤️"}:{p:"cross",msg:"في اليسار! كنت قدامك طول الوقت يا {n} وما انتبهت لي؟ زعلت 😤"})});
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{host.hidden=false;const ok=+b.dataset.i===1;finish(ok,ok?{p:"heart",msg:"{تراقبني|تراقبيني} يا {n}؟ 😳 حبيت الاهتمام ❤️"}:{p:"cross",msg:"في اليسار! كنت قدامك طول الوقت يا {n} وما {انتبهت|انتبهتي} لي؟ زعلت 😤"})});
 },
 fake(){
   frame(`<div class="card" style="text-align:center"><img src="${E("party_popper")}" style="width:110px" alt=""><div class="q">مبروووك يا ${N()}!</div><p>أنت الشخص رقم <b>1,000,000</b> اللي يوصل هنا!<br>ربحت آيفون جديد 📱</p><button class="btn main" id="fk">استلم جائزتك الحين 🎁</button></div>`);
-  confetti();say(fill("مبروك يا {n}! تستاهل 🥳"),"heart");
+  confetti();say(fill("مبروك يا {n}! {تستاهل|تستاهلين} 🥳"),"heart");
   $("#fk").onclick=()=>finish(null,{title:"أمزح 😂",p:"point",msg:"وش آيفون يا {n}؟ هذي لعبة ترفع الضغط مو مسابقة 🤡",pic:`<img src="${E("clown_face")}" style="width:90px" alt="">`});
+},
+duel1(){duel("rps")},
+duel2(){duel("react")},
+rate(){
+  $("#sv").hidden=true;
+  frame(`<div class="card rate" style="text-align:center"><div class="q">قبل النتيجة… {قيّم|قيّمي} عمو سلمان ⭐</div><p class="sub">رأيك يهمنا (مرة)</p><div class="stars" id="st">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i} نجوم">⭐</button>`).join("")}</div><p class="note" id="sn" style="margin-top:12px">{اختر|اختاري} كم نجمة</p></div>`.replace(/\{([^{}|]*)\|([^{}]*)\}/g,(m,a,b)=>FEM?b:a));
+  say(fill("{قيّمني|قيّميني} بأمانة يا {n} 😇"),"heart");
+  let busy=false;
+  $("#st").onclick=async e=>{const b=e.target.closest("[data-s]");if(!b||busy)return;busy=true;const k=+b.dataset.s;
+    const bs=[...$("#st").querySelectorAll("[data-s]")];bs.forEach((x,i)=>x.classList.toggle("on",i<k));SFX.tick();
+    $("#sn").textContent=k+" نجوم؟ 🤨";say(fill(k<5?"نعم؟؟ "+k+" بس؟ 😤 خلني أعدّلها":"خمس؟ قليلة علي 😏"),"stop","hop",2500);await sleep(1200);
+    for(let i=k;i<5;i++){bs[i].classList.add("on");SFX.tick();await sleep(300)}
+    const c=document.createElement("button");c.className="crown on";c.textContent="👑";$("#st").appendChild(c);SFX.good();confetti();
+    $("#sn").innerHTML="<b>عدّلتها لك 😌 أنا أشوف نفسي فوق التقييم</b>";say("أنا فوق التقييم 👑","heart","hop",2500);await sleep(2200);
+    frame(`<div class="card rate" style="text-align:center"><div class="q">وش رأيك في عمو سلمان؟ 🤔</div><div id="ro">${["ممل 😴","عادي 😐","ثقيل دم 🙄","حلو 🙂"].map(x=>`<button class="btn">${x}</button>`).join("")}</div></div>`);
+    say(fill("{فكّر|فكّري} زين قبل ما {تختار|تختارين} 😏"),"think");
+    $("#ro").onclick=async e2=>{const b2=e2.target.closest(".btn");if(!b2||$("#ro").dataset.done)return;$("#ro").dataset.done=1;
+      b2.style.background="#e8f0ff";SFX.tick();await sleep(700);
+      [...$("#ro").children].forEach(x=>x.classList.add("x"));SFX.bad();
+      const best=document.createElement("button");best.className="btn best";best.textContent="أسطورة زمانه، ما منه اثنين 👑";$("#ro").prepend(best);SFX.good();
+      say(fill("اخترت لك الأصح يا {n} 😌 لا {تشكرني|تشكريني}"),"chest","hop",0);
+      await sleep(1600);const go=document.createElement("button");go.className="btn main";go.textContent="شوف نتيجتك ⬅";$("#ro").after(go);go.onclick=()=>{hush();G.i++;run()};
+    };
+  };
 },
 final(){
   G.max++;
   frame(`<div class="card">${head("آخر شي! 🏁","اضغط الزر <b>الأخضر</b> عشان تشوف نتيجتك")}<button class="btn green" data-v="g">الأحمر</button><button class="btn main" data-v="r">الأخضر</button><button class="btn blue" data-v="b">الأصفر</button></div>`);
-  say(fill("الأخضر يا {n}، لا تخربها بالآخر"),"thumb");
-  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.dataset.v==="g";finish(ok,ok?{msg:"ضغطت اللون مو الكلمة يا {n}. تعلمت أخيرًا 🎓"}:{msg:"الزر الأخضر هو اللي مكتوب عليه «الأحمر» يا {n} 😂 خربتها بآخر ثانية"})});
+  say(fill("الأخضر يا {n}، {لا تخربها|لا تخربينها} بالآخر"),"thumb");
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.dataset.v==="g";finish(ok,ok?{msg:"{ضغطت|ضغطتي} اللون مو الكلمة يا {n}. {تعلمت|تعلمتي} أخيرًا 🎓"}:{msg:"الزر الأخضر هو اللي مكتوب عليه «الأحمر» يا {n} 😂 {خربتها|خربتيها} بآخر ثانية"})});
 }
 };
 
@@ -549,25 +684,26 @@ function results(){
 }
 
 function start(){
-  stopAll();$("#sv").hidden=true;$("#pg").style.width="0";host.hidden=true;$("#ttl").textContent="ارفع ضغطك 😤";
+  stopAll();$("#sv").hidden=true;$("#pg").style.width="0";host.hidden=true;$("#ttl").textContent="تحدي الذكاء 🧠";$("#bp").hidden=true;
   const best=store.get("dg_best",null);
-  const back=prevSaves?rnd([`المرة اللي فاتت ضغطت «احفظ تقدمك» ${prevSaves} مرة وما انحفظ شي 😂 عسى تعلّمت؟`,`أهلًا بعودتك! سجلك عندي: ${prevSaves} محاولة حفظ فاشلة 📝`,`رجعت؟ لا تقول إنك جاي تحفظ تقدمك مرة ثانية 🙄 (${prevSaves} مرة قبل)`]):(visits?"رجعت؟ شكلك تحب الإهانة 😏":"");
+  const back=false&&prevSaves?rnd([`المرة اللي فاتت ضغطت «احفظ تقدمك» ${prevSaves} مرة وما انحفظ شي 😂 عسى تعلّمت؟`,`أهلًا بعودتك! سجلك عندي: ${prevSaves} محاولة حفظ فاشلة 📝`,`رجعت؟ لا تقول إنك جاي تحفظ تقدمك مرة ثانية 🙄 (${prevSaves} مرة قبل)`]):(visits?"":"");
   app.innerHTML=`<div class="hero"><img class="salman enter" src="${P("wave")}" alt="عمو سلمان"></div>
-   <div class="card" style="text-align:center"><h1 style="font-size:40px;color:var(--red)">ارفع ضغطك</h1><p style="margin-top:0">السلام عليكم! أنا <b>عمو سلمان</b> 👋<br>عندي لك 30 مرحلة سهلة جدًا… على الأقل هذا اللي أقوله 😈</p>
+   <div class="card" style="text-align:center"><h1 style="font-size:36px;color:var(--red)">تحدي الذكاء مع عمو سلمان 🧠</h1><p style="margin-top:0">السلام عليكم! أنا <b>عمو سلمان</b> 👋<br>اختبار ذكاء وسرعة بديهة من 30 سؤال. خلنا نشوف قد ايش أنت ذكي!</p>
    ${back?`<p class="note">${esc(back)}</p>`:""}
-   <label for="nm" class="small">وش اسمك؟ عشان أعرف مين أتمسخر عليه</label>
+   <div class="gsel" id="gs"><button data-g="0" class="${FEM?"":"on"}">👦 ولد</button><button data-g="1" class="${FEM?"on":""}">👧 بنت</button></div><label for="nm" class="small">وش اسمك؟</label>
    <input class="name" id="nm" maxlength="14" placeholder="اسمك هنا" value="${esc(NAME)}">
-   <button class="btn main" id="go">ابدأ (لو تتحمل) 😤</button>
-   ${best!=null?`<p class="small">أفضل نتيجة لك: ${best}</p>`:""}<p class="small">شغّل الصوت 🔊 وخلّ أحد يشوف وجهك وأنت تلعب</p></div>`;
+   <button class="btn main" id="go">ابدأ الاختبار 🚀</button>
+   ${best!=null?`<p class="small">أفضل نتيجة لك: ${best}</p>`:""}<p class="small">شغّل الصوت 🔊 للتجربة الكاملة</p></div>`;
+  $("#gs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;FEM=b.dataset.g==="1";store.set("dg_fem",FEM);[...$("#gs").children].forEach(x=>x.classList.toggle("on",x===b))};
   $("#go").onclick=()=>{
     const v=$("#nm").value.trim().slice(0,14);
     if(!v){const i=$("#nm");i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");i.focus();return}
     NAME=v;store.set("dg_name",NAME);visits++;store.set("dg_visits",visits);
     try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
-    $("#ttl").textContent="عمو سلمان × "+NAME;
+    $("#ttl").textContent="عمو سلمان × "+NAME;$("#bp").hidden=true;
     G={i:0,score:0,max:0,sys:120,dia:80,saves:0};setBP();
     run();
-    say(fill("أهلًا {n}… شكلك تحسب نفسك ذكي. نشوف 😏"),"chest","enter",3200);
+    if(prevSaves)setTimeout(()=>say(fill(rnd([`أهلًا بعودتك يا {n}! المرة اللي فاتت {ضغطت|ضغطتي} «احفظ» ${prevSaves} مرة وما انحفظ شي 😂 عسى {تعلّمت|تعلّمتي}؟`,`سجلك عندي يا {n}: ${prevSaves} محاولة حفظ فاشلة 📝 لا {تعيدها|تعيدينها} 😏`])),"point","laugh",5000),300);
   };
 }
 setBP();start();
