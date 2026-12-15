@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>ارفع ضغطك</title>
+<meta name="description" content="تحدي من 15 مرحلة مضحكة وخبيثة: صور نصها مخفي، زر يهرب، ألوان كذابة، وصرصور ما ينمسك. شارك نتيجتك وتحدى أهلك وأصحابك.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd23f;--ink:#1b1b1b;--card:#fff;--red:#e63946;--blue:#1d7fd8;--line:#1b1b1b;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:manipulation}
+h1,h2,.disp{font-family:Lalezar,"IBM Plex Sans Arabic",sans-serif;font-weight:400;line-height:1.15;margin:0 0 .3em}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:3px solid var(--line);background:var(--card)}
+header .t{font-family:Lalezar;font-size:22px;color:var(--red);flex:1}
+.bp{font-weight:700;font-size:14px;background:var(--red);color:#fff;border-radius:999px;padding:4px 10px;direction:ltr}
+.icon{width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:20px;cursor:pointer}
+.prog{height:10px;background:#fff;border-bottom:3px solid var(--line)}.prog i{display:block;height:100%;background:var(--red);transition:width .4s}
+main{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px;box-shadow:5px 5px 0 var(--line);margin-bottom:16px}
+.q{font-family:Lalezar;font-size:30px;text-align:center;margin:4px 0 12px}
+.sub{text-align:center;color:#555;font-size:15px;margin:-6px 0 10px}
+.btn{display:block;width:100%;min-height:56px;margin:10px 0;border:3px solid var(--line);border-radius:16px;background:#fff;font-weight:700;font-size:19px;cursor:pointer;box-shadow:3px 3px 0 var(--line);padding:8px 12px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.main{background:var(--red);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn:focus-visible,.icon:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.opts{display:grid;gap:4px}
+.pic{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:16px;background:#bfe9ff}
+.cover{transition:transform 1s cubic-bezier(.6,-0.4,.3,1.4)}
+.cover.open{transform:translateX(200px)}
+.arena{position:relative;height:330px;border:3px dashed var(--line);border-radius:16px;background:#fff8d6;overflow:hidden;touch-action:none}
+.runner{position:absolute;width:150px;min-height:56px;transition:left .18s,top .18s}
+.roach{position:absolute;width:74px;height:74px;transition:left .5s,top .5s,transform .3s;cursor:pointer}
+.big{font-family:Lalezar;font-size:64px;text-align:center;margin:8px 0;line-height:1}
+.timer{height:12px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;margin:8px 0}.timer i{display:block;height:100%;background:var(--red);width:100%}
+.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sw{height:74px;border:3px solid var(--line);border-radius:16px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.loader{height:34px;border:3px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.loader i{display:block;height:100%;background:var(--blue);width:0}
+.nope{width:190px;height:190px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;border:5px solid var(--line);background:var(--red);color:#fff;font-family:Lalezar;font-size:30px;cursor:pointer;box-shadow:0 8px 0 #8d1d27}
+.nope:active{transform:translateY(6px);box-shadow:0 2px 0 #8d1d27}
+.save{position:fixed;inset-inline:16px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:528px;margin:auto;z-index:5;background:#fff;border:3px solid var(--line);border-radius:16px;min-height:52px;font-weight:700;font-size:17px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal .card{max-width:440px;width:100%;text-align:center;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}70%{transform:scale(1.05) rotate(2deg)}100%{transform:none;opacity:1}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.shake{animation:shake .4s}
+.emo{font-size:72px;line-height:1;margin:6px 0}
+.score{font-family:Lalezar;font-size:72px;color:var(--red);text-align:center;line-height:1;direction:ltr}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hero{text-align:center}
+.hero svg{width:min(300px,80vw);height:auto}
+.note{background:#fff3b0;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;text-align:center;font-weight:600}
+.small{font-size:14px;color:#555;text-align:center}
+</style>
+<header><span class="t">ارفع ضغطك 😤</span><span class="bp" id="bp">120/80</span><button class="icon" id="snd" aria-label="الصوت">🔊</button></header>
+<div class="prog"><i id="pg" style="width:0"></i></div>
+<main id="app"><div class="hero"><h1>ارفع ضغطك</h1><p>جاري التحميل…</p></div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- الصوت ---------- */
+let ac=null,muted=store.get("dg_mute",false);
+$("#snd").textContent=muted?"🔇":"🔊";
+$("#snd").onclick=()=>{muted=!muted;store.set("dg_mute",muted);$("#snd").textContent=muted?"🔇":"🔊"};
+function beep(kind){
+  if(muted)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const t=ac.currentTime;
+    if(kind==="bad"){o.type="sawtooth";o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(70,t+.55);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.6)}
+    else if(kind==="good"){o.type="triangle";o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.12);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.4)}
+    else{o.type="square";o.frequency.setValueAtTime(kind==="boing"?180:520,t);if(kind==="boing")o.frequency.exponentialRampToValueAtTime(600,t+.15);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.start(t);o.stop(t+.18)}
+  }catch(e){}
+}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}};
+
+/* ---------- الحالة ---------- */
+let G={i:0,score:0,max:0,sys:120,dia:80,saves:0};
+let prevSaves=store.get("dg_saves_total",0);
+let visits=store.get("dg_visits",0);
+const setBP=()=>{$("#bp").textContent=G.sys+"/"+G.dia};
+const raise=(s,d)=>{G.sys=Math.min(220,G.sys+s);G.dia=Math.min(140,G.dia+d);setBP();const b=$("#bp");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")};
+
+/* ---------- الرسومات ---------- */
+const SVG=(inner,bg="#bfe9ff")=>`<svg class="pic" viewBox="0 0 320 220" role="img"><rect width="320" height="220" fill="${bg}"/><rect y="196" width="320" height="24" fill="#8fd16a"/>${inner}`;
+const COVER=`<g class="cover"><rect x="160" y="0" width="160" height="220" fill="#ffd23f" stroke="#1b1b1b" stroke-width="4"/><text x="240" y="125" font-size="60" text-anchor="middle">❓</text></g></svg>`;
+const ART={
+horseFish:`<g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round">
+ <path d="M160 150 L210 150 Q246 140 252 122 Q246 104 210 95 L160 95Z" fill="#2ec4b6"/>
+ <path d="M248 122 L304 84 L292 122 L304 160Z" fill="#1a9e92"/><path d="M182 96 L204 68 L218 97Z" fill="#1a9e92"/><path d="M190 150 L205 170 L215 149Z" fill="#1a9e92"/>
+ <g fill="none" stroke-width="2.5"><path d="M175 108 q10 10 0 20"/><path d="M195 104 q10 12 0 26"/><path d="M215 106 q10 12 0 24"/><path d="M185 125 q10 10 0 20"/><path d="M205 128 q10 10 0 18"/></g>
+ <rect x="76" y="138" width="15" height="58" rx="5" fill="#a0612e"/><rect x="108" y="138" width="15" height="58" rx="5" fill="#a0612e"/>
+ <rect x="74" y="190" width="19" height="9" rx="3" fill="#333"/><rect x="106" y="190" width="19" height="9" rx="3" fill="#333"/>
+ <path d="M160 150 L92 150 Q60 150 60 124 Q60 95 92 95 L160 95Z" fill="#a0612e"/>
+ <path d="M66 112 L96 100 L66 44 L42 56Z" fill="#a0612e"/>
+ <ellipse cx="44" cy="50" rx="30" ry="18" fill="#a0612e" transform="rotate(-25 44 50)"/>
+ <ellipse cx="22" cy="66" rx="16" ry="12" fill="#7d4520"/>
+ <path d="M60 32 L68 12 L74 36Z" fill="#a0612e"/>
+ <path d="M70 34 Q86 50 80 70 Q94 82 88 104 L96 100 Q102 70 76 36Z" fill="#4a2a12"/></g>
+ <circle cx="50" cy="42" r="6" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><circle cx="51" cy="43" r="3" fill="#1b1b1b"/><circle cx="16" cy="66" r="3" fill="#1b1b1b"/>`,
+catChicken:`<g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round">
+ <g fill="#ffd166"><path d="M190 180 L186 198 M186 198 l-10 2 M186 198 l10 2"/><path d="M225 180 L222 198 M222 198 l-10 2 M222 198 l10 2"/></g>
+ <path d="M190 180 L186 198" fill="none" stroke="#e09f1f" stroke-width="5"/><path d="M225 180 L222 198" fill="none" stroke="#e09f1f" stroke-width="5"/>
+ <ellipse cx="262" cy="96" rx="12" ry="30" fill="#fff" transform="rotate(30 262 96)"/><ellipse cx="276" cy="110" rx="11" ry="28" fill="#fff" transform="rotate(55 276 110)"/>
+ <path d="M160 105 L200 105 Q252 100 262 142 Q252 182 200 182 L160 182Z" fill="#fff"/>
+ <path d="M190 128 Q228 120 236 146 Q214 160 192 150Z" fill="#f1f1f1"/>
+ <rect x="96" y="160" width="16" height="38" rx="6" fill="#f4a261"/><rect x="126" y="160" width="16" height="38" rx="6" fill="#f4a261"/>
+ <path d="M160 105 L120 105 Q80 110 80 145 Q80 180 120 182 L160 182Z" fill="#f4a261"/>
+ <path d="M104 120 l10 0 M100 140 l14 0 M108 160 l10 0" fill="none" stroke="#c96f2c" stroke-width="5"/>
+ <path d="M52 52 L48 14 L78 40Z" fill="#f4a261"/><path d="M118 52 L124 14 L94 40Z" fill="#f4a261"/>
+ <circle cx="86" cy="82" r="42" fill="#f4a261"/></g>
+ <ellipse cx="70" cy="76" rx="8" ry="11" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><ellipse cx="102" cy="76" rx="8" ry="11" fill="#fff" stroke="#1b1b1b" stroke-width="2"/>
+ <circle cx="72" cy="79" r="4" fill="#1b1b1b"/><circle cx="100" cy="79" r="4" fill="#1b1b1b"/>
+ <path d="M80 94 l6 6 l6 -6Z" fill="#e5737a" stroke="#1b1b1b" stroke-width="2"/><path d="M86 100 q-6 8 -12 4 M86 100 q6 8 12 4" fill="none" stroke="#1b1b1b" stroke-width="2.5"/>
+ <g stroke="#1b1b1b" stroke-width="2"><path d="M60 96 L28 90 M60 102 L28 106"/><path d="M112 96 L144 90 M112 102 L144 106"/></g>`,
+camelRocket:`<g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round">
+ <path d="M266 120 L318 104 L300 138 L318 172 L266 156Z" fill="#ff9f1c"/><path d="M266 128 L300 120 L288 138 L300 156 L266 148Z" fill="#ffd23f"/>
+ <path d="M250 116 L268 122 L268 154 L250 160Z" fill="#6c757d"/>
+ <path d="M220 110 L250 90 L250 116Z" fill="#e63946"/><path d="M220 166 L250 186 L250 160Z" fill="#e63946"/>
+ <rect x="160" y="110" width="92" height="56" fill="#d9dee5"/><rect x="200" y="110" width="12" height="56" fill="#e63946"/>
+ <circle cx="182" cy="138" r="11" fill="#7fd3ff"/>
+ <rect x="92" y="152" width="12" height="46" rx="4" fill="#d4a373"/><rect x="128" y="152" width="12" height="46" rx="4" fill="#d4a373"/>
+ <path d="M160 166 L98 166 Q86 166 86 152 L86 128 Q86 114 100 112 Q118 52 160 86Z" fill="#d4a373"/>
+ <path d="M96 130 Q70 110 66 70 L48 74 Q52 120 90 146Z" fill="#d4a373"/>
+ <ellipse cx="44" cy="68" rx="26" ry="15" fill="#d4a373"/><path d="M54 54 L60 42 L66 58Z" fill="#d4a373"/></g>
+ <circle cx="48" cy="62" r="5" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><circle cx="48" cy="63" r="2.5" fill="#1b1b1b"/>
+ <path d="M24 74 q8 6 16 2" fill="none" stroke="#1b1b1b" stroke-width="2.5"/><circle cx="22" cy="66" r="2" fill="#1b1b1b"/>`
+};
+const ROACH=`<svg viewBox="0 0 80 80" width="74" height="74"><g stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" fill="none"><path d="M26 34 L8 22 M24 44 L6 46 M26 54 L10 68 M54 34 L72 22 M56 44 L74 46 M54 54 L70 68 M34 18 L22 2 M46 18 L58 2"/></g><ellipse cx="40" cy="46" rx="17" ry="26" fill="#7a4a1c" stroke="#1b1b1b" stroke-width="3"/><path d="M40 24 L40 70" stroke="#1b1b1b" stroke-width="2"/><circle cx="40" cy="22" r="10" fill="#5a3410" stroke="#1b1b1b" stroke-width="3"/><circle cx="36" cy="20" r="3" fill="#fff"/><circle cx="44" cy="20" r="3" fill="#fff"/><circle cx="36" cy="20" r="1.5" fill="#1b1b1b"/><circle cx="44" cy="20" r="1.5" fill="#1b1b1b"/></svg>`;
+const GAUGE=`<svg viewBox="0 0 300 180" aria-hidden="true"><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#1b1b1b" stroke-width="34" stroke-linecap="round"/><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/><path d="M30 160 A120 120 0 0 1 90 56" fill="none" stroke="#8fd16a" stroke-width="24" stroke-linecap="round"/><path d="M210 56 A120 120 0 0 1 270 160" fill="none" stroke="#e63946" stroke-width="24" stroke-linecap="round"/><g class="needle" style="transform-origin:150px 160px;transform:rotate(55deg);transition:transform 1.4s cubic-bezier(.5,-0.5,.3,1.6)"><path d="M150 160 L144 154 L150 50 L156 154Z" fill="#1b1b1b"/></g><circle cx="150" cy="160" r="16" fill="#e63946" stroke="#1b1b1b" stroke-width="4"/><text x="40" y="150" font-size="26">😌</text><text x="236" y="150" font-size="26">🤬</text></svg>`;
+
+/* ---------- عبارات التمسخر ---------- */
+const BURN=["نشتري لك نظارة ولا نحجز لك عند طبيب العيون؟ 👓","جدي عمره 90 وجاوبها وهو نايم 👴","عادي، مو لازم تكون ذكي عشان تكون إنسان طيب 🙂","حتى الصرصور حقنا ضحك عليك 🪳","متأكد إنك صحيت من النوم؟ ☕","خلاص نزّل الجوال وروح نام 😴","تبي نكلم أحد يساعدك؟ 📞","الإجابة كانت قدامك، بس أنت كنت ورا 🙃","مخك على وضع توفير الطاقة؟ 🔋","لو الغلط رياضة كان أخذت ذهبية 🥇"];
+const PRAISE=["صح! بس لا تشوف نفسك 😏","تمام… أكيد بالصدفة 🎲","حلوة، جدتك أكيد علمتك 👵","ماشي، بس المرحلة الجاية بتوريك 😈"];
+const SAVE_LINES=["صدقت؟ 😂 ما فيه حفظ ولا شي. كمّل عشان ما تعيد من الأول، شكل صبرك قليل","مرة ثانية؟ قلنا لك ما فيه حفظ 🙃 الزر هذا للتجميل","تبي تحفظ ايش بالضبط؟ نتيجتك؟ صدقني ما تستاهل 📉","سجّلنا عندنا: هذا الشخص يضغط أي زر يشوفه 📝","الزر هذا مثل وعودك… ما ينفذ شي 😌","خلاص يا رجال، ضغطك صار يرفع أكثر منا 🩺"];
+
+/* ---------- المراحل ---------- */
+const STAGES=[
+ {k:"half",art:"horseFish",q:"سهلة: وش هذا الحيوان؟",o:["حصان","حمار","غزال"],name:"حصان سمكة 🐴🐟",scored:false},
+ {k:"trick",q:"كم شهر في السنة فيه 28 يوم؟",o:["شهر واحد","12 شهر","4 شهور"],a:1,why:"كل الشهور فيها 28 يوم… وزيادة 😂"},
+ {k:"run"},
+ {k:"colors"},
+ {k:"half",art:"catChicken",q:"طيب هذي أكيد تعرفها، وش هذا؟",o:["قطو","أسد صغير","نمر"],name:"قطو دجاجة 🐱🐔",scored:false},
+ {k:"math"},
+ {k:"trick",q:"في سباق، تجاوزت اللي في المركز الثاني. وش مركزك الحين؟",o:["الأول","الثاني","الثالث"],a:1,why:"تجاوزت الثاني يعني أخذت مكانه: أنت الثاني 🏃"},
+ {k:"nope"},
+ {k:"memory"},
+ {k:"half",art:"camelRocket",q:"آخر صورة، ركّز زين: وش هذا؟",o:["جمل","ناقة","جمل نفّاث 🚀"],a:2,name:"جمل نفّاث 🐪🚀",scored:true},
+ {k:"roach"},
+ {k:"trick",q:"وش الشي اللي كل ما أخذت منه يكبر؟",o:["الحفرة","الكيكة","الراتب"],a:0,why:"الحفرة! كل ما حفرت كبرت 🕳️"},
+ {k:"loading"},
+ {k:"press"},
+ {k:"fake"}
+];
+
+/* ---------- الهيكل ---------- */
+function frame(inner){
+  app.innerHTML=inner;
+  $("#pg").style.width=(G.i/STAGES.length*100)+"%";
+  let s=document.querySelector(".save");
+  if(!s){s=document.createElement("button");s.className="save";s.textContent="💾 احفظ تقدمك";s.onclick=onSave;document.body.appendChild(s)}
+  s.hidden=false;
+}
+function onSave(){
+  G.saves++;prevSaves++;store.set("dg_saves_total",prevSaves);raise(6,4);beep("bad");buzz();
+  const line=G.saves<=SAVE_LINES.length?SAVE_LINES[G.saves-1]:`هذي المرة رقم ${G.saves}! ضغطك صار ${G.sys}/${G.dia} وأنت للحين تدور على زر الحفظ 🫠`;
+  modal(`<div class="emo">🤣</div><h2>تم الحفظ… أمزح</h2><p>${line}</p><button class="btn main" data-close>طيب طيب، بكمّل</button>`);
+}
+function modal(html){
+  const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card">${html}</div>`;document.body.appendChild(m);
+  return new Promise(res=>{m.addEventListener("click",e=>{const b=e.target.closest("[data-close]");if(b){m.remove();res(b.dataset.close)}})});
+}
+async function finish(ok,{title,msg,emo,pic}={}){
+  if(ok===true){G.score++;beep("good")}else if(ok===false){raise(9,6);beep("bad");buzz()}
+  title=title||(ok?"صح ✅":"غلط ❌");
+  msg=msg||(ok?rnd(PRAISE):rnd(BURN));
+  emo=emo||(ok?"😏":rnd(["🤣","😂","🙈","🤦","👓"]));
+  await modal(`${pic?pic:`<div class="emo">${emo}</div>`}<h2>${title}</h2><p>${msg}</p><button class="btn main" data-close>المرحلة الجاية ⬅</button>`);
+  G.i++;run();
+}
+const head=(t,sub="")=>`<p class="small">مرحلة ${G.i+1} من ${STAGES.length}</p><div class="q">${t}</div>${sub?`<p class="sub">${sub}</p>`:""}`;
+let cleanup=[];const later=(fn,ms)=>{const t=setTimeout(fn,ms);cleanup.push(()=>clearTimeout(t));return t};const every=(fn,ms)=>{const t=setInterval(fn,ms);cleanup.push(()=>clearInterval(t));return t};
+function run(){
+  cleanup.forEach(f=>f());cleanup=[];
+  if(G.i>=STAGES.length)return results();
+  const s=STAGES[G.i];
+  S[s.k](s);
+  window.scrollTo(0,0);
+}
+
+const S={
+half(s){
+  if(s.scored)G.max++;
+  frame(`<div class="card">${head(s.q,"نص الصورة مخفي، بس النص الثاني واضح… صح؟")}${SVG(ART[s.art])}${COVER}<div class="opts">${s.o.map((o,i)=>`<button class="btn" data-i="${i}">${o}</button>`).join("")}</div></div>`);
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=async()=>{
+    app.querySelectorAll("[data-i]").forEach(x=>x.disabled=true);
+    beep("boing");app.querySelector(".cover").classList.add("open");await sleep(1400);
+    const ok=s.a!=null&&+b.dataset.i===s.a;const pic=SVG(ART[s.art])+"</svg>";
+    if(s.scored)finish(ok,ok?{pic,title:"أخيرًا تعلّمت! 🎉",msg:"هذا "+s.name+". واضح إنك صرت تشك في كل شي، ممتاز 😏",emo:"🧠"}:{pic,title:"غلط ❌",msg:"هذا "+s.name+"! ثلاث صور وللحين تصدّق النص اللي تشوفه؟ "+rnd(BURN)});
+    else finish(null,{pic,title:"غلط ❌ 😂",msg:"هذا "+s.name+"!<br>"+rnd(["نشتري لك نظارة ولا إنك تقدمت بالعمر؟ 👓👴","وين عيونك؟ الذيل كان باين… بالخيال 🙈","قلنا لك سهلة، ما قلنا إنها صادقة 😈"]),emo:"🤣"});
+    if(!s.scored)raise(7,4);
+  });
+},
+trick(s){
+  frame(`<div class="card">${head(s.q)}<div class="opts">${s.o.map((o,i)=>`<button class="btn" data-i="${i}">${o}</button>`).join("")}</div></div>`);
+  G.max++;
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===s.a;finish(ok,{msg:(ok?rnd(PRAISE):rnd(BURN))+"<br><b>"+s.why+"</b>"})});
+},
+run(){
+  G.max++;let n=0;const lines=["ههههه 😝","قريب… مو قريب 😂","إصبعك بطيء","يا الله شد حيلك 🐢","ترا الزر يضحك عليك","شوي شوي… لا 😜","آخر مرة… يمكن"];
+  frame(`<div class="card">${head("اضغط الزر عشان تعدّي","سهلة، زر واحد بس")}<p class="sub" id="tz">&nbsp;</p><div class="arena" id="ar"><button class="btn main runner" id="rb">اضغطني</button></div></div>`);
+  const ar=$("#ar"),rb=$("#rb");
+  const place=()=>{const w=ar.clientWidth-rb.offsetWidth,h=ar.clientHeight-rb.offsetHeight;rb.style.left=Math.random()*w+"px";rb.style.top=Math.random()*h+"px"};
+  rb.style.left=(ar.clientWidth-150)/2+"px";rb.style.top="130px";
+  rb.addEventListener("pointerdown",e=>{if(n<7){e.preventDefault();n++;beep("boing");$("#tz").textContent=lines[n-1];place();if(n===7){rb.textContent="خلاص تعبت 😮‍💨 اضغط";rb.classList.replace("main","blue")}}});
+  rb.addEventListener("click",()=>{if(n>=7)finish(true,{title:"أخيرًا! 😮‍💨",msg:"احتجت "+(n+1)+" محاولة عشان تضغط زر واحد. إنجاز تاريخي 🏆",emo:"🐢"})});
+},
+colors(){
+  G.max++;const C=[["أحمر","#e63946"],["أزرق","#1d7fd8"],["أخضر","#2a9d3f"],["أصفر","#f2b705"]];let r=0,good=0,t0=0,tm;
+  frame(`<div class="card">${head("الألوان الكذّابة","اضغط على <b>لون الكلمة</b> مو على اللي مكتوب. معك ثانيتين ونص!")}<div class="big" id="w">…</div><div class="timer"><i id="tb"></i></div><div class="swatches">${C.map((c,i)=>`<button class="sw" data-i="${i}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join("")}</div><p class="small" id="cs">0 من 6</p></div>`);
+  let ink=0;
+  const next=()=>{if(r>=6){const ok=good>=4;return finish(ok,{msg:`جبت ${good} من 6. `+(ok?rnd(PRAISE):"مخك قرأ الكلمة وعيونك نامت 👀 "+rnd(BURN))})}
+    r++;let word=Math.floor(Math.random()*4);ink=(word+1+Math.floor(Math.random()*3))%4;
+    const w=$("#w");w.textContent=C[word][0];w.style.color=C[ink][1];$("#cs").textContent=`${r} من 6 · صح ${good}`;
+    const bar=$("#tb");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width 2.5s linear";bar.style.width="0";
+    clearTimeout(tm);tm=later(()=>{beep("bad");next()},2500);
+  };
+  app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{clearTimeout(tm);if(+b.dataset.i===ink){good++;beep("tick")}else{beep("bad");buzz()}next()});
+  later(next,600);
+},
+math(){
+  G.max++;const Q=[["2 + 2 = ؟",["4","22","5","3"],"4"],["نص اثنين، زائد اثنين = ؟",["2","3","1","4"],"3"],["ساعتين إلا ربع، كم دقيقة؟",["115","95","105","120"],"105"]];let r=0,good=0,tm;
+  frame(`<div class="card">${head("الحساب الخبيث","4 ثواني لكل سؤال، والأزرار ما تثبت مكانها 😈")}<div class="big" id="mq" style="font-size:40px">…</div><div class="timer"><i id="tb"></i></div><div class="swatches" id="ma"></div></div>`);
+  const ask=()=>{if(r>=Q.length){const ok=good>=2;return finish(ok,{msg:`جبت ${good} من 3. `+(ok?rnd(PRAISE):"الآلة الحاسبة زعلانة منك 🧮 "+rnd(BURN))})}
+    const [q,o,a]=Q[r++];$("#mq").textContent=q;
+    const draw=()=>{$("#ma").innerHTML=shuffle(o).map(x=>`<button class="btn" data-v="${x}" style="margin:0">${x}</button>`).join("")};
+    draw();const sh=every(draw,900);
+    const bar=$("#tb");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width 4s linear";bar.style.width="0";
+    tm=later(()=>{clearInterval(sh);beep("bad");ask()},4000);
+    $("#ma").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;clearTimeout(tm);clearInterval(sh);if(b.dataset.v===a){good++;beep("tick")}else{beep("bad");buzz()}ask()};
+  };
+  later(ask,500);
+},
+nope(){
+  G.max++;let left=12,done=false;const lines=["اضغط بس مرة وحدة 🥺","ترا محد بيدري 🤫","فيه جائزة إذا ضغطت 🎁","الكل ضغط إلا أنت","يا شيخ اضغط، وش بيصير يعني؟","طيب لا تضغط… بس فكّر فيها 😏"];
+  frame(`<div class="card">${head("لا تضغط الزر الأحمر","بس اصبر 12 ثانية")}<div class="big" id="nc">12</div><button class="nope" id="nb">لا تضغط</button><p class="note" id="nl">ثق بنفسك</p></div>`);
+  $("#nb").onclick=()=>{if(done)return;done=true;finish(false,{title:"ضغطت!! 🤦",msg:"قلنا لك لا تضغط! ما قدرت تمسك نفسك "+(12-left)+" ثانية؟ 😂",emo:"🔴"})};
+  every(()=>{if(done)return;left--;$("#nc").textContent=left;if(left%2===0)$("#nl").textContent=rnd(lines);if(left<=0){done=true;finish(true,{title:"صمدت! 💪",msg:"أول مرة نشوف أحد يسمع الكلام. أكيد ما قريت التعليمات أصلًا 😏",emo:"🧘"})}},1000);
+},
+memory(){
+  G.max++;
+  frame(`<div class="card">${head("الذاكرة الخارقة","احفظ الأشياء الخمسة كويس! معك 6 ثواني")}<svg class="pic" viewBox="0 0 320 220"><rect width="320" height="220" fill="#7b3fe4"/><g font-size="46" text-anchor="middle"><text x="60" y="80">🍎</text><text x="160" y="70">🔑</text><text x="260" y="85">⌚</text><text x="100" y="175">🐱</text><text x="225" y="180">👓</text></g></svg><div class="big" id="mc">6</div></div>`);
+  let n=6;every(()=>{n--;const c=$("#mc");if(c)c.textContent=n;if(n===0){
+    frame(`<div class="card">${head("طيب… وش كان لون الخلفية؟","😈 ما سألناك عن الأشياء")}<div class="opts">${shuffle(["بنفسجي","أزرق","أخضر","وردي"]).map(x=>`<button class="btn" data-v="${x}">${x}</button>`).join("")}</div></div>`);
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.dataset.v==="بنفسجي";finish(ok,ok?{msg:"عيونك مثل الصقر 🦅… أو حظك حلو"}:{msg:"كانت بنفسجي! كنت مشغول تحفظ التفاحة؟ 🍎 "+rnd(BURN)})});
+    cleanup.forEach(f=>f());cleanup=[];
+  }},1000);
+},
+roach(){
+  G.max++;let hits=0,left=15,speed=900,done=false;
+  frame(`<div class="card">${head("امسك الصرصور! 🪳","اضغط عليه 5 مرات قبل 15 ثانية")}<p class="sub" id="rz">ضربات 0 من 5 · باقي 15</p><div class="arena" id="ar"><button class="roach" id="rr" aria-label="الصرصور" style="border:0;background:none;padding:0;left:120px;top:120px">${ROACH}</button></div></div>`);
+  const ar=$("#ar"),rr=$("#rr");
+  const move=()=>{rr.style.left=Math.random()*(ar.clientWidth-74)+"px";rr.style.top=Math.random()*(ar.clientHeight-74)+"px";rr.style.transform=`rotate(${Math.floor(Math.random()*360)}deg)`};
+  let mv=every(move,speed);
+  const upd=()=>$("#rz").textContent=`ضربات ${hits} من 5 · باقي ${left}`;
+  rr.addEventListener("pointerdown",e=>{e.preventDefault();if(done)return;
+    if(Math.random()<.3){beep("boing");move();$("#rz").textContent="هههه فاتك 😝";return}
+    hits++;beep("tick");buzz();upd();move();
+    if(hits>=5){done=true;return finish(true,{title:"مسكته! 🩴",msg:"الصرصور قدّم استقالته. بس ترا عنده إخوان 🪳🪳",emo:"🩴"})}
+    clearInterval(mv);speed=Math.max(380,speed-120);mv=every(move,speed);
+  });
+  every(()=>{if(done)return;left--;upd();if(left<=0){done=true;finish(false,{title:"هرب! 🪳",msg:`ضربته ${hits} مرات بس. الصرصور الحين يحكي عنك لأهله 😂`})}},1000);
+},
+loading(){
+  G.max++;let taps=0,phase=0;
+  frame(`<div class="card">${head("جاري تحميل المرحلة الجاية…","انتظر شوي")}<div class="loader"><i id="lb"></i></div><div class="big" id="lp" style="font-size:44px">0%</div><p class="note" id="ln">لا تلمس الشاشة عشان ما يخرب التحميل</p></div>`);
+  const tapper=()=>{taps++};document.addEventListener("pointerdown",tapper);cleanup.push(()=>document.removeEventListener("pointerdown",tapper));
+  let p=0;
+  const msgs=[["صار خطأ 🙃 نعيد التحميل من جديد",0],["أوه، النت قطع… نعيد 🤷",0]];
+  const step=()=>{
+    if(p<99){p+=Math.random()<.5?1:3;p=Math.min(p,99)}
+    $("#lb").style.width=p+"%";$("#lp").textContent=p+"%";
+    if(p>=99){
+      if(phase<2){const m=msgs[phase];phase++;later(()=>{$("#ln").textContent=m[0];p=0;beep("bad");later(loop,900)},1600);return}
+      later(()=>{$("#lb").style.width="100%";$("#lp").textContent="100%";const ok=taps<=3;
+        finish(ok,ok?{title:"صبور! نادر 🧘",msg:"تحمّلت التحميل مرتين وما لمست الشاشة. أنت تعيش وين؟ 😂"}:{title:"صبرك خلص 😤",msg:`لمست الشاشة ${taps} مرة! ترا الشاشة ما لها ذنب 📱 التحميل كان وهمي أصلًا 😂`})},1200);return}
+    later(step,60);
+  };
+  const loop=()=>step();later(loop,500);
+},
+press(){
+  G.max++;let n=0,round=0;
+  frame(`<div class="card">${head("اضغط الزر 50 مرة","سهلة، عدّ معنا")}<div class="score" id="pn">0</div><button class="nope" id="pb" style="background:var(--blue);box-shadow:0 8px 0 #0f4a80">اضغط!</button><p class="note" id="pl">يلا!</p></div>`);
+  $("#pb").onclick=()=>{
+    n++;$("#pn").textContent=n;beep("tick");
+    if(n===49&&round===0){round=1;n=0;$("#pn").textContent=0;$("#pl").textContent="أوبس 😬 انمسح العداد… عيد";beep("bad");buzz();raise(5,3)}
+    else if(n===49&&round===1){$("#pb").disabled=true;finish(true,{title:"خلاص يكفي 😂",msg:"صدقت إنك بتضغط 50؟ ضغطت 98 مرة على زر ما يسوي شي. احترامي لإصبعك 🫡",emo:"👆"})}
+    else if(n%10===0)$("#pl").textContent=rnd(["كمّل كمّل 💪","إصبعك تعب؟","قربت… ولا؟ 😏","ما شاء الله عليك"]);
+  };
+},
+fake(){
+  frame(`<div class="card" style="text-align:center"><div class="emo">🎉</div><div class="q">مبروووك!</div><p>أنت الشخص رقم <b>1,000,000</b> اللي يوصل هنا!<br>ربحت جوال جديد 📱</p><button class="btn main" id="fk">استلم جائزتك الحين 🎁</button></div>`);
+  $("#fk").onclick=()=>finish(null,{title:"أمزح 😂",msg:"وش جوال جديد؟ ترا هذي لعبة ترفع الضغط مو مسابقة. الجائزة إنك خلّصت 🏅",emo:"🤡"});
+}
+};
+
+/* ---------- النتيجة ---------- */
+function title(sc,mx){const p=sc/mx;
+  if(p<.25)return["مدير عام الغلطات 🤡","الكل ضحك، وأولهم الصرصور"];
+  if(p<.5)return["نص ذكي، نص سمكة 🐟","نشتري لك نظارة؟"];
+  if(p<.75)return["مقبول بشرط النظارة 👓","فيك خير، بس على خفيف"];
+  if(p<1)return["ذكي بس مستعجل 🏃","لو صبرت شوي كان صرت عبقري"];
+  return["عبقري مشكوك فيه 🕵️","كاملة؟ أكيد غشّيت"]}
+function results(){
+  const sv=document.querySelector(".save");if(sv)sv.hidden=true;
+  $("#pg").style.width="100%";
+  const [t,s]=title(G.score,G.max);
+  const angle=Math.max(-80,Math.min(80,(G.sys-150)*1.6));
+  const link=location.origin+location.pathname;
+  const share=`لعبت «ارفع ضغطك» 😤\nنتيجتي ${G.score} من ${G.max} ولقبي: ${t}\nضغطي وصل ${G.sys}/${G.dia} 🩺${G.saves?`\nوضغطت «احفظ تقدمك» ${G.saves} مرة 🤦`:""}\nتقدر تجيب أكثر مني؟\n${link}`;
+  store.set("dg_best",Math.max(store.get("dg_best",0),G.score));
+  frame(`<div class="card" style="text-align:center"><p class="small" style="margin:0">نتيجتك</p><div class="score">${G.score}/${G.max}</div><h1 style="color:var(--red)">${t}</h1><p>${s}</p>
+    <div class="hero">${GAUGE}</div><p><b>ضغطك وصل ${G.sys}/${G.dia}</b> ${G.sys>=170?"🚑 نادوا الإسعاف":G.sys>=145?"🩺 خذ نفس":"😌 بارد أعصاب"}</p>
+    ${G.saves?`<p class="note">ضغطت «احفظ تقدمك» ${G.saves} مرة وما انحفظ شي 😂</p>`:`<p class="note">ما ضغطت «احفظ تقدمك» ولا مرة. شكلك ذيب 🐺</p>`}
+    <button class="btn main" id="wa">تحدّى أهلك وأصحابك بالواتساب</button>
+    <div class="row"><button class="btn" id="cp">انسخ النتيجة</button><button class="btn" id="again">العب مرة ثانية</button></div></div>`);
+  document.querySelector(".save").hidden=true;
+  setTimeout(()=>{const n=document.querySelector(".needle");if(n)n.style.transform=`rotate(${angle}deg)`},200);
+  $("#wa").onclick=()=>{const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(share);a.target="_blank";a.rel="noopener";a.click()};
+  $("#cp").onclick=async()=>{try{if(navigator.share){await navigator.share({text:share});return}await navigator.clipboard.writeText(share);$("#cp").textContent="انتسخت ✓"}catch(e){}};
+  $("#again").onclick=()=>{G={i:0,score:0,max:0,sys:120,dia:80,saves:0};setBP();start()};
+  beep(G.score>=G.max*.75?"good":"bad");
+}
+
+/* ---------- البداية ---------- */
+function start(){
+  cleanup.forEach(f=>f());cleanup=[];
+  const sv=document.querySelector(".save");if(sv)sv.hidden=true;
+  $("#pg").style.width="0";
+  const best=store.get("dg_best",null);
+  const back=prevSaves?rnd([`المرة اللي فاتت ضغطت «احفظ تقدمك» ${prevSaves} مرة وما انحفظ شي 😂 عسى تعلّمت؟`,`أهلًا بعودتك! سجلك عندنا: ${prevSaves} محاولة حفظ فاشلة 📝`,`رجعت؟ لا تقول إنك جاي تحفظ تقدمك مرة ثانية 🙄 (${prevSaves} مرة قبل)`]):(visits?"رجعت؟ شكلك تحب الإهانة 😏":"");
+  app.innerHTML=`<div class="hero">${GAUGE}<h1 style="font-size:46px;color:var(--red)">ارفع ضغطك</h1><p>15 مرحلة سهلة جدًا…<br>على الأقل هذا اللي نقوله 😈</p></div>
+   ${back?`<p class="note">${back}</p>`:""}${best!=null?`<p class="small">أفضل نتيجة لك: ${best}</p>`:""}
+   <button class="btn main" id="go">ابدأ (لو تتحمل)</button>
+   <p class="small">نصيحة: شغّل الصوت 🔊 وخلّ أحد يشوف وجهك وأنت تلعب</p>`;
+  $("#go").onclick=()=>{visits++;store.set("dg_visits",visits);G.i=0;run()};
+}
+setBP();start();
+}
+</script>
+</body>
+</html>
