@@ -214,7 +214,7 @@ function pose(p,fx="idle"){
   if(p==="desk"||p==="sofa"){const z=document.createElement("span");z.className="zzz";z.textContent="Zz";host.querySelector(".who").appendChild(z)}
 }
 function say(text,p,fx,ms){
-  if(ms===undefined)ms=Math.max(4500,Array.from(text).length*85);
+  if(ms===undefined)ms=Math.max(4500,Array.from(text).length*85);else if(ms)ms=Math.max(ms,Array.from(text).length*75);
   host.hidden=false;if(p)pose(p,fx||"hop");
   clearTimeout(sayT);clearInterval(typeT);
   hb.textContent="";hb.classList.add("on");
