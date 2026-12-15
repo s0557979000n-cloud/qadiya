@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قضية ولا مكيدة؟</title>
+<meta name="description" content="لعبة محكمة جماعية للعائلة والأصدقاء: متهم ومدّعي ومحامي وقاضي ومحلّفين، كل واحد من جواله وبدون تسجيل.">
+<meta name="theme-color" content="#1c120c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c120c;--panel:#2a1b12;--wood:#3b2618;--line:#4d3423;--gold:#d9ab3f;--ink:#f4ead9;--muted:#bba78b;--red:#d2513a;--blue:#5ea6d6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0 0 .4em}
+button,input,textarea,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header b{font-family:"Reem Kufi";font-size:20px;color:var(--gold)}
+header .pill{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.dot.on{background:#7bc47f}
+main{max-width:620px;margin:0 auto;padding:16px 16px 120px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#22160d;font-weight:700;font-size:17px;cursor:pointer;margin:8px 0;padding:10px 14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn.blue{background:var(--blue);color:#0d1a24}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+input,textarea{width:100%;font-size:16px;background:#160e09;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0}
+textarea{min-height:110px;resize:vertical}
+label{font-size:14px;color:var(--muted)}
+.muted{color:var(--muted);font-size:14px}
+.code{font-family:"Reem Kufi";font-size:44px;letter-spacing:6px;color:var(--gold);text-align:center;direction:ltr}
+.hero{text-align:center;padding:8px 0 4px}
+.hero svg{width:min(260px,70vw);height:auto}
+.hero h1{font-size:40px;color:var(--gold)}
+.players{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.players li{display:flex;align-items:center;gap:10px;background:#20150e;border-radius:12px;padding:10px 12px}
+.players li .n{flex:1}
+.players li .s{font-weight:700;color:var(--gold)}
+.tag{font-size:12px;border-radius:999px;padding:2px 10px;background:var(--wood);color:var(--muted)}
+.tag.me{background:var(--gold);color:#22160d}
+.crime{font-family:"Reem Kufi";font-size:24px;line-height:1.35;color:var(--ink);text-align:center;padding:14px 6px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.role{background:#20150e;border-radius:12px;padding:10px;text-align:center}
+.role small{display:block;color:var(--muted);font-size:13px}
+.role b{display:block;font-size:16px;overflow-wrap:anywhere}
+.role.mine{outline:2px solid var(--gold)}
+.timer{font-family:"Reem Kufi";font-size:54px;text-align:center;color:var(--gold);direction:ltr}
+.timer.low{color:var(--red)}
+.steps{display:flex;gap:6px;margin:0 0 12px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--gold)}
+.plea{background:#20150e;border-radius:12px;padding:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.plea h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+audio{width:100%;margin-top:6px}
+.toggle{display:flex;background:#160e09;border-radius:12px;padding:4px;gap:4px;margin:6px 0 12px}
+.toggle button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;cursor:pointer}
+.toggle button.on{background:var(--gold);color:#22160d;font-weight:700}
+.verdict{font-family:"Reem Kufi";font-size:46px;text-align:center;margin:6px 0}
+.verdict.g{color:var(--red)}.verdict.i{color:var(--blue)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin:6px 0}
+.bar i{display:block;height:100%}
+.rec{width:110px;height:110px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.rec.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #d2513a33}}
+.toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--gold);color:#22160d;padding:12px 16px;border-radius:12px;font-weight:600;text-align:center;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}
+.witness{border-inline-start:3px solid var(--gold)}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border:0}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--gold)}
+.num{display:flex;align-items:center;gap:8px}.num button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#160e09;font-size:20px;cursor:pointer}
+.num b{min-width:28px;text-align:center;font-size:18px}
+details summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.rules{padding-inline-start:20px;margin:6px 0}
+</style>
+<header><b>⚖ قضية ولا مكيدة؟</b><span class="pill" id="net"><span class="dot" id="netdot"></span><span id="nettxt">غير متصل</span></span></header>
+<main id="app">
+  <div class="hero">
+    <h1>قضية ولا مكيدة؟</h1>
+    <p class="muted">جاري التحميل…</p>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="mqtt.min.js"></script>
+<script>
+{
+/* ---------- المحتوى ---------- */
+const CRIMES=["أكل آخر قطعة كنافة وأنكر","قال «أنا في الطريق» وهو للحين في الفراش","حط قروب العائلة على الصامت سنة كاملة","أخذ الشاحن وما رجّعه","شرب آخر علبة عصير ورجّع العلبة الفاضية للثلاجة","قال «بس دقيقة» وصارت ساعة","فتح الثلاجة عشر مرات وما أخذ شي","نام في الكشتة قبل ما يجهز الشوي","غيّر القناة وقت المباراة","رد على رسالة طويلة بـ«👍» بس","أكل من صحن غيره وقال «بس أذوق»","خلّص بطارية جوال أمه ألعاب","نسي عيد ميلاد أخوه وتذكّره بعد أسبوع","ركب قدّام بدون ما أحد يسمح له","قال «ما عندي جوع» وأكل نص العشا","ترك الصحون «تنقع» في المغسلة ثلاث أيام","أرسل فويس سبع دقايق في القروب","سحب البطانية من الكل وقت النوم","طفّى المكيف والكل نايم","ضحك في أكثر موقف جدّي","لبس نعال غيره وضيّعه","حجز الكنب كله بالمخدات","قال «أنا أدفع» وطلع ناسي المحفظة","حرق نهاية المسلسل على الكل","صوّر الكل وما نزّل إلا الصورة اللي هو فيها حلو","خبّى الريموت","نسي الفرن شغّال","طلب «نفس طلبك» وبعدين اشتكى منه","استخدم فرشاة غيره بالغلط وسكت","بدأ الأكل قبل ما يوصل الكل","قعد على كرسي جده أول ما قام","قال إنه طبخ والأكل من المطعم","فتح هديته قبل العيد","نام في السيارة وما ساعد في الشيل","حكى قصة محرجة عن أخوه قدام الضيوف","دوّر على المفتاح نص ساعة وهو في جيبه","رد على أمه «مشغول» وهو يلعب","قال «افتحوا الباب» وهو أقرب واحد له","أكل الحلا قبل الغدا","غشّ في البلوت","طلّع الفاتورة على غيره","وقف بالسيارة على موقفين","تكلم طول الفيلم في السينما","جاب نفس هدية السنة الماضية","حط ملح بدل السكر في الشاي","صحّى الكل الساعة ست الصبح في الإجازة","خلّص باقة البيانات على مقاطع","قال «أعرف الطريق» وضيّع الكل","ترك نوى التمر في صحن التمر","أخذ آخر مقعد وترك الضيف واقف"];
+const SENTENCES=["يقلّد واحد من الحاضرين لين يعرفونه","يتكلم بالفصحى طول الجولة الجاية","يمدح المدّعي ثلاثين ثانية","يغني أي أغنية أطفال بصوت أوبرا","يقول كلمة حلوة لكل لاعب","يرسل أغرب ملصق عنده في القروب","يحكي نكتة، ولو ما ضحك أحد يحكي ثانية","يقدّم اعتذار رسمي بالفصحى","يتكلم دقيقة بدون حرف الراء","يعطي كل لاعب لقب جديد","يقلّد صوت حيوان يختاره القاضي","يصير مسؤول القهوة في الجلسة الجاية","يمدح نفسه دقيقة بدون ما يضحك","يرد على أي كلام بـ«على أمرك يا حضرة القاضي» جولة كاملة","يقول اسم كل لاعب بالمقلوب","يعد من عشرين لين واحد بأسرع ما يقدر","يرقص عشر ثواني بدون موسيقى","يتكلم بصوت مذيع أخبار الجولة الجاية","يألّف بيت شعر عن القاضي","القاضي يختار له اسم مستعار لآخر اللعبة","يقلّد ضحكة واحد من الحاضرين","يسوي إعلان تجاري عن المدّعي","يقول «أنا آسف» بثلاث لهجات","يشرح طبخة كأنه شيف عالمي","يصفّق لنفسه عشر مرات","يحكي موقف مضحك صار له","يلقي خطبة شكر كأنه فاز بجائزة","يمثّل إنه ساعة منبّه ترن","يسوي تحية عسكرية للقاضي ثلاث مرات","يوصف المتهم الجاي بثلاث كلمات حلوة"];
+const T={pros:60,def:60,last:30};
+const PARTS=[["pros","المدّعي"],["def","المحامي"],["last","كلمة المتهم الأخيرة"]];
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
+
+/* ---------- أدوات ---------- */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const toast=(m)=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)};
+const qs=new URLSearchParams(location.search);
+const me={id:store.get("qmk_id",null)||uid(),name:store.get("qmk_name","")};
+store.set("qmk_id",me.id);
+
+let S=null;            // حالة اللعبة
+let code=null, client=null, base=null, isHost=false, brokerUrl=null;
+let offset=0;          // فرق ساعة المضيف
+let drafts={};         // نصوص قيد الكتابة
+let audioClips={};     // clipId -> {parts:[],n,mime,url}
+let localView="home";  // home | join
+let joinError="";
+const now=()=>Date.now()+offset;
+
+/* ---------- الشبكة ---------- */
+function setNet(on,txt){$("#netdot").classList.toggle("on",on);$("#nettxt").textContent=txt}
+function connect(url,timeout=7000){
+  return new Promise((res,rej)=>{
+    let done=false;
+    const c=mqtt.connect(url,{clientId:"qmk_"+uid(),keepalive:30,reconnectPeriod:3000,connectTimeout:timeout,clean:true});
+    const t=setTimeout(()=>{if(!done){done=true;c.end(true);rej(new Error("timeout"))}},timeout);
+    c.on("connect",()=>{if(!done){done=true;clearTimeout(t);res(c)}});
+    c.on("error",()=>{});
+  });
+}
+function brokerList(){const b=qs.get("broker");return b?[b]:BROKERS}
+function wire(c){
+  setNet(true,"متصل");
+  c.on("connect",()=>setNet(true,"متصل"));
+  c.on("reconnect",()=>setNet(false,"يعيد الاتصال…"));
+  c.on("offline",()=>setNet(false,"غير متصل"));
+  c.on("message",onMessage);
+  c.subscribe([base+"/state",base+"/audio/#"],{qos:1});
+  if(isHost)c.subscribe(base+"/act",{qos:1});
+}
+function pub(sub,obj,opts={}){if(client)client.publish(base+"/"+sub,JSON.stringify(obj),{qos:1,...opts})}
+function act(type,data={}){
+  const a={type,from:me.id,name:me.name,...data};
+  if(isHost)handleAct(a);else pub("act",a);
+}
+function onMessage(topic,buf){
+  let m;try{m=JSON.parse(buf.toString())}catch(e){return}
+  if(topic===base+"/state"){
+    if(!m||!m.players)return;
+    if(isHost&&S&&m.ver<S.ver)return;
+    offset=isHost?0:(m.now-Date.now());
+    const rn=m.round&&m.round.n;
+    if(rn!==onMessage._rn){onMessage._rn=rn;for(const k of Object.keys(drafts))if(k.startsWith("plea_")||k==="wit")delete drafts[k]}
+    S=m;render();
+  }else if(topic===base+"/act"){if(isHost)handleAct(m)}
+  else if(topic.startsWith(base+"/audio/")){gotChunk(m)}
+}
+
+/* ---------- غرفة ---------- */
+const ALPH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const newCode=()=>Array.from({length:5},()=>rnd(ALPH)).join("");
+async function createRoom(){
+  if(!me.name.trim()){toast("اكتب اسمك أول");return}
+  setNet(false,"يتصل…");
+  for(const url of brokerList()){
+    try{
+      const c=await connect(url);
+      client=c;brokerUrl=url;code=newCode();base="qmk1/"+code;isHost=true;
+      S={ver:1,code,hostId:me.id,phase:"lobby",now:Date.now(),
+        settings:{rounds:0,ready:true,custom:true,twists:true},
+        players:[{id:me.id,name:me.name,score:0,seen:Date.now(),wrote:false,cards:{witness:true,appeal:true}}],
+        custom:[],used:[],accusedDone:[],round:null,history:[]};
+      wire(c);saveRoom();broadcast();
+      history.replaceState(null,"","?r="+code);
+      render();return;
+    }catch(e){}
+  }
+  setNet(false,"تعذّر الاتصال");toast("ما قدرنا نتصل بالخادم، جرّب بعد شوي");
+}
+async function joinRoom(c0){
+  const c1=(c0||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(c1.length!==5){joinError="الرمز لازم يكون 5 خانات";render();return}
+  if(!me.name.trim()){joinError="اكتب اسمك أول";render();return}
+  joinError="";setNet(false,"يدوّر على الغرفة…");render();
+  const saved=store.get("qmk_host_"+c1,null);
+  for(const url of brokerList()){
+    let c;try{c=await connect(url)}catch(e){continue}
+    const st=await new Promise(res=>{
+      const t=setTimeout(()=>res(null),3500);
+      c.on("message",(tp,b)=>{if(tp==="qmk1/"+c1+"/state"){clearTimeout(t);try{res(JSON.parse(b.toString()))}catch(e){res(null)}}});
+      c.subscribe("qmk1/"+c1+"/state",{qos:1});
+    });
+    if(st&&st.players){
+      c.removeAllListeners("message");c.unsubscribe("qmk1/"+c1+"/state");
+      client=c;brokerUrl=url;code=c1;base="qmk1/"+code;
+      isHost=st.hostId===me.id;
+      if(isHost){S=(saved&&saved.ver>=st.ver)?saved:st}else{S=st;offset=st.now-Date.now()}
+      wire(c);
+      history.replaceState(null,"","?r="+code);
+      if(isHost){touch(me.id,me.name);broadcast()}else act("join");
+      render();return;
+    }
+    c.end(true);
+  }
+  setNet(false,"غير متصل");joinError="ما لقينا غرفة بهذا الرمز. تأكد منه أو اطلب رابط جديد";render();
+}
+function leave(){
+  if(client)client.end(true);client=null;S=null;code=null;isHost=false;
+  history.replaceState(null,"",location.pathname);localView="home";setNet(false,"غير متصل");render();
+}
+
+/* ---------- المضيف: إدارة الحالة ---------- */
+function saveRoom(){if(isHost&&S)store.set("qmk_host_"+S.code,S)}
+function broadcast(){if(!isHost||!S)return;S.ver++;S.now=Date.now();saveRoom();pub("state",S,{retain:true});render()}
+const P=id=>S&&S.players.find(p=>p.id===id);
+const online=p=>p&&(now()-p.seen<45000);
+function touch(id,name){
+  let p=P(id);
+  if(!p){
+    if(S.players.length>=20)return null;
+    p={id,name:String(name||"لاعب").slice(0,20),score:0,seen:Date.now(),wrote:false,cards:{witness:true,appeal:true}};
+    S.players.push(p);
+  }else{p.seen=Date.now();if(name)p.name=String(name).slice(0,20)}
+  return p;
+}
+function pickRound(){
+  const ps=S.players.filter(online);
+  const pool=ps.filter(p=>!S.accusedDone.includes(p.id));
+  const accused=rnd(pool.length?pool:ps);
+  const rest=shuffle(ps.filter(p=>p.id!==accused.id));
+  const [pros,def,judge]=rest;
+  let crimes=[];
+  if(S.settings.custom)crimes=crimes.concat(S.custom.map(c=>c.text));
+  if(S.settings.ready||!crimes.length)crimes=crimes.concat(CRIMES);
+  let left=crimes.filter(c=>!S.used.includes(c));if(!left.length){S.used=[];left=crimes}
+  // نفضّل الجرايم اللي كتبها اللاعبين
+  const mine=left.filter(c=>S.custom.some(x=>x.text===c));
+  const crime=(mine.length&&Math.random()<.7)?rnd(mine):rnd(left);
+  S.used.push(crime);S.accusedDone.push(accused.id);
+  S.round={n:(S.round?S.round.n:0)+1,accused:accused.id,pros:pros.id,def:def.id,judge:judge.id,crime,
+    step:"setup",modes:{pros:"text",def:"text",last:"text"},pleas:{},witness:[],votes:{},
+    timerEnd:0,verdict:null,sentence:null,laugh:false,swapped:false,appealed:false,awarded:{}};
+}
+const jury=()=>{const r=S.round;return S.players.filter(p=>online(p)&&![r.accused,r.pros,r.def,r.judge].includes(p.id))};
+function startStep(step){const r=S.round;r.step=step;r.timerEnd=T[step]?Date.now()+T[step]*1000:0;if(step==="vote")r.votes={}}
+function nextStep(){
+  const r=S.round;const order=["setup","pros","def","last","vote"];
+  const i=order.indexOf(r.step);
+  if(i>-1&&i<order.length-1)startStep(order[i+1]);
+  if(r.step==="vote"&&!jury().length){/* القاضي يحكم بنفسه */}
+}
+function settle(v){
+  const r=S.round;
+  // تراجع عن نقاط سابقة (حالة الاستئناف)
+  for(const [id,pts] of Object.entries(r.awarded)){const p=P(id);if(p)p.score-=pts}
+  r.awarded={};
+  r.verdict=v;
+  const win=v==="g"?r.pros:r.def;
+  r.awarded[win]=2;const w=P(win);if(w)w.score+=2;
+  if(v==="g"&&!r.sentence)r.sentence=rnd(SENTENCES);
+  r.step="result";r.timerEnd=0;
+}
+function tryResolveVote(){
+  const r=S.round;const j=jury();
+  if(!j.length)return;
+  if(j.every(p=>r.votes[p.id])){
+    const g=j.filter(p=>r.votes[p.id]==="g").length,i=j.length-g;
+    if(g!==i)settle(g>i?"g":"i");
+  }
+}
+function handleAct(a){
+  if(!S||!a||!a.from)return;
+  const r=S.round;
+  const isJudge=r&&(a.from===r.judge||a.from===S.hostId);
+  const isAdmin=a.from===S.hostId;
+  switch(a.type){
+    case "join":{if(!touch(a.from,a.name))return;break}
+    case "hello":{const p=P(a.from);if(p){p.seen=Date.now();saveRoom()}else if(S.phase==="lobby"){touch(a.from,a.name);break}return}
+    case "settings":if(!isAdmin||S.phase!=="lobby")return;Object.assign(S.settings,a.settings||{});break;
+    case "kick":if(!isAdmin||a.id===S.hostId)return;S.players=S.players.filter(p=>p.id!==a.id);break;
+    case "start":{
+      if(!isAdmin)return;
+      if(S.players.filter(online).length<4)return;
+      if(!S.settings.rounds)S.settings.rounds=S.players.filter(online).length;
+      if(S.settings.custom){S.phase="write"}else{S.phase="round";pickRound()}
+      break;}
+    case "crimes":{
+      if(S.phase!=="write")return;
+      const p=touch(a.from,a.name);if(!p)return;
+      S.custom=S.custom.filter(c=>c.by!==a.from);
+      (a.list||[]).map(s=>String(s).trim().slice(0,120)).filter(Boolean).slice(0,3).forEach(text=>S.custom.push({by:a.from,text}));
+      p.wrote=true;
+      if(S.players.filter(online).every(x=>x.wrote)){S.phase="round";pickRound()}
+      break;}
+    case "go":if(!isAdmin||S.phase!=="write")return;S.phase="round";pickRound();break;
+    case "mode":if(!isJudge||!r||!T[a.part])return;if(r.pleas[a.part])return;r.modes[a.part]=a.mode==="voice"?"voice":"text";break;
+    case "swap":if(!isJudge||!r||r.swapped||!S.settings.twists||!["setup","pros"].includes(r.step))return;[r.pros,r.def]=[r.def,r.pros];r.swapped=true;if(r.step==="pros")startStep("pros");break;
+    case "begin":if(!isJudge||!r||r.step!=="setup")return;startStep("pros");break;
+    case "next":if(!isJudge||!r||!["pros","def","last"].includes(r.step))return;nextStep();break;
+    case "plea":{
+      if(!r||r.step!==a.part)return;
+      const who={pros:r.pros,def:r.def,last:r.accused}[a.part];
+      if(a.from!==who)return;
+      const pl={};
+      if(a.text)pl.text=String(a.text).slice(0,800);
+      if(a.clip&&r.modes[a.part]==="voice")pl.clip=String(a.clip).slice(0,40),pl.dur=+a.dur||0;
+      r.pleas[a.part]=pl;nextStep();break;}
+    case "witness":{
+      if(!r||!S.settings.twists||!["pros","def","last"].includes(r.step))return;
+      const p=P(a.from);if(!p||!p.cards.witness||!jury().some(j=>j.id===a.from))return;
+      const t=String(a.text||"").trim().slice(0,200);if(!t)return;
+      p.cards.witness=false;r.witness.push({by:a.from,name:p.name,text:t});break;}
+    case "vote":{
+      if(!r||r.step!=="vote")return;
+      if(!jury().some(j=>j.id===a.from))return;
+      r.votes[a.from]=a.v==="g"?"g":"i";tryResolveVote();break;}
+    case "decide":if(!isJudge||!r||r.step!=="vote")return;settle(a.v==="g"?"g":"i");break;
+    case "laugh":if(!isJudge||!r||r.step!=="result"||r.laugh)return;r.laugh=true;{const p=P(r.accused);if(p)p.score+=1}break;
+    case "appeal":{
+      if(!r||r.step!=="result"||r.verdict!=="g"||r.appealed||a.from!==r.accused||!S.settings.twists)return;
+      const p=P(a.from);if(!p||!p.cards.appeal)return;
+      p.cards.appeal=false;r.appealed=true;r.sentence=null;startStep("vote");break;}
+    case "nextRound":
+      if(!isJudge||!r||r.step!=="result")return;
+      S.history.push({n:r.n,crime:r.crime,accused:P(r.accused)?.name,verdict:r.verdict});
+      if(r.n>=S.settings.rounds){S.phase="end"}else pickRound();
+      break;
+    case "again":if(!isAdmin)return;S.phase="lobby";S.round=null;S.used=[];S.accusedDone=[];S.custom=[];S.history=[];S.settings.rounds=0;
+      S.players.forEach(p=>{p.score=0;p.wrote=false;p.cards={witness:true,appeal:true}});break;
+    default:return;
+  }
+  broadcast();
+}
+// نبض المضيف وتقدّم الوقت
+setInterval(()=>{
+  if(!client||!S)return;
+  if(!isHost){act("hello");return}
+  touch(me.id,me.name);
+  const r=S.round;
+  if(S.phase==="round"&&r&&r.timerEnd&&Date.now()>r.timerEnd+12000&&["pros","def","last"].includes(r.step)){nextStep()}
+  broadcast();
+},15000);
+
+/* ---------- الصوت ---------- */
+let rec=null,recChunks=[],recStart=0,recTimer=null;
+function pickMime(){const c=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"];for(const m of c){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ""}
+async function startRec(part){
+  if(rec)return;
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast("ما قدرنا نفتح المايك. اسمح بالوصول أو اكتب مرافعتك");return}
+  const mime=pickMime();
+  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000})}catch(e){rec=new MediaRecorder(stream)}
+  recChunks=[];recStart=Date.now();
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data)};
+  rec.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(recChunks,{type:rec.mimeType||mime||"audio/webm"});
+    const dur=Math.round((Date.now()-recStart)/1000);rec=null;clearInterval(recTimer);
+    if(blob.size<500){toast("التسجيل قصير جدًا");render();return}
+    const id=uid();
+    audioClips[id]={url:URL.createObjectURL(blob),done:true};
+    await sendClip(id,blob);
+    act("plea",{part,clip:id,dur,text:drafts["plea_"+part]||""});
+    toast("انرسلت مرافعتك 🎙");
+  };
+  rec.start(1000);
+  const max=(T[part]||60)*1000;
+  recTimer=setInterval(()=>{const el=$("#recsec");if(el)el.textContent=Math.round((Date.now()-recStart)/1000)+" ث";if(Date.now()-recStart>=max&&rec&&rec.state==="recording")rec.stop()},300);
+  render();
+}
+function stopRec(){if(rec&&rec.state==="recording")rec.stop()}
+async function sendClip(id,blob){
+  const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.readAsDataURL(blob)});
+  const size=30000,n=Math.ceil(b64.length/size);
+  for(let i=0;i<n;i++)pub("audio/"+id,{id,i,n,mime:blob.type,d:b64.slice(i*size,(i+1)*size)});
+}
+function gotChunk(m){
+  if(!m||!m.id||audioClips[m.id]?.done)return;
+  const c=audioClips[m.id]||(audioClips[m.id]={parts:[],n:m.n,mime:m.mime});
+  c.parts[m.i]=m.d;
+  if(c.parts.filter(Boolean).length===c.n){
+    const bin=atob(c.parts.join(""));const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    c.url=URL.createObjectURL(new Blob([arr],{type:c.mime}));c.done=true;c.parts=null;render();
+  }
+}
+
+/* ---------- العرض ---------- */
+const GAVEL=`<svg viewBox="0 0 260 170" aria-hidden="true"><ellipse cx="130" cy="150" rx="110" ry="14" fill="#120b07"/><rect x="60" y="122" width="140" height="24" rx="6" fill="#5a3a22"/><rect x="70" y="112" width="120" height="14" rx="5" fill="#7a5030"/><g transform="rotate(-28 130 70)"><rect x="122" y="40" width="16" height="120" rx="7" fill="#8b5a33"/><rect x="78" y="16" width="104" height="48" rx="12" fill="#a8703f"/><rect x="78" y="28" width="104" height="8" fill="#d9ab3f"/><rect x="78" y="44" width="104" height="8" fill="#d9ab3f"/></g><g fill="#d9ab3f"><circle cx="210" cy="104" r="4"/><circle cx="224" cy="90" r="3"/><circle cx="198" cy="88" r="2.5"/></g></svg>`;
+const name=id=>esc(P(id)?.name||"—");
+const ROLE_NAMES={accused:"المتهم",pros:"المدّعي",def:"المحامي",judge:"القاضي"};
+function myRole(){const r=S.round;if(!r)return null;for(const k of ["accused","pros","def","judge"])if(r[k]===me.id)return k;return "jury"}
+
+function vHome(){
+  return `<div class="hero">${GAVEL}<h1>قضية ولا مكيدة؟</h1><p class="muted">لعبة محكمة للعائلة والأصدقاء. كل واحد من جواله، ومن أي مدينة.</p></div>
+  <div class="card">
+    <label for="nm">اسمك</label>
+    <input id="nm" data-k="name" maxlength="20" placeholder="مثلًا: أبو فهد" value="${esc(drafts.name??me.name)}">
+    <button class="btn" data-a="create">افتح محكمة جديدة</button>
+    <div class="row" style="align-items:center"><input id="cd" data-k="code" maxlength="5" placeholder="رمز الغرفة" style="text-transform:uppercase;direction:ltr;text-align:center" value="${esc(drafts.code??qs.get("r")??"")}"><button class="btn ghost" data-a="join" style="flex:0 0 120px">ادخل</button></div>
+    ${joinError?`<p style="color:var(--red)">${esc(joinError)}</p>`:""}
+  </div>
+  <details class="card"><summary>طريقة اللعب</summary>
+    <ol class="rules"><li>واحد يفتح المحكمة ويرسل الرابط في القروب.</li><li>كل لاعب يكتب جرايم مضحكة عن الحاضرين (اختياري).</li><li>كل جولة: متهم، مدّعي، محامي، وقاضي. والباقين محلّفين.</li><li>القاضي يقرر: المرافعة بالصوت ولا كتابة فقط.</li><li>المدّعي دقيقة، المحامي دقيقة، والمتهم ثلاثين ثانية.</li><li>المحلّفين يصوّتون، واللي يكسب ياخذ نقطتين. والمذنب ياخذ حكم مضحك.</li></ol>
+    <p class="muted">إذا كنتم في مدن مختلفة، افتحوا مكالمة واتساب جماعية مع اللعب عشان تضحكون مع بعض.</p>
+  </details>`;
+}
+function playersList(showScore){
+  const ps=[...S.players].sort((a,b)=>showScore?b.score-a.score:0);
+  return `<ul class="players">${ps.map(p=>`<li><span class="dot ${online(p)?"on":""}"></span><span class="n">${esc(p.name)}</span>${p.id===S.hostId?'<span class="tag">المضيف</span>':""}${p.id===me.id?'<span class="tag me">أنت</span>':""}${showScore?`<span class="s">${p.score}</span>`:""}${isHost&&!showScore&&p.id!==me.id?`<button class="tag" style="border:0;cursor:pointer" data-a="kick" data-id="${esc(p.id)}">إخراج</button>`:""}</li>`).join("")}</ul>`;
+}
+function vLobby(){
+  const n=S.players.filter(online).length, st=S.settings;
+  const link=location.origin+location.pathname+"?r="+S.code;
+  return `<div class="card" style="text-align:center"><p class="muted" style="margin:0">رمز المحكمة</p><div class="code">${esc(S.code)}</div>
+    <div class="row"><button class="btn" data-a="share">أرسل الرابط واتساب</button><button class="btn ghost" data-a="copy">انسخ الرابط</button></div>
+    <p class="muted" style="direction:ltr;overflow-wrap:anywhere;margin:4px 0 0">${esc(link)}</p></div>
+  <div class="card"><h2>الحاضرين (${n})</h2>${playersList(false)}
+    ${n<4?`<p class="muted">تحتاجون 4 لاعبين على الأقل: متهم ومدّعي ومحامي وقاضي.</p>`:""}</div>
+  ${isHost?`<div class="card"><h2>الإعدادات</h2>
+    <div class="chk"><span>جرايم جاهزة (50 جريمة)</span><input type="checkbox" data-set="ready" ${st.ready?"checked":""}></div>
+    <div class="chk"><span>كل لاعب يكتب جرايمه</span><input type="checkbox" data-set="custom" ${st.custom?"checked":""}></div>
+    <div class="chk"><span>بطاقات المفاجآت (شاهد، استئناف، تبديل)</span><input type="checkbox" data-set="twists" ${st.twists?"checked":""}></div>
+    <div class="chk"><span>عدد الجولات</span><span class="num"><button data-a="rounds" data-d="-1" aria-label="أقل">−</button><b>${st.rounds||n}</b><button data-a="rounds" data-d="1" aria-label="أكثر">+</button></span></div>
+    <button class="btn" data-a="start" ${n<4?"disabled":""}>ابدأ المحكمة ⚖</button></div>`
+  :`<div class="card"><p style="margin:0;text-align:center">بانتظار المضيف يبدأ اللعبة…</p></div>`}`;
+}
+function vWrite(){
+  const p=P(me.id);const done=S.players.filter(x=>online(x)&&x.wrote).length,tot=S.players.filter(online).length;
+  return `<div class="card"><h2>اكتب جرايمك</h2><p class="muted">اكتب لين 3 جرايم مضحكة. لا تكتب أسماء، الجريمة تنطبق على أي واحد.</p>
+    ${p&&p.wrote?`<p style="color:var(--gold)">انرسلت جرايمك ✓ تقدر تعدّلها وترسل مرة ثانية.</p>`:""}
+    ${[0,1,2].map(i=>`<input id="cr${i}" data-k="cr${i}" maxlength="120" placeholder="${esc(["مثلًا: خلّص القهوة وما سوّى غيرها","مثلًا: نام وقت الفيلم اللي هو اختاره","مثلًا: ضحك على نكتته قبل يكملها"][i])}" value="${esc(drafts["cr"+i]||"")}">`).join("")}
+    <button class="btn" data-a="crimes">أرسل جرايمي</button>
+    <p class="muted" style="text-align:center">أرسلوا ${done} من ${tot}</p>
+    ${isHost?`<button class="btn ghost" data-a="go">ابدأ بدون انتظار الباقين</button>`:""}</div>`;
+}
+function rolesCard(){
+  const r=S.round,mine=myRole();
+  return `<div class="roles">${["accused","pros","def","judge"].map(k=>`<div class="role ${mine===k?"mine":""}"><small>${ROLE_NAMES[k]}</small><b>${name(r[k])}</b></div>`).join("")}</div>`;
+}
+function pleasCard(){
+  const r=S.round;
+  const items=PARTS.filter(([k])=>r.pleas[k]).map(([k,lbl])=>{
+    const pl=r.pleas[k];const c=pl.clip&&audioClips[pl.clip];
+    return `<div class="plea"><h3>${lbl}</h3>${pl.text?esc(pl.text):""}${pl.clip?(c&&c.url?`<audio controls preload="auto" src="${c.url}"></audio>`:`<p class="muted">🎙 تسجيل صوتي يتحمّل…</p>`):""}${!pl.text&&!pl.clip?'<span class="muted">ما قال شي!</span>':""}</div>`});
+  const w=r.witness.map(x=>`<div class="plea witness"><h3>شاهد مفاجئ: ${esc(x.name)}</h3>${esc(x.text)}</div>`);
+  return items.length||w.length?`<div class="card"><h2>المرافعات</h2>${items.join("")}${w.join("")}</div>`:"";
+}
+function timerHTML(){const r=S.round;return r.timerEnd?`<div class="timer" data-end="${r.timerEnd}">--</div>`:""}
+function speakCard(part){
+  const r=S.round;const mode=r.modes[part];const k="plea_"+part;
+  const lbl={pros:"دورك يا المدّعي! أثبت إنه مذنب",def:"دورك يا المحامي! دافع عن موكلك",last:"كلمتك الأخيرة قبل الحكم"}[part];
+  if(mode==="voice")return `<div class="card" style="text-align:center"><h2>${lbl}</h2>${timerHTML()}<p class="muted">القاضي سمح لك بالتسجيل الصوتي.</p>
+    <button class="rec ${rec?"on":""}" data-a="${rec?"stop":"rec"}" data-part="${part}">${rec?'إيقاف<br><span id="recsec"></span>':"🎙 سجّل"}</button>
+    <p class="muted">لو ما اشتغل المايك اكتب هنا:</p><textarea id="${k}" data-k="${k}" maxlength="800" placeholder="اكتب مرافعتك…">${esc(drafts[k]||"")}</textarea>
+    <button class="btn ghost" data-a="plea" data-part="${part}">أرسل كتابة</button></div>`;
+  return `<div class="card"><h2>${lbl}</h2>${timerHTML()}<p class="muted">القاضي حدد: المرافعة كتابة فقط.</p>
+    <textarea id="${k}" data-k="${k}" maxlength="800" placeholder="اكتب مرافعتك…">${esc(drafts[k]||"")}</textarea>
+    <button class="btn" data-a="plea" data-part="${part}">أرسل المرافعة</button></div>`;
+}
+function vRound(){
+  const r=S.round,mine=myRole(),j=jury();
+  const order=["setup","pros","def","last","vote","result"];const si=order.indexOf(r.step);
+  let h=`<div class="steps">${order.map((_,i)=>`<span class="${i<=si?"on":""}"></span>`).join("")}</div>
+  <div class="card"><p class="muted" style="margin:0;text-align:center">الجلسة ${r.n} من ${S.settings.rounds} · التهمة</p><div class="crime">${esc(r.crime)}</div>${rolesCard()}
+  ${mine==="jury"?`<p class="muted" style="text-align:center;margin:10px 0 0">أنت من المحلّفين. اسمع زين وصوّت بالعدل.</p>`:""}</div>`;
+  const judgeCtl=(mine==="judge"||(isHost&&!online(P(r.judge))));
+  if(r.step==="setup"){
+    if(judgeCtl){
+      h+=`<div class="card"><h2>حضرة القاضي</h2><p class="muted">قرر كيف يترافع كل واحد. التسجيل الصوتي يسمع فيه الكل نبرة الكلام، والكتابة تخلي المرافعة قصيرة ومركّزة.</p>
+      ${PARTS.map(([k,l])=>`<label>${l}</label><div class="toggle"><button class="${r.modes[k]==="voice"?"on":""}" data-a="mode" data-part="${k}" data-m="voice">🎙 مسموح بالصوت</button><button class="${r.modes[k]==="text"?"on":""}" data-a="mode" data-part="${k}" data-m="text">✍ كتابة فقط</button></div>`).join("")}
+      ${S.settings.twists&&!r.swapped?`<button class="btn ghost" data-a="swap">🔄 بدّل المدّعي والمحامي</button>`:""}
+      <button class="btn" data-a="begin">🔨 افتتح الجلسة</button></div>`;
+    }else h+=`<div class="card" style="text-align:center"><p style="margin:0">القاضي ${name(r.judge)} يجهّز الجلسة…</p></div>`;
+  }
+  if(["pros","def","last"].includes(r.step)){
+    const who={pros:r.pros,def:r.def,last:r.accused}[r.step];
+    if(who===me.id)h+=speakCard(r.step);
+    else h+=`<div class="card" style="text-align:center"><h2>${PARTS.find(x=>x[0]===r.step)[1]}: ${name(who)}</h2>${timerHTML()}<p class="muted">${r.modes[r.step]==="voice"?"🎙 يسجّل مرافعته…":"✍ يكتب مرافعته…"}</p>
+      ${judgeCtl?`<button class="btn ghost" data-a="next">تخطّى للتالي</button>${S.settings.twists&&!r.swapped&&r.step==="pros"?`<button class="btn ghost" data-a="swap">🔄 بدّل المدّعي والمحامي</button>`:""}`:""}</div>`;
+    const p=P(me.id);
+    if(mine==="jury"&&S.settings.twists&&p&&p.cards.witness)h+=`<details class="card"><summary>🃏 عندك بطاقة «شاهد مفاجئ»</summary><p class="muted">اكتب شهادتك وتظهر للكل. تستخدمها مرة وحدة في اللعبة.</p><textarea id="wit" data-k="wit" maxlength="200" placeholder="أنا شفته بعيني…">${esc(drafts.wit||"")}</textarea><button class="btn" data-a="witness">قدّم الشهادة</button></details>`;
+  }
+  h+=pleasCard();
+  if(r.step==="vote"){
+    const votes=Object.keys(r.votes).length;
+    if(mine==="jury"){
+      const v=r.votes[me.id];
+      h+=`<div class="card"><h2>صوتك يا المحلّف</h2><div class="row"><button class="btn red" data-a="vote" data-v="g" ${v==="g"?'style="outline:3px solid #fff"':""}>مذنب</button><button class="btn blue" data-a="vote" data-v="i" ${v==="i"?'style="outline:3px solid #fff"':""}>بريء</button></div>${v?`<p class="muted" style="text-align:center">صوّت ${v==="g"?"مذنب":"بريء"}. تقدر تغيّر قبل الحكم.</p>`:""}</div>`;
+    }
+    h+=`<div class="card" style="text-align:center"><p style="margin:0">${j.length?`صوّت ${votes} من ${j.length} محلّفين`:"ما فيه محلّفين، القاضي يحكم بنفسه"}</p>
+      ${judgeCtl?`<p class="muted">${j.length?"لو تعادل التصويت أو تبي تحسم، احكم أنت:":"احكم يا القاضي:"}</p><div class="row"><button class="btn red" data-a="decide" data-v="g">🔨 مذنب</button><button class="btn blue" data-a="decide" data-v="i">🔨 بريء</button></div>`:""}</div>`;
+  }
+  if(r.step==="result"){
+    const g=Object.values(r.votes).filter(v=>v==="g").length,i=Object.values(r.votes).filter(v=>v==="i").length,t=g+i||1;
+    h+=`<div class="card" style="text-align:center"><p class="muted" style="margin:0">الحكم على ${name(r.accused)}</p><div class="verdict ${r.verdict}">${r.verdict==="g"?"مذنب!":"بريء!"}</div>
+      ${g+i?`<div class="bar"><i style="width:${g/t*100}%;background:var(--red)"></i><i style="width:${i/t*100}%;background:var(--blue)"></i></div><p class="muted">مذنب ${g} · بريء ${i}</p>`:""}
+      <p>+2 نقاط ${r.verdict==="g"?"للمدّعي "+name(r.pros):"للمحامي "+name(r.def)}${r.laugh?` · +1 للمتهم لأنه ضحّك المحكمة`:""}</p>
+      ${r.sentence?`<div class="plea" style="text-align:center"><h3>العقوبة</h3>${esc(r.sentence)}</div>`:""}
+      ${mine==="accused"&&r.verdict==="g"&&!r.appealed&&S.settings.twists&&P(me.id)?.cards.appeal?`<button class="btn ghost" data-a="appeal">🃏 استخدم بطاقة الاستئناف</button>`:""}
+      ${judgeCtl&&!r.laugh?`<button class="btn ghost" data-a="laugh">😂 المتهم ضحّك المحكمة (+1)</button>`:""}
+      ${judgeCtl?`<button class="btn" data-a="nextRound">${r.n>=S.settings.rounds?"النتيجة النهائية 🏆":"الجلسة التالية"}</button>`:`<p class="muted">بانتظار القاضي…</p>`}</div>`;
+  }
+  h+=`<details class="card"><summary>النقاط</summary>${playersList(true)}</details>`;
+  return h;
+}
+function vEnd(){
+  const ps=[...S.players].sort((a,b)=>b.score-a.score);const top=ps[0];
+  return `<div class="hero">${GAVEL}<p class="muted" style="margin:0">أفضل محامي في المحكمة</p><h1>${esc(top?.name||"")}</h1><p class="code" style="font-size:34px">${top?.score||0} نقطة</p></div>
+  <div class="card"><h2>الترتيب النهائي</h2>${playersList(true)}</div>
+  <div class="card"><h2>سجل القضايا</h2>${S.history.map(h=>`<div class="plea"><b>${esc(h.accused)}</b>: ${esc(h.crime)} <span style="color:${h.verdict==="g"?"var(--red)":"var(--blue)"}">(${h.verdict==="g"?"مذنب":"بريء"})</span></div>`).join("")}</div>
+  ${isHost?`<button class="btn" data-a="again">العب مرة ثانية</button>`:""}<button class="btn ghost" data-a="leave">اطلع من المحكمة</button>`;
+}
+function render(){
+  const ae=document.activeElement;const fid=ae&&ae.id;const sel=ae&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
+  let h;
+  if(!S)h=vHome();
+  else if(!P(me.id)&&S.phase!=="lobby")h=`<div class="card" style="text-align:center"><h2>المحكمة بدأت</h2><p class="muted">انضميت وأنت بتصير من المحلّفين في الجلسة الجاية.</p></div>`;
+  else h={lobby:vLobby,write:vWrite,round:vRound,end:vEnd}[S.phase]();
+  if(S&&S.phase!=="end")h+=`<button class="btn ghost" data-a="leave" style="margin-top:20px">اطلع من المحكمة</button>`;
+  // لا نعيد رسم الصوت إذا كان شغّال
+  const playing=[...document.querySelectorAll("audio")].some(a=>!a.paused);
+  if(app._last===h)return;
+  if(playing){app._pending=h;return}
+  app._last=h;app.innerHTML=h;
+  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});if(sel&&el.setSelectionRange)try{el.setSelectionRange(...sel)}catch(e){}}}
+  tick();
+}
+document.addEventListener("ended",()=>{if(app._pending){const h=app._pending;app._pending=null;app._last=h;app.innerHTML=h}},true);
+function tick(){
+  document.querySelectorAll("[data-end]").forEach(el=>{
+    const s=Math.max(0,Math.ceil((+el.dataset.end-now())/1000));
+    el.textContent=String(Math.floor(s/60)).padStart(1,"0")+":"+String(s%60).padStart(2,"0");
+    el.classList.toggle("low",s<=10);
+  });
+  // إرسال تلقائي عند انتهاء الوقت
+  const r=S&&S.round;
+  if(r&&["pros","def","last"].includes(r.step)&&r.timerEnd&&now()>r.timerEnd+500){
+    const who={pros:r.pros,def:r.def,last:r.accused}[r.step];
+    if(who===me.id&&!r.pleas[r.step]&&tick._sent!==r.n+r.step){
+      tick._sent=r.n+r.step;
+      if(rec)stopRec();else act("plea",{part:r.step,text:drafts["plea_"+r.step]||""});
+    }
+  }
+}
+setInterval(tick,250);
+
+/* ---------- الأحداث ---------- */
+app.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;drafts[k]=e.target.value;if(k==="name"){me.name=e.target.value.trim().slice(0,20);store.set("qmk_name",me.name)}});
+app.addEventListener("change",e=>{const s=e.target.dataset.set;if(s&&isHost){act("settings",{settings:{[s]:e.target.checked}})}});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cd"){e.preventDefault();joinRoom(drafts.code||e.target.value)}});
+app.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  const a=b.dataset.a,d=b.dataset;
+  const link=location.origin+location.pathname+"?r="+(S?S.code:"");
+  switch(a){
+    case "create":createRoom();break;
+    case "join":joinRoom(drafts.code??$("#cd").value);break;
+    case "leave":leave();break;
+    case "share":{const txt="تعال العب معنا «قضية ولا مكيدة؟» ⚖\nرمز المحكمة: "+S.code+"\n"+link;const w=document.createElement("a");w.href="https://wa.me/?text="+encodeURIComponent(txt);w.target="_blank";w.rel="noopener";w.click();break}
+    case "copy":try{await navigator.clipboard.writeText(link);toast("انتسخ الرابط")}catch(err){toast("انسخ الرابط من تحت الرمز")}break;
+    case "kick":act("kick",{id:d.id});break;
+    case "rounds":{const n=S.players.filter(online).length;const cur=S.settings.rounds||n;act("settings",{settings:{rounds:Math.max(1,Math.min(30,cur+(+d.d)))}});break}
+    case "start":act("start");break;
+    case "crimes":act("crimes",{list:[0,1,2].map(i=>drafts["cr"+i]||"")});toast("انرسلت ✓");break;
+    case "go":act("go");break;
+    case "mode":act("mode",{part:d.part,mode:d.m});break;
+    case "swap":act("swap");break;
+    case "begin":act("begin");break;
+    case "next":act("next");break;
+    case "rec":startRec(d.part);break;
+    case "stop":stopRec();break;
+    case "plea":{const t=(drafts["plea_"+d.part]||"").trim();if(!t){toast("اكتب شي أول");break}act("plea",{part:d.part,text:t});break}
+    case "witness":{const t=(drafts.wit||"").trim();if(!t){toast("اكتب شهادتك أول");break}act("witness",{text:t});drafts.wit="";break}
+    case "vote":act("vote",{v:d.v});break;
+    case "decide":act("decide",{v:d.v});break;
+    case "laugh":act("laugh");break;
+    case "appeal":act("appeal");break;
+    case "nextRound":drafts={name:drafts.name,code:drafts.code};act("nextRound");break;
+    case "again":act("again");break;
+  }
+});
+
+/* ---------- البداية ---------- */
+render();
+if(qs.get("r")&&me.name)joinRoom(qs.get("r"));
+}
+</script>
+</body>
+</html>
