@@ -129,7 +129,7 @@ function setNet(on,txt){$("#netdot").classList.toggle("on",on);$("#nettxt").text
 function connect(url,timeout=7000){
   return new Promise((res,rej)=>{
     let done=false;
-    const c=mqtt.connect(url,{clientId:"qmk_"+uid(),keepalive:30,reconnectPeriod:3000,connectTimeout:timeout,clean:true});
+    const c=mqtt.connect(url,{clientId:"qmk_"+uid(),keepalive:30,reconnectPeriod:3000,connectTimeout:timeout,clean:true,protocolVersion:4});
     const t=setTimeout(()=>{if(!done){done=true;c.end(true);rej(new Error("timeout"))}},timeout);
     c.on("connect",()=>{if(!done){done=true;clearTimeout(t);res(c)}});
     c.on("error",()=>{});
