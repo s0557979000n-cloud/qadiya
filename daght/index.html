@@ -3,68 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>ارفع ضغطك</title>
-<meta name="description" content="تحدي من 15 مرحلة مضحكة وخبيثة: صور نصها مخفي، زر يهرب، ألوان كذابة، وصرصور ما ينمسك. شارك نتيجتك وتحدى أهلك وأصحابك.">
-<meta name="theme-color" content="#ffd23f">
+<title>ارفع ضغطك مع عمو سلمان</title>
+<meta name="description" content="عمو سلمان يتحداك في 30 مرحلة خبيثة: صور نصها مخفي، زر يهرب، أكواب، ألوان كذابة، وصرصور ما ينمسك. شارك نتيجتك وتحدى أهلك وأصحابك.">
+<meta name="theme-color" content="#ffb703">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffd23f;--ink:#1b1b1b;--card:#fff;--red:#e63946;--blue:#1d7fd8;--line:#1b1b1b;color-scheme:light}
+:root{--bg1:#ffd60a;--bg2:#ff8c00;--ink:#1d1b26;--card:#fff;--red:#ef233c;--blue:#2479ff;--green:#16a34a;--soft:#fff6d6;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:manipulation}
+html,body{margin:0;color:var(--ink);font:17px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body{min-height:100vh;background:radial-gradient(120% 80% at 80% 0%,var(--bg1),var(--bg2));background-attachment:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:manipulation;-webkit-user-select:none;user-select:none}
 h1,h2,.disp{font-family:Lalezar,"IBM Plex Sans Arabic",sans-serif;font-weight:400;line-height:1.15;margin:0 0 .3em}
 button{font:inherit;color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+img{-webkit-user-drag:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
 <style>
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:3px solid var(--line);background:var(--card)}
-header .t{font-family:Lalezar;font-size:22px;color:var(--red);flex:1}
-.bp{font-weight:700;font-size:14px;background:var(--red);color:#fff;border-radius:999px;padding:4px 10px;direction:ltr}
-.icon{width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:20px;cursor:pointer}
-.prog{height:10px;background:#fff;border-bottom:3px solid var(--line)}.prog i{display:block;height:100%;background:var(--red);transition:width .4s}
-main{max-width:560px;margin:0 auto;padding:16px 16px 110px}
-.card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px;box-shadow:5px 5px 0 var(--line);margin-bottom:16px}
-.q{font-family:Lalezar;font-size:30px;text-align:center;margin:4px 0 12px}
-.sub{text-align:center;color:#555;font-size:15px;margin:-6px 0 10px}
-.btn{display:block;width:100%;min-height:56px;margin:10px 0;border:3px solid var(--line);border-radius:16px;background:#fff;font-weight:700;font-size:19px;cursor:pointer;box-shadow:3px 3px 0 var(--line);padding:8px 12px}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.btn.main{background:var(--red);color:#fff}
-.btn.blue{background:var(--blue);color:#fff}
-.btn:focus-visible,.icon:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.opts{display:grid;gap:4px}
-.pic{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:16px;background:#bfe9ff}
-.cover{transition:transform 1s cubic-bezier(.6,-0.4,.3,1.4)}
-.cover.open{transform:translateX(200px)}
-.arena{position:relative;height:330px;border:3px dashed var(--line);border-radius:16px;background:#fff8d6;overflow:hidden;touch-action:none}
-.runner{position:absolute;width:150px;min-height:56px;transition:left .18s,top .18s}
-.roach{position:absolute;width:74px;height:74px;transition:left .5s,top .5s,transform .3s;cursor:pointer}
-.big{font-family:Lalezar;font-size:64px;text-align:center;margin:8px 0;line-height:1}
-.timer{height:12px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;margin:8px 0}.timer i{display:block;height:100%;background:var(--red);width:100%}
-.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sw{height:74px;border:3px solid var(--line);border-radius:16px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
-.loader{height:34px;border:3px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.loader i{display:block;height:100%;background:var(--blue);width:0}
-.nope{width:190px;height:190px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;border:5px solid var(--line);background:var(--red);color:#fff;font-family:Lalezar;font-size:30px;cursor:pointer;box-shadow:0 8px 0 #8d1d27}
-.nope:active{transform:translateY(6px);box-shadow:0 2px 0 #8d1d27}
-.save{position:fixed;inset-inline:16px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:528px;margin:auto;z-index:5;background:#fff;border:3px solid var(--line);border-radius:16px;min-height:52px;font-weight:700;font-size:17px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
-.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
-.modal .card{max-width:440px;width:100%;text-align:center;animation:pop .35s}
-@keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}70%{transform:scale(1.05) rotate(2deg)}100%{transform:none;opacity:1}}
-@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
-.shake{animation:shake .4s}
-.emo{font-size:72px;line-height:1;margin:6px 0}
-.score{font-family:Lalezar;font-size:72px;color:var(--red);text-align:center;line-height:1;direction:ltr}
+header{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#ffffffd9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 14px #0002}
+header .t{font-family:Lalezar;font-size:21px;color:var(--red);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp{font-weight:700;font-size:14px;background:var(--red);color:#fff;border-radius:999px;padding:5px 10px;direction:ltr;display:flex;gap:4px;align-items:center}
+.ib{height:40px;min-width:40px;border:0;border-radius:12px;background:#f1f1f5;font-size:15px;font-weight:700;cursor:pointer;padding:0 10px}
+.ib.save{background:#e8f0ff;color:var(--blue)}
+.prog{height:8px;background:#ffffff80}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff6b6b);border-radius:0 4px 4px 0;transition:width .5s}
+main{max-width:560px;margin:0 auto;padding:16px 14px 190px}
+.card{background:var(--card);border-radius:26px;padding:18px 16px;box-shadow:0 14px 40px #a3470033,0 2px 0 #0001;margin-bottom:16px;animation:rise .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rise{from{transform:translateY(24px) scale(.96);opacity:0}}
+.lvl{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:2px 12px}
+.q{font-family:Lalezar;font-size:29px;text-align:center;margin:10px 0 8px;line-height:1.25}
+.sub{text-align:center;color:#666;font-size:15px;margin:-2px 0 12px}
+.btn{display:block;width:100%;min-height:58px;margin:10px 0;border:0;border-radius:18px;background:#f4f4f8;font-weight:700;font-size:19px;cursor:pointer;box-shadow:0 5px 0 #d6d6e0;padding:8px 12px;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d6d6e0}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 5px 0 #a3132a}
+.btn.main:active{box-shadow:0 1px 0 #a3132a}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 5px 0 #1450b8}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 5px 0 #0e6b31}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.small{font-size:14px;color:#666;text-align:center}
+.note{background:var(--soft);border-radius:16px;padding:10px 12px;text-align:center;font-weight:600}
+.big{font-family:Lalezar;font-size:62px;text-align:center;margin:6px 0;line-height:1.1}
 .row{display:flex;gap:10px}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.timer{height:10px;border-radius:5px;overflow:hidden;background:#eee;margin:8px 0}.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff9f1c);width:100%}
+input.name{width:100%;font-size:22px;text-align:center;border:3px solid #eee;border-radius:18px;padding:14px;margin:8px 0;font-weight:700;outline:none;-webkit-user-select:text;user-select:text}
+input.name:focus{border-color:var(--blue)}
+#host[hidden]{display:none!important}
+#host{position:fixed;left:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;display:flex;align-items:flex-end;gap:2px;direction:ltr;max-width:calc(100vw - 12px)}
+#host .who{position:relative;height:168px;flex:none;filter:drop-shadow(0 8px 10px #0004)}
+#host img{height:168px;width:auto;display:block;transform-origin:50% 100%}
+#host .bub{direction:rtl;margin-bottom:96px;background:#fff;border-radius:20px 20px 20px 4px;padding:10px 14px;font-weight:700;font-size:16px;box-shadow:0 8px 24px #0003;max-width:230px;opacity:0;transform:scale(.6) translateY(10px);transform-origin:0 100%;transition:.25s cubic-bezier(.2,1.5,.4,1)}
+#host .bub.on{opacity:1;transform:none}
+#host .tag{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.idle{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.025) translateY(-1px)}}
+.laugh{animation:laugh .14s linear 10}
+@keyframes laugh{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+.hop{animation:hop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(0) scale(1.08,.9)}60%{transform:translateY(-26px) scale(.95,1.06)}100%{transform:none}}
+.enter{animation:enter .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes enter{from{transform:translateX(-180px) rotate(-12deg)}}
+.zz{animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{50%{transform:scale(1.03,.97)}}
+.nod{animation:nod .6s ease-in-out 2}
+@keyframes nod{50%{transform:rotate(-6deg)}}
+.zzz{position:absolute;top:0;right:-8px;font-family:Lalezar;font-size:24px;color:var(--blue);animation:zzz 2s infinite}
+@keyframes zzz{0%{opacity:0;transform:translate(0,10px)}50%{opacity:1}100%{opacity:0;transform:translate(14px,-30px)}}
+.modal{position:fixed;inset:0;background:#1d1b26aa;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}
+.modal .card{max-width:440px;width:100%;text-align:center;animation:pop .45s cubic-bezier(.2,1.5,.4,1);position:relative;overflow:visible;padding-top:12px;margin-top:80px}
+@keyframes pop{0%{transform:scale(.5) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.modal .host{height:170px;margin:-100px auto 0;display:block;filter:drop-shadow(0 10px 14px #0005)}
+.modal .pic{margin-top:6px}
+.verdict{font-family:Lalezar;font-size:34px}
+.verdict.bad{color:var(--red)}.verdict.ok{color:var(--green)}
+.half{position:relative;width:100%;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 60%,#e9f6ff,#b8e1ff)}
+.half img{position:absolute;top:8%;left:12%;width:76%;height:84%;object-fit:contain}
+.half .a{clip-path:inset(0 50% 0 0)}.half .b{clip-path:inset(0 0 0 50%)}
+.half .cur{position:absolute;top:0;bottom:0;right:0;width:50%;background:repeating-linear-gradient(90deg,#ef233c 0 22px,#d90429 22px 44px);box-shadow:-6px 0 18px #0004;display:flex;align-items:center;justify-content:center;font-family:Lalezar;font-size:70px;color:#fff;transition:transform 1.1s cubic-bezier(.7,-.5,.3,1.3)}
+.half .cur.open{transform:translateX(110%)}
+.arena{position:relative;height:340px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fffbe8,#ffe9a8);overflow:hidden;touch-action:none}
+.runner{position:absolute;width:150px;transition:left .17s,top .17s}
+.roach{position:absolute;width:78px;height:78px;border:0;padding:0;background:none;transition:left .45s cubic-bezier(.5,0,.5,1),top .45s cubic-bezier(.5,0,.5,1),transform .3s;cursor:pointer}
+.roach img{width:100%;height:100%}
+.splat{position:absolute;font-size:40px;pointer-events:none;animation:fade .7s forwards}
+@keyframes fade{to{opacity:0;transform:scale(1.8)}}
+.sw{height:78px;border:0;border-radius:18px;cursor:pointer;box-shadow:0 5px 0 #0003}
+.sw:active{transform:translateY(4px)}
+.loader{height:30px;border-radius:15px;background:#eee;overflow:hidden}.loader i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#6aa7ff);width:0;border-radius:15px}
+.nope{width:200px;height:200px;border-radius:50%;margin:14px auto;display:flex;align-items:center;justify-content:center;border:0;background:radial-gradient(circle at 35% 30%,#ff6b7a,var(--red) 60%,#a3132a);color:#fff;font-family:Lalezar;font-size:32px;cursor:pointer;box-shadow:0 10px 0 #7a0e1f,0 18px 30px #0004}
+.nope:active{transform:translateY(8px);box-shadow:0 2px 0 #7a0e1f}
+.nope.blueb{background:radial-gradient(circle at 35% 30%,#6aa7ff,var(--blue) 60%,#1450b8);box-shadow:0 10px 0 #0e3a85,0 18px 30px #0004}
+.cups{position:relative;height:210px}
+.cup{position:absolute;bottom:20px;width:30%;height:130px;transition:left .32s ease-in-out,transform .4s;cursor:pointer;border:0;background:none;padding:0}
+.cup .body{position:absolute;inset:0;background:linear-gradient(90deg,#f4e3c1,#fffaf0 40%,#e9d3a6);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border-radius:6px}
+.cup .rim{position:absolute;left:-2%;right:-2%;bottom:-6px;height:16px;background:#c8a96a;border-radius:8px}
+.cup .band{position:absolute;left:8%;right:8%;top:30%;height:10px;background:#2f6f4f}
+.cup.up{transform:translateY(-70px)}
+.prize{position:absolute;bottom:22px;width:56px;height:56px;transition:left .32s,opacity .3s}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.diff .p{position:relative;border-radius:18px;background:radial-gradient(circle at 50% 30%,#fff,#ffe8b0);overflow:hidden;aspect-ratio:3/4;cursor:crosshair}
+.diff img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.mark{position:absolute;width:34px;height:34px;margin:-17px;border:4px solid var(--red);border-radius:50%;pointer-events:none;animation:pop .3s}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.keys .btn{margin:0;font-size:24px;min-height:56px}
+.typed{min-height:58px;border-radius:16px;background:#f4f4f8;font-size:28px;font-weight:700;text-align:center;padding:8px;letter-spacing:2px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums .btn{min-height:96px;margin:0;font-family:Lalezar;line-height:1}
+.hold{width:210px;height:210px;border-radius:50%;margin:10px auto;position:relative;border:0;background:conic-gradient(var(--green) var(--p,0%),#e6e6ee 0);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
+.hold span{position:absolute;inset:14px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:Lalezar;font-size:26px;text-align:center;line-height:1.2}
+.scatter{position:relative;height:300px;border-radius:22px;background:radial-gradient(circle,#eaffd9,#b7e88e);overflow:hidden}
+.scatter img{position:absolute;width:62px;height:62px}
+.fake{position:fixed;inset-inline:14px;top:80px;z-index:8;background:#fff;border-radius:18px;box-shadow:0 14px 40px #0005;padding:12px 14px;display:flex;gap:10px;align-items:center;animation:pop .3s;max-width:520px;margin:auto}
+.fake img{width:44px;height:44px}
+.score{font-family:Lalezar;font-size:80px;color:var(--red);text-align:center;line-height:1;direction:ltr}
+.gauge{width:min(260px,70vw);display:block;margin:0 auto}
+.p3d{position:fixed;width:54px;height:54px;z-index:10;pointer-events:none;animation:fly 1.6s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));opacity:0}}
+.conf{position:fixed;width:10px;height:16px;z-index:10;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(720deg)}}
+.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .hero{text-align:center}
-.hero svg{width:min(300px,80vw);height:auto}
-.note{background:#fff3b0;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;text-align:center;font-weight:600}
-.small{font-size:14px;color:#555;text-align:center}
+.hero .salman{height:240px;filter:drop-shadow(0 14px 18px #0005)}
+.mem{position:relative;border-radius:22px;aspect-ratio:3/2;overflow:hidden}
+.mem img{position:absolute;width:22%}
+.lie .btn{text-align:right;font-size:17px}
 </style>
-<header><span class="t">ارفع ضغطك 😤</span><span class="bp" id="bp">120/80</span><button class="icon" id="snd" aria-label="الصوت">🔊</button></header>
+<header><span class="t" id="ttl">ارفع ضغطك 😤</span><span class="bp" id="bp">🩺 <b id="bpv">120/80</b></span><button class="ib save" id="sv" hidden>💾 احفظ</button><button class="ib" id="snd" aria-label="الصوت">🔊</button></header>
 <div class="prog"><i id="pg" style="width:0"></i></div>
 <main id="app"><div class="hero"><h1>ارفع ضغطك</h1><p>جاري التحميل…</p></div></main>
+<div id="host" hidden><div class="who"><img id="hi" alt="عمو سلمان"><span class="tag">عمو سلمان</span></div><div class="bub" id="hb"></div></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -72,293 +141,434 @@ const app=$("#app");
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const P=n=>"img/"+n+".webp", E=n=>"e/"+n+".webp";
+const POSES=["wave","cross","think","thumb","point","chest","peace","heart","finger","stop","phone","explain","computer","sofa","desk","yawn","relax","coffee"];
+const EMO=["horse","tropical_fish","cat","shark","two_hump_camel","racing_car","cow","snail","cockroach","candy","red_apple","key","watch","glasses","party_popper","mobile_phone","clown_face","face_with_tears_of_joy","rolling_on_the_floor_laughing","ewe","elephant","thong_sandal"];
+[...POSES.map(P),...EMO.map(E)].forEach(s=>{const i=new Image();i.src=s});
 
-/* ---------- الصوت ---------- */
 let ac=null,muted=store.get("dg_mute",false);
-$("#snd").textContent=muted?"🔇":"🔊";
-$("#snd").onclick=()=>{muted=!muted;store.set("dg_mute",muted);$("#snd").textContent=muted?"🔇":"🔊"};
-function beep(kind){
-  if(muted)return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-    const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const t=ac.currentTime;
-    if(kind==="bad"){o.type="sawtooth";o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(70,t+.55);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.6)}
-    else if(kind==="good"){o.type="triangle";o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.12);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.4)}
-    else{o.type="square";o.frequency.setValueAtTime(kind==="boing"?180:520,t);if(kind==="boing")o.frequency.exponentialRampToValueAtTime(600,t+.15);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.start(t);o.stop(t+.18)}
-  }catch(e){}
+const sndBtn=$("#snd");sndBtn.textContent=muted?"🔇":"🔊";
+sndBtn.onclick=()=>{muted=!muted;store.set("dg_mute",muted);sndBtn.textContent=muted?"🔇":"🔊"};
+function tone(type,f1,f2,dur,vol=.15,delay=0){
+  if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.connect(g);g.connect(ac.destination);
+  o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.start(t);o.stop(t+dur+.02)}catch(e){}
 }
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}};
-
-/* ---------- الحالة ---------- */
-let G={i:0,score:0,max:0,sys:120,dia:80,saves:0};
-let prevSaves=store.get("dg_saves_total",0);
-let visits=store.get("dg_visits",0);
-const setBP=()=>{$("#bp").textContent=G.sys+"/"+G.dia};
-const raise=(s,d)=>{G.sys=Math.min(220,G.sys+s);G.dia=Math.min(140,G.dia+d);setBP();const b=$("#bp");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")};
-
-/* ---------- الرسومات ---------- */
-const SVG=(inner,bg="#bfe9ff")=>`<svg class="pic" viewBox="0 0 320 220" role="img"><rect width="320" height="220" fill="${bg}"/><rect y="196" width="320" height="24" fill="#8fd16a"/>${inner}`;
-const COVER=`<g class="cover"><rect x="160" y="0" width="160" height="220" fill="#ffd23f" stroke="#1b1b1b" stroke-width="4"/><text x="240" y="125" font-size="60" text-anchor="middle">❓</text></g></svg>`;
-const ART={
-horseFish:`<g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round">
- <path d="M160 150 L210 150 Q246 140 252 122 Q246 104 210 95 L160 95Z" fill="#2ec4b6"/>
- <path d="M248 122 L304 84 L292 122 L304 160Z" fill="#1a9e92"/><path d="M182 96 L204 68 L218 97Z" fill="#1a9e92"/><path d="M190 150 L205 170 L215 149Z" fill="#1a9e92"/>
- <g fill="none" stroke-width="2.5"><path d="M175 108 q10 10 0 20"/><path d="M195 104 q10 12 0 26"/><path d="M215 106 q10 12 0 24"/><path d="M185 125 q10 10 0 20"/><path d="M205 128 q10 10 0 18"/></g>
- <rect x="76" y="138" width="15" height="58" rx="5" fill="#a0612e"/><rect x="108" y="138" width="15" height="58" rx="5" fill="#a0612e"/>
- <rect x="74" y="190" width="19" height="9" rx="3" fill="#333"/><rect x="106" y="190" width="19" height="9" rx="3" fill="#333"/>
- <path d="M160 150 L92 150 Q60 150 60 124 Q60 95 92 95 L160 95Z" fill="#a0612e"/>
- <path d="M66 112 L96 100 L66 44 L42 56Z" fill="#a0612e"/>
- <ellipse cx="44" cy="50" rx="30" ry="18" fill="#a0612e" transform="rotate(-25 44 50)"/>
- <ellipse cx="22" cy="66" rx="16" ry="12" fill="#7d4520"/>
- <path d="M60 32 L68 12 L74 36Z" fill="#a0612e"/>
- <path d="M70 34 Q86 50 80 70 Q94 82 88 104 L96 100 Q102 70 76 36Z" fill="#4a2a12"/></g>
- <circle cx="50" cy="42" r="6" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><circle cx="51" cy="43" r="3" fill="#1b1b1b"/><circle cx="16" cy="66" r="3" fill="#1b1b1b"/>`,
-catChicken:`<g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round">
- <g fill="#ffd166"><path d="M190 180 L186 198 M186 198 l-10 2 M186 198 l10 2"/><path d="M225 180 L222 198 M222 198 l-10 2 M222 198 l10 2"/></g>
- <path d="M190 180 L186 198" fill="none" stroke="#e09f1f" stroke-width="5"/><path d="M225 180 L222 198" fill="none" stroke="#e09f1f" stroke-width="5"/>
- <ellipse cx="262" cy="96" rx="12" ry="30" fill="#fff" transform="rotate(30 262 96)"/><ellipse cx="276" cy="110" rx="11" ry="28" fill="#fff" transform="rotate(55 276 110)"/>
- <path d="M160 105 L200 105 Q252 100 262 142 Q252 182 200 182 L160 182Z" fill="#fff"/>
- <path d="M190 128 Q228 120 236 146 Q214 160 192 150Z" fill="#f1f1f1"/>
- <rect x="96" y="160" width="16" height="38" rx="6" fill="#f4a261"/><rect x="126" y="160" width="16" height="38" rx="6" fill="#f4a261"/>
- <path d="M160 105 L120 105 Q80 110 80 145 Q80 180 120 182 L160 182Z" fill="#f4a261"/>
- <path d="M104 120 l10 0 M100 140 l14 0 M108 160 l10 0" fill="none" stroke="#c96f2c" stroke-width="5"/>
- <path d="M52 52 L48 14 L78 40Z" fill="#f4a261"/><path d="M118 52 L124 14 L94 40Z" fill="#f4a261"/>
- <circle cx="86" cy="82" r="42" fill="#f4a261"/></g>
- <ellipse cx="70" cy="76" rx="8" ry="11" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><ellipse cx="102" cy="76" rx="8" ry="11" fill="#fff" stroke="#1b1b1b" stroke-width="2"/>
- <circle cx="72" cy="79" r="4" fill="#1b1b1b"/><circle cx="100" cy="79" r="4" fill="#1b1b1b"/>
- <path d="M80 94 l6 6 l6 -6Z" fill="#e5737a" stroke="#1b1b1b" stroke-width="2"/><path d="M86 100 q-6 8 -12 4 M86 100 q6 8 12 4" fill="none" stroke="#1b1b1b" stroke-width="2.5"/>
- <g stroke="#1b1b1b" stroke-width="2"><path d="M60 96 L28 90 M60 102 L28 106"/><path d="M112 96 L144 90 M112 102 L144 106"/></g>`,
-camelRocket:`<g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round">
- <path d="M266 120 L318 104 L300 138 L318 172 L266 156Z" fill="#ff9f1c"/><path d="M266 128 L300 120 L288 138 L300 156 L266 148Z" fill="#ffd23f"/>
- <path d="M250 116 L268 122 L268 154 L250 160Z" fill="#6c757d"/>
- <path d="M220 110 L250 90 L250 116Z" fill="#e63946"/><path d="M220 166 L250 186 L250 160Z" fill="#e63946"/>
- <rect x="160" y="110" width="92" height="56" fill="#d9dee5"/><rect x="200" y="110" width="12" height="56" fill="#e63946"/>
- <circle cx="182" cy="138" r="11" fill="#7fd3ff"/>
- <rect x="92" y="152" width="12" height="46" rx="4" fill="#d4a373"/><rect x="128" y="152" width="12" height="46" rx="4" fill="#d4a373"/>
- <path d="M160 166 L98 166 Q86 166 86 152 L86 128 Q86 114 100 112 Q118 52 160 86Z" fill="#d4a373"/>
- <path d="M96 130 Q70 110 66 70 L48 74 Q52 120 90 146Z" fill="#d4a373"/>
- <ellipse cx="44" cy="68" rx="26" ry="15" fill="#d4a373"/><path d="M54 54 L60 42 L66 58Z" fill="#d4a373"/></g>
- <circle cx="48" cy="62" r="5" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><circle cx="48" cy="63" r="2.5" fill="#1b1b1b"/>
- <path d="M24 74 q8 6 16 2" fill="none" stroke="#1b1b1b" stroke-width="2.5"/><circle cx="22" cy="66" r="2" fill="#1b1b1b"/>`
+const SFX={
+  bad(){tone("sawtooth",330,60,.6,.16)},
+  good(){tone("triangle",523,0,.12,.18);tone("triangle",659,0,.12,.18,.1);tone("triangle",880,0,.25,.18,.2)},
+  tick(){tone("square",620,0,.06,.06)},
+  boing(){tone("sine",160,700,.18,.2)},
+  laugh(){for(let i=0;i<6;i++)tone("square",420-i*25,300-i*20,.09,.07,i*.12)},
+  whoosh(){tone("sine",900,120,.35,.08)},
+  pop(){tone("sine",500,900,.08,.12)}
 };
-const ROACH=`<svg viewBox="0 0 80 80" width="74" height="74"><g stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" fill="none"><path d="M26 34 L8 22 M24 44 L6 46 M26 54 L10 68 M54 34 L72 22 M56 44 L74 46 M54 54 L70 68 M34 18 L22 2 M46 18 L58 2"/></g><ellipse cx="40" cy="46" rx="17" ry="26" fill="#7a4a1c" stroke="#1b1b1b" stroke-width="3"/><path d="M40 24 L40 70" stroke="#1b1b1b" stroke-width="2"/><circle cx="40" cy="22" r="10" fill="#5a3410" stroke="#1b1b1b" stroke-width="3"/><circle cx="36" cy="20" r="3" fill="#fff"/><circle cx="44" cy="20" r="3" fill="#fff"/><circle cx="36" cy="20" r="1.5" fill="#1b1b1b"/><circle cx="44" cy="20" r="1.5" fill="#1b1b1b"/></svg>`;
-const GAUGE=`<svg viewBox="0 0 300 180" aria-hidden="true"><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#1b1b1b" stroke-width="34" stroke-linecap="round"/><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/><path d="M30 160 A120 120 0 0 1 90 56" fill="none" stroke="#8fd16a" stroke-width="24" stroke-linecap="round"/><path d="M210 56 A120 120 0 0 1 270 160" fill="none" stroke="#e63946" stroke-width="24" stroke-linecap="round"/><g class="needle" style="transform-origin:150px 160px;transform:rotate(55deg);transition:transform 1.4s cubic-bezier(.5,-0.5,.3,1.6)"><path d="M150 160 L144 154 L150 50 L156 154Z" fill="#1b1b1b"/></g><circle cx="150" cy="160" r="16" fill="#e63946" stroke="#1b1b1b" stroke-width="4"/><text x="40" y="150" font-size="26">😌</text><text x="236" y="150" font-size="26">🤬</text></svg>`;
+const buzz=(ms=120)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
-/* ---------- عبارات التمسخر ---------- */
-const BURN=["نشتري لك نظارة ولا نحجز لك عند طبيب العيون؟ 👓","جدي عمره 90 وجاوبها وهو نايم 👴","عادي، مو لازم تكون ذكي عشان تكون إنسان طيب 🙂","حتى الصرصور حقنا ضحك عليك 🪳","متأكد إنك صحيت من النوم؟ ☕","خلاص نزّل الجوال وروح نام 😴","تبي نكلم أحد يساعدك؟ 📞","الإجابة كانت قدامك، بس أنت كنت ورا 🙃","مخك على وضع توفير الطاقة؟ 🔋","لو الغلط رياضة كان أخذت ذهبية 🥇"];
-const PRAISE=["صح! بس لا تشوف نفسك 😏","تمام… أكيد بالصدفة 🎲","حلوة، جدتك أكيد علمتك 👵","ماشي، بس المرحلة الجاية بتوريك 😈"];
-const SAVE_LINES=["صدقت؟ 😂 ما فيه حفظ ولا شي. كمّل عشان ما تعيد من الأول، شكل صبرك قليل","مرة ثانية؟ قلنا لك ما فيه حفظ 🙃 الزر هذا للتجميل","تبي تحفظ ايش بالضبط؟ نتيجتك؟ صدقني ما تستاهل 📉","سجّلنا عندنا: هذا الشخص يضغط أي زر يشوفه 📝","الزر هذا مثل وعودك… ما ينفذ شي 😌","خلاص يا رجال، ضغطك صار يرفع أكثر منا 🩺"];
+const host=$("#host"),hi=$("#hi"),hb=$("#hb");
+let sayT=null,typeT=null;
+function pose(p,fx="idle"){
+  if(!hi.src.endsWith(P(p)))hi.src=P(p);
+  hi.className="";void hi.offsetWidth;hi.className=fx;
+  if(fx!=="idle"&&fx!=="zz")hi.addEventListener("animationend",()=>{if(hi.className===fx)hi.className="idle"},{once:true});
+  host.querySelector(".zzz")?.remove();
+  if(p==="desk"||p==="sofa"){const z=document.createElement("span");z.className="zzz";z.textContent="Zz";host.querySelector(".who").appendChild(z)}
+}
+function say(text,p,fx,ms=3800){
+  host.hidden=false;if(p)pose(p,fx||"hop");
+  clearTimeout(sayT);clearInterval(typeT);
+  hb.textContent="";hb.classList.add("on");
+  const chars=Array.from(text);let i=0;
+  typeT=setInterval(()=>{hb.textContent+=chars[i++]||"";if(i>=chars.length)clearInterval(typeT)},22);
+  if(ms)sayT=setTimeout(()=>hb.classList.remove("on"),ms);
+}
+const hush=()=>{clearTimeout(sayT);clearInterval(typeT);hb.classList.remove("on")};
 
-/* ---------- المراحل ---------- */
+function burst(names,n=10){
+  const r={x:innerWidth/2,y:innerHeight/2};
+  for(let i=0;i<n;i++){const im=document.createElement("img");im.className="p3d";im.src=E(rnd(names));
+    im.style.left=(r.x-27)+"px";im.style.top=(r.y-27)+"px";
+    im.style.setProperty("--dx",(Math.random()*360-180)+"px");im.style.setProperty("--dy",(-Math.random()*360-60)+"px");im.style.setProperty("--r",(Math.random()*540-270)+"deg");
+    im.style.animationDelay=(i*40)+"ms";document.body.appendChild(im);setTimeout(()=>im.remove(),2000)}
+}
+function confetti(){
+  const C=["#ef233c","#2479ff","#16a34a","#ffd60a","#9b5de5"];
+  for(let i=0;i<46;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.top="-20px";d.style.background=rnd(C);d.style.setProperty("--dx",(Math.random()*120-60)+"px");d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+}
+
+let NAME=store.get("dg_name","");
+let G={i:0,score:0,max:0,sys:120,dia:80,saves:0};
+let prevSaves=store.get("dg_saves_total",0),visits=store.get("dg_visits",0);
+const setBP=()=>{$("#bpv").textContent=G.sys+"/"+G.dia};
+const raise=(s,d)=>{G.sys=Math.min(230,G.sys+s);G.dia=Math.min(140,G.dia+d);setBP();const b=$("#bp");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")};
+const N=()=>esc(NAME||"يا بطل");
+const fill=s=>s.replace(/\{n\}/g,N());
+
+const BURN=["{n}… أنت متأكد إنك خلصت الابتدائي؟ 🎒","يا {n} الإجابة كانت تصيح عليك وأنت مسوي نفسك ما تسمع 📢","ما شاء الله يا {n}، غلطة نظيفة بدون أي تدخل من العقل 🧼","حتى البلوتوث حقك أسرع منك يا {n} 📶","عطني جوالك يا {n} أجاوب عنك، أريح لنا كلنا 📱","{n}، مخك على وضع الطيران؟ ✈️","لو الغلط بطولة كان رفعت الكأس يا {n} 🏆","هذي الإجابة نحطها في المتحف ونكتب تحتها: صنع {n} 🖼️","أبشرك يا {n}، أنت الأول… من تحت 📉","شكلك جاوبت بإصبع رجلك يا {n} 🦶","{n} لا تزعل، بس الواي فاي اللي في راسك ضعيف 📡","عمو سلمان يقولك: ارجع نام يا {n} 😴","يا {n} حتى الصرصور حقنا أذكى منك 🪳","والله يا {n} لو سكت كان أحسن لك من هالإجابة 🤐","نشتري لك نظارة يا {n} ولا نحجز لك عند طبيب العيون؟ 👓","{n} يحتاج تحديث نظام… وما فيه مساحة 💾","كذا يا {n}؟ قدام الناس؟ 😳","يا {n} مخك فيه أحد ولا فاضي للإيجار؟ 🏚️","جدتي جاوبتها وهي تطبخ الكبسة يا {n} 👵","يا {n} خلّ أحد من أهلك يمسك الجوال عنك 🙏"];
+const PRAISE=["صح… أكيد أحد يغشّش لك يا {n} 🕵️","حتى الساعة الواقفة تصيب مرتين باليوم يا {n} ⏰","لا تفرح يا {n}، المرحلة الجاية أشد 😈","حلوة يا {n}… بس لا تشوف نفسك 😏","صح! تبي تصفيق؟ 👏 خلاص صفقنا، كمّل","أوه {n} طلع فيه مخ! مين كان يدري؟ 🧠"];
+const SAVE_LINES=["صدقت يا {n}؟ 😂 ما فيه حفظ ولا شي. كمّل عشان لا تعيد من الأول، شكل صبرك قليل","مرة ثانية يا {n}؟ قلنا لك ما فيه حفظ 🙃 الزر هذا للتجميل","تبي تحفظ ايش بالضبط؟ نتيجتك؟ صدقني يا {n} ما تستاهل الحفظ 📉","سجّلنا عندنا: {n} يضغط أي زر يشوفه 📝 بنتصل على أهلك","الزر هذا مثل وعودك يا {n}… ما ينفذ شي 😌","خلاص يا {n}! ضغطك صار يرفع أكثر منا 🩺"];
+const WRONG_POSE=["point","cross","peace","finger"],RIGHT_POSE=["thumb","think","heart"];
+
 const STAGES=[
- {k:"half",art:"horseFish",q:"سهلة: وش هذا الحيوان؟",o:["حصان","حمار","غزال"],name:"حصان سمكة 🐴🐟",scored:false},
+ {k:"half",a:"horse",b:"tropical_fish",q:"نبدأ سهلة: وش هذا الحيوان؟",o:["حصان","حمار","غزال"],name:"حصان سمكة 🐴🐟"},
  {k:"trick",q:"كم شهر في السنة فيه 28 يوم؟",o:["شهر واحد","12 شهر","4 شهور"],a:1,why:"كل الشهور فيها 28 يوم… وزيادة 😂"},
  {k:"run"},
  {k:"colors"},
- {k:"half",art:"catChicken",q:"طيب هذي أكيد تعرفها، وش هذا؟",o:["قطو","أسد صغير","نمر"],name:"قطو دجاجة 🐱🐔",scored:false},
+ {k:"trick",q:"أبو فهد عنده 4 عيال: شمال، جنوب، شرق. وش اسم الرابع؟",o:["غرب","فهد","وسط"],a:1,why:"أبو فهد… يعني الرابع فهد! 🤦"},
+ {k:"half",a:"cat",b:"shark",q:"طيب هذا أكيد تعرفه:",o:["قطو","نمر","ثعلب"],name:"قطو قرش 🐱🦈"},
+ {k:"cups"},
  {k:"math"},
- {k:"trick",q:"في سباق، تجاوزت اللي في المركز الثاني. وش مركزك الحين؟",o:["الأول","الثاني","الثالث"],a:1,why:"تجاوزت الثاني يعني أخذت مكانه: أنت الثاني 🏃"},
+ {k:"trick",q:"في سباق، تجاوزت اللي في المركز الثاني. وش مركزك الحين؟",o:["الأول","الثاني","الثالث"],a:1,why:"أخذت مكان الثاني… فأنت الثاني 🏃"},
+ {k:"diff"},
  {k:"nope"},
+ {k:"tf"},
  {k:"memory"},
- {k:"half",art:"camelRocket",q:"آخر صورة، ركّز زين: وش هذا؟",o:["جمل","ناقة","جمل نفّاث 🚀"],a:2,name:"جمل نفّاث 🐪🚀",scored:true},
+ {k:"trick",q:"وش الشي اللي كل ما أخذت منه يكبر؟",o:["الكيكة","الحفرة","الراتب"],a:1,why:"الحفرة! كل ما حفرت كبرت 🕳️"},
+ {k:"half",a:"two_hump_camel",b:"racing_car",q:"ركّز زين… وش هذا؟",o:["جمل","زرافة","حصان"],name:"جمل فورمولا 🐪🏎️"},
  {k:"roach"},
- {k:"trick",q:"وش الشي اللي كل ما أخذت منه يكبر؟",o:["الحفرة","الكيكة","الراتب"],a:0,why:"الحفرة! كل ما حفرت كبرت 🕳️"},
+ {k:"lie"},
+ {k:"seq"},
  {k:"loading"},
+ {k:"type"},
+ {k:"trick",q:"عندك 3 تفاحات وأخذت منها 2. كم تفاحة عندك؟",o:["1","2","3"],a:1,why:"عندك الثنتين اللي أخذتها 🍎🍎"},
+ {k:"biggest"},
  {k:"press"},
- {k:"fake"}
+ {k:"hold"},
+ {k:"count"},
+ {k:"trick",q:"كم مرة تقدر تطرح 5 من 25؟",o:["5 مرات","مرة وحدة","ولا مرة"],a:1,why:"مرة وحدة بس، بعدها صارت 20 مو 25 🧮"},
+ {k:"half",a:"cow",b:"snail",q:"آخر صورة، وعمو سلمان يراقبك 👀",o:["بقرة","حصان مرقّط","بقرة نصها حلزون"],ans:2,name:"بقرة حلزونية 🐄🐌"},
+ {k:"watch"},
+ {k:"fake"},
+ {k:"final"}
 ];
 
-/* ---------- الهيكل ---------- */
-function frame(inner){
-  app.innerHTML=inner;
-  $("#pg").style.width=(G.i/STAGES.length*100)+"%";
-  let s=document.querySelector(".save");
-  if(!s){s=document.createElement("button");s.className="save";s.textContent="💾 احفظ تقدمك";s.onclick=onSave;document.body.appendChild(s)}
-  s.hidden=false;
-}
-function onSave(){
-  G.saves++;prevSaves++;store.set("dg_saves_total",prevSaves);raise(6,4);beep("bad");buzz();
-  const line=G.saves<=SAVE_LINES.length?SAVE_LINES[G.saves-1]:`هذي المرة رقم ${G.saves}! ضغطك صار ${G.sys}/${G.dia} وأنت للحين تدور على زر الحفظ 🫠`;
-  modal(`<div class="emo">🤣</div><h2>تم الحفظ… أمزح</h2><p>${line}</p><button class="btn main" data-close>طيب طيب، بكمّل</button>`);
-}
+let cleanup=[];
+const later=(fn,ms)=>{const t=setTimeout(fn,ms);cleanup.push(()=>clearTimeout(t));return t};
+const every=(fn,ms)=>{const t=setInterval(fn,ms);cleanup.push(()=>clearInterval(t));return t};
+const stopAll=()=>{cleanup.forEach(f=>f());cleanup=[]};
+function frame(inner){app.innerHTML=inner;$("#pg").style.width=(G.i/STAGES.length*100)+"%";$("#sv").hidden=false;window.scrollTo(0,0)}
+const head=(t,sub="")=>`<span class="lvl">مرحلة ${G.i+1} من ${STAGES.length}</span><div class="q">${t}</div>${sub?`<p class="sub">${sub}</p>`:""}`;
+
+$("#sv").onclick=async()=>{
+  G.saves++;prevSaves++;store.set("dg_saves_total",prevSaves);raise(3,2);SFX.laugh();buzz();
+  const line=G.saves<=SAVE_LINES.length?fill(SAVE_LINES[G.saves-1]):`هذي المرة رقم ${G.saves} يا ${N()}! ضغطك صار ${G.sys}/${G.dia} وأنت للحين تدور على زر الحفظ 🫠`;
+  burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing"],8);
+  await modal(`<img class="host laugh" src="${P(rnd(["phone","coffee","point"]))}" alt=""><div class="verdict bad">تم الحفظ… أمزح 🤣</div><p>${line}</p><button class="btn main" data-close>طيب طيب، بكمّل</button>`);
+};
 function modal(html){
   const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card">${html}</div>`;document.body.appendChild(m);
   return new Promise(res=>{m.addEventListener("click",e=>{const b=e.target.closest("[data-close]");if(b){m.remove();res(b.dataset.close)}})});
 }
-async function finish(ok,{title,msg,emo,pic}={}){
-  if(ok===true){G.score++;beep("good")}else if(ok===false){raise(9,6);beep("bad");buzz()}
-  title=title||(ok?"صح ✅":"غلط ❌");
-  msg=msg||(ok?rnd(PRAISE):rnd(BURN));
-  emo=emo||(ok?"😏":rnd(["🤣","😂","🙈","🤦","👓"]));
-  await modal(`${pic?pic:`<div class="emo">${emo}</div>`}<h2>${title}</h2><p>${msg}</p><button class="btn main" data-close>المرحلة الجاية ⬅</button>`);
+async function finish(ok,{title,msg,pic,p}={}){
+  stopAll();hush();
+  if(ok===true){G.score++;SFX.good();confetti()}else{raise(ok===false?4:3,ok===false?3:2);SFX.bad();setTimeout(SFX.laugh,350);buzz(200);burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing","clown_face"],10)}
+  const good=ok===true;
+  title=title||(good?"صح ✅":"غلط ❌");
+  msg=fill(msg||(good?rnd(PRAISE):rnd(BURN)));
+  const hp=p||(good?rnd(RIGHT_POSE):rnd(WRONG_POSE));
+  await modal(`<img class="host ${good?"hop":"laugh"}" src="${P(hp)}" alt="عمو سلمان">${pic||""}<div class="verdict ${good?"ok":"bad"}">${title}</div><p>${msg}</p><button class="btn ${good?"blue":"main"}" data-close>${good?"كمّل لو تقدر ⬅":"المرحلة الجاية ⬅"}</button>`);
   G.i++;run();
 }
-const head=(t,sub="")=>`<p class="small">مرحلة ${G.i+1} من ${STAGES.length}</p><div class="q">${t}</div>${sub?`<p class="sub">${sub}</p>`:""}`;
-let cleanup=[];const later=(fn,ms)=>{const t=setTimeout(fn,ms);cleanup.push(()=>clearTimeout(t));return t};const every=(fn,ms)=>{const t=setInterval(fn,ms);cleanup.push(()=>clearInterval(t));return t};
 function run(){
-  cleanup.forEach(f=>f());cleanup=[];
+  stopAll();
   if(G.i>=STAGES.length)return results();
-  const s=STAGES[G.i];
-  S[s.k](s);
-  window.scrollTo(0,0);
+  const s=STAGES[G.i];S[s.k](s);
 }
+const opts=(o,attr="data-i")=>`<div>${o.map((x,i)=>`<button class="btn" ${attr}="${i}">${x}</button>`).join("")}</div>`;
+const timerBar=(ms)=>{const b=$("#tb");if(!b)return;b.style.transition="none";b.style.width="100%";void b.offsetWidth;b.style.transition=`width ${ms}ms linear`;b.style.width="0"};
 
 const S={
 half(s){
-  if(s.scored)G.max++;
-  frame(`<div class="card">${head(s.q,"نص الصورة مخفي، بس النص الثاني واضح… صح؟")}${SVG(ART[s.art])}${COVER}<div class="opts">${s.o.map((o,i)=>`<button class="btn" data-i="${i}">${o}</button>`).join("")}</div></div>`);
+  const scored=s.ans!=null;if(scored)G.max++;
+  frame(`<div class="card">${head(s.q,"نص الصورة مخفي، بس النص الثاني واضح… صح؟ 😇")}
+   <div class="half"><img class="a" src="${E(s.a)}" alt=""><img class="b" src="${E(s.b)}" alt=""><div class="cur">؟</div></div>${opts(s.o)}</div>`);
+  say(fill(rnd(["سهلة يا {n}، حتى ولد أختي يعرفها","لا تفكر كثير يا {n}، واضحة","يا {n} شوف النص الظاهر وجاوب"])),"think");
   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=async()=>{
     app.querySelectorAll("[data-i]").forEach(x=>x.disabled=true);
-    beep("boing");app.querySelector(".cover").classList.add("open");await sleep(1400);
-    const ok=s.a!=null&&+b.dataset.i===s.a;const pic=SVG(ART[s.art])+"</svg>";
-    if(s.scored)finish(ok,ok?{pic,title:"أخيرًا تعلّمت! 🎉",msg:"هذا "+s.name+". واضح إنك صرت تشك في كل شي، ممتاز 😏",emo:"🧠"}:{pic,title:"غلط ❌",msg:"هذا "+s.name+"! ثلاث صور وللحين تصدّق النص اللي تشوفه؟ "+rnd(BURN)});
-    else finish(null,{pic,title:"غلط ❌ 😂",msg:"هذا "+s.name+"!<br>"+rnd(["نشتري لك نظارة ولا إنك تقدمت بالعمر؟ 👓👴","وين عيونك؟ الذيل كان باين… بالخيال 🙈","قلنا لك سهلة، ما قلنا إنها صادقة 😈"]),emo:"🤣"});
-    if(!s.scored)raise(7,4);
+    SFX.whoosh();$(".cur").classList.add("open");pose("point","laugh");await sleep(1500);
+    const pic=`<div class="half pic"><img class="a" src="${E(s.a)}" alt=""><img class="b" src="${E(s.b)}" alt=""></div>`;
+    if(scored){const ok=+b.dataset.i===s.ans;
+      finish(ok,ok?{pic,title:"أخيرًا تعلّمت! 🧠",msg:"هذا "+s.name+". صرت تشك في كل شي يا {n}، ممتاز 😏"}:{pic,title:"غلط ❌",msg:"هذا "+s.name+"! أربع صور يا {n} وللحين تصدّق النص اللي تشوفه؟ 🤦"})}
+    else finish(null,{pic,title:"غلط ❌ 😂",msg:"هذا "+s.name+"!<br>"+rnd(["نشتري لك نظارة يا {n} ولا إنك تقدمت بالعمر؟ 👓👴","وين عيونك يا {n}؟ الذيل كان باين… بالخيال 🙈","قلنا لك سهلة يا {n}، ما قلنا إنها صادقة 😈","يا {n} ما قلت لك لا تثق بأحد؟ حتى الصور 🖼️"])});
   });
 },
 trick(s){
-  frame(`<div class="card">${head(s.q)}<div class="opts">${s.o.map((o,i)=>`<button class="btn" data-i="${i}">${o}</button>`).join("")}</div></div>`);
   G.max++;
+  frame(`<div class="card">${head(s.q)}${opts(s.o)}</div>`);
+  say(fill(rnd(["خذ وقتك يا {n}… مو كأنه بيفرق 😏","هذا سؤال أطفال يا {n}","أحس إنك بتغلط يا {n}"])),"think");
   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===s.a;finish(ok,{msg:(ok?rnd(PRAISE):rnd(BURN))+"<br><b>"+s.why+"</b>"})});
 },
 run(){
-  G.max++;let n=0;const lines=["ههههه 😝","قريب… مو قريب 😂","إصبعك بطيء","يا الله شد حيلك 🐢","ترا الزر يضحك عليك","شوي شوي… لا 😜","آخر مرة… يمكن"];
-  frame(`<div class="card">${head("اضغط الزر عشان تعدّي","سهلة، زر واحد بس")}<p class="sub" id="tz">&nbsp;</p><div class="arena" id="ar"><button class="btn main runner" id="rb">اضغطني</button></div></div>`);
+  G.max++;let n=0;const lines=["ههههه 😝","قريب… مو قريب 😂","إصبعك بطيء يا {n}","يا الله شد حيلك 🐢","الزر يضحك عليك يا {n}","شوي شوي… لا 😜","آخر مرة… يمكن"];
+  frame(`<div class="card">${head("اضغط الزر عشان تعدّي","سهلة، زر واحد بس")}<div class="arena" id="ar"><button class="btn main runner" id="rb">اضغطني</button></div></div>`);
+  say(fill("زر واحد يا {n}، لا تفشلنا"),"explain");
   const ar=$("#ar"),rb=$("#rb");
-  const place=()=>{const w=ar.clientWidth-rb.offsetWidth,h=ar.clientHeight-rb.offsetHeight;rb.style.left=Math.random()*w+"px";rb.style.top=Math.random()*h+"px"};
-  rb.style.left=(ar.clientWidth-150)/2+"px";rb.style.top="130px";
-  rb.addEventListener("pointerdown",e=>{if(n<7){e.preventDefault();n++;beep("boing");$("#tz").textContent=lines[n-1];place();if(n===7){rb.textContent="خلاص تعبت 😮‍💨 اضغط";rb.classList.replace("main","blue")}}});
-  rb.addEventListener("click",()=>{if(n>=7)finish(true,{title:"أخيرًا! 😮‍💨",msg:"احتجت "+(n+1)+" محاولة عشان تضغط زر واحد. إنجاز تاريخي 🏆",emo:"🐢"})});
+  const place=()=>{rb.style.left=Math.random()*(ar.clientWidth-rb.offsetWidth)+"px";rb.style.top=Math.random()*(ar.clientHeight-rb.offsetHeight-10)+"px"};
+  rb.style.left=(ar.clientWidth-150)/2+"px";rb.style.top="140px";
+  rb.addEventListener("pointerdown",e=>{if(n<7){e.preventDefault();n++;SFX.boing();say(fill(lines[n-1]),n%2?"point":"peace","laugh",1800);place();if(n===7){rb.textContent="تعبت 😮‍💨 اضغط";rb.className="btn blue runner"}}});
+  rb.addEventListener("click",()=>{if(n>=7)finish(true,{title:"أخيرًا! 😮‍💨",msg:`احتجت ${n+1} محاولات يا {n} عشان تضغط زر واحد. إنجاز يدخل التاريخ 🏆`})});
 },
 colors(){
-  G.max++;const C=[["أحمر","#e63946"],["أزرق","#1d7fd8"],["أخضر","#2a9d3f"],["أصفر","#f2b705"]];let r=0,good=0,t0=0,tm;
-  frame(`<div class="card">${head("الألوان الكذّابة","اضغط على <b>لون الكلمة</b> مو على اللي مكتوب. معك ثانيتين ونص!")}<div class="big" id="w">…</div><div class="timer"><i id="tb"></i></div><div class="swatches">${C.map((c,i)=>`<button class="sw" data-i="${i}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join("")}</div><p class="small" id="cs">0 من 6</p></div>`);
-  let ink=0;
-  const next=()=>{if(r>=6){const ok=good>=4;return finish(ok,{msg:`جبت ${good} من 6. `+(ok?rnd(PRAISE):"مخك قرأ الكلمة وعيونك نامت 👀 "+rnd(BURN))})}
-    r++;let word=Math.floor(Math.random()*4);ink=(word+1+Math.floor(Math.random()*3))%4;
-    const w=$("#w");w.textContent=C[word][0];w.style.color=C[ink][1];$("#cs").textContent=`${r} من 6 · صح ${good}`;
-    const bar=$("#tb");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width 2.5s linear";bar.style.width="0";
-    clearTimeout(tm);tm=later(()=>{beep("bad");next()},2500);
-  };
-  app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{clearTimeout(tm);if(+b.dataset.i===ink){good++;beep("tick")}else{beep("bad");buzz()}next()});
-  later(next,600);
+  G.max++;const C=[["أحمر","#ef233c"],["أزرق","#2479ff"],["أخضر","#16a34a"],["أصفر","#f4b400"]];let r=0,good=0,tm,ink=0;
+  frame(`<div class="card">${head("الألوان الكذّابة","اضغط على <b>لون الكلمة</b> مو اللي مكتوب. ثانيتين ونص بس!")}<div class="big" id="w">جاهز؟</div><div class="timer"><i id="tb"></i></div><div class="grid2">${C.map((c,i)=>`<button class="sw" data-i="${i}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join("")}</div><p class="small" id="cs">0 من 7</p></div>`);
+  say(fill("عيونك ولا مخك يا {n}؟ واحد منهم بيخونك"),"finger");
+  const next=()=>{if(r>=7)return finish(good>=5,{msg:`جبت ${good} من 7. `+(good>=5?rnd(PRAISE):"مخك قرأ الكلمة وعيونك نامت يا {n} 👀")});
+    r++;const word=Math.floor(Math.random()*4);ink=(word+1+Math.floor(Math.random()*3))%4;
+    const w=$("#w");w.textContent=C[word][0];w.style.color=C[ink][1];$("#cs").textContent=`${r} من 7 · صح ${good}`;
+    timerBar(2500);clearTimeout(tm);tm=later(()=>{SFX.bad();next()},2500)};
+  app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{clearTimeout(tm);if(+b.dataset.i===ink){good++;SFX.tick()}else{SFX.bad();buzz()}next()});
+  later(next,900);
+},
+cups(){
+  frame(`<div class="card">${head("وين الحلاوة؟ 🍬","عمو سلمان بيخبيها تحت فنجال، تابعها زين")}<div class="cups" id="cw"><img class="prize" id="pz" src="${E("candy")}" alt="">${[0,1,2].map(i=>`<button class="cup" data-c="${i}" aria-label="فنجال ${i+1}"><span class="body"></span><span class="band"></span><span class="rim"></span></button>`).join("")}</div><p class="note" id="cn">شوف الحلاوة…</p></div>`);
+  say(fill("ركّز يا {n}، عيونك عليها"),"explain");
+  const cw=$("#cw"),cups=[...cw.querySelectorAll(".cup")],pz=$("#pz");let pos=[0,1,2];let ready=false,alive=true;
+  cleanup.push(()=>{alive=false});
+  const W=()=>cw.clientWidth,slot=i=>W()*(.035+i*.335);
+  const lay=()=>cups.forEach((c,i)=>c.style.left=slot(pos[i])+"px");
+  lay();pz.style.left=(slot(1)+W()*.15-28)+"px";cups[1].classList.add("up");
+  (async()=>{await sleep(1600);if(!alive)return;cups[1].classList.remove("up");await sleep(500);pz.style.opacity=0;$("#cn").textContent="يخلط… 🌀";
+    for(let k=0;k<9;k++){if(!alive)return;const a=Math.floor(Math.random()*3);const b=(a+1+Math.floor(Math.random()*2))%3;const ia=pos.indexOf(a),ib=pos.indexOf(b);[pos[ia],pos[ib]]=[pos[ib],pos[ia]];lay();SFX.tick();await sleep(Math.max(220,420-k*25))}
+    ready=true;$("#cn").textContent="وينها؟ اختار فنجال";say(fill("يلا يا {n}، وينها؟ 😏"),"cross");})();
+  cups.forEach(c=>c.onclick=async()=>{if(!ready)return;ready=false;c.classList.add("up");await sleep(700);$("#cn").textContent="فاضي! 😮";
+    pose("coffee","hop");await sleep(600);
+    finish(null,{p:"coffee",title:"فاضي! 😂",msg:"الحلاوة؟ كلتها أول ما بديت أخلط 😋🍬<br>من قال لك إنها بتبقى؟ لا تثق بعمو سلمان يا {n}"})});
 },
 math(){
-  G.max++;const Q=[["2 + 2 = ؟",["4","22","5","3"],"4"],["نص اثنين، زائد اثنين = ؟",["2","3","1","4"],"3"],["ساعتين إلا ربع، كم دقيقة؟",["115","95","105","120"],"105"]];let r=0,good=0,tm;
-  frame(`<div class="card">${head("الحساب الخبيث","4 ثواني لكل سؤال، والأزرار ما تثبت مكانها 😈")}<div class="big" id="mq" style="font-size:40px">…</div><div class="timer"><i id="tb"></i></div><div class="swatches" id="ma"></div></div>`);
-  const ask=()=>{if(r>=Q.length){const ok=good>=2;return finish(ok,{msg:`جبت ${good} من 3. `+(ok?rnd(PRAISE):"الآلة الحاسبة زعلانة منك 🧮 "+rnd(BURN))})}
+  G.max++;const Q=[["2 + 2 = ؟",["4","22","5","3"],"4"],["نص اثنين، زائد اثنين = ؟",["2","3","1","4"],"3"],["ساعتين إلا ربع = كم دقيقة؟",["115","95","105","120"],"105"],["3 × 0 + 1 = ؟",["0","1","3","4"],"1"]];let r=0,good=0,tm,sh;
+  frame(`<div class="card">${head("الحساب الخبيث","4 ثواني لكل سؤال، والأزرار ما تثبت مكانها 😈")}<div class="big" id="mq" style="font-size:38px">…</div><div class="timer"><i id="tb"></i></div><div class="grid2" id="ma"></div></div>`);
+  say(fill("الآلة الحاسبة ممنوعة يا {n}"),"stop");
+  const ask=()=>{if(r>=Q.length)return finish(good>=3,{msg:`جبت ${good} من 4. `+(good>=3?rnd(PRAISE):"الآلة الحاسبة زعلانة منك يا {n} 🧮")});
     const [q,o,a]=Q[r++];$("#mq").textContent=q;
     const draw=()=>{$("#ma").innerHTML=shuffle(o).map(x=>`<button class="btn" data-v="${x}" style="margin:0">${x}</button>`).join("")};
-    draw();const sh=every(draw,900);
-    const bar=$("#tb");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width 4s linear";bar.style.width="0";
-    tm=later(()=>{clearInterval(sh);beep("bad");ask()},4000);
-    $("#ma").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;clearTimeout(tm);clearInterval(sh);if(b.dataset.v===a){good++;beep("tick")}else{beep("bad");buzz()}ask()};
-  };
-  later(ask,500);
+    draw();sh=every(draw,850);timerBar(4000);
+    tm=later(()=>{clearInterval(sh);SFX.bad();ask()},4000);
+    $("#ma").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;clearTimeout(tm);clearInterval(sh);if(b.dataset.v===a){good++;SFX.tick()}else{SFX.bad();buzz()}ask()}};
+  later(ask,600);
+},
+diff(){
+  G.max++;let taps=0,left=15,done=false;
+  frame(`<div class="card">${head("وين الفرق؟ 🔍","فيه فرق واحد بين الصورتين، اضغط عليه. معك 15 ثانية")}<div class="diff"><div class="p"><img src="${P("thumb")}" alt=""></div><div class="p"><img src="${P("thumb")}" alt=""></div></div><div class="timer"><i id="tb"></i></div><button class="btn" id="nd">ما فيه فرق!</button></div>`);
+  say(fill("الفرق واضح يا {n}، ركّز"),"think");timerBar(15000);
+  app.querySelectorAll(".p").forEach(p=>p.addEventListener("pointerdown",e=>{if(done)return;taps++;const r=p.getBoundingClientRect();const m=document.createElement("i");m.className="mark";m.style.left=(e.clientX-r.left)+"px";m.style.top=(e.clientY-r.top)+"px";p.appendChild(m);SFX.bad();buzz(60);if(taps%3===0)say(fill(rnd(["لا مو هنا 😂","برد… برد…","يا {n} الفرق يضحك عليك"])),"point","laugh",1500)}));
+  $("#nd").onclick=()=>{if(done)return;done=true;finish(true,{title:"ذكي! 🦊",msg:taps?`صح ما فيه فرق 😂 بس ضغطت ${taps} مرة قبل ما تنتبه يا {n}`:"صح، ما فيه فرق أصلًا! ما صدّقت عمو سلمان يا {n}، شاطر 😏"})};
+  every(()=>{left--;if(left<=0&&!done){done=true;finish(false,{title:"ما فيه فرق أصلًا! 😂",msg:`ضيعت 15 ثانية من عمرك يا {n} تدور على فرق مو موجود${taps?`، وضغطت ${taps} مرة`:""} 🤣`})}},1000);
 },
 nope(){
-  G.max++;let left=12,done=false;const lines=["اضغط بس مرة وحدة 🥺","ترا محد بيدري 🤫","فيه جائزة إذا ضغطت 🎁","الكل ضغط إلا أنت","يا شيخ اضغط، وش بيصير يعني؟","طيب لا تضغط… بس فكّر فيها 😏"];
-  frame(`<div class="card">${head("لا تضغط الزر الأحمر","بس اصبر 12 ثانية")}<div class="big" id="nc">12</div><button class="nope" id="nb">لا تضغط</button><p class="note" id="nl">ثق بنفسك</p></div>`);
-  $("#nb").onclick=()=>{if(done)return;done=true;finish(false,{title:"ضغطت!! 🤦",msg:"قلنا لك لا تضغط! ما قدرت تمسك نفسك "+(12-left)+" ثانية؟ 😂",emo:"🔴"})};
-  every(()=>{if(done)return;left--;$("#nc").textContent=left;if(left%2===0)$("#nl").textContent=rnd(lines);if(left<=0){done=true;finish(true,{title:"صمدت! 💪",msg:"أول مرة نشوف أحد يسمع الكلام. أكيد ما قريت التعليمات أصلًا 😏",emo:"🧘"})}},1000);
+  G.max++;let left=12,done=false;const lines=["اضغط بس مرة وحدة 🥺","ترا محد بيدري يا {n} 🤫","فيه جائزة إذا ضغطت 🎁","الكل ضغط إلا أنت يا {n}","وش بيصير يعني؟ اضغط","يا {n} أنا أسمح لك، اضغط 😇"];
+  frame(`<div class="card">${head("لا تضغط الزر الأحمر","بس اصبر 12 ثانية")}<div class="big" id="nc">12</div><button class="nope" id="nb">لا تضغط</button></div>`);
+  say(fill("الزر هذا حلو… مرة 😏"),"relax");
+  $("#nb").onclick=()=>{if(done)return;done=true;finish(false,{title:"ضغطت!! 🤦",msg:`قلنا لك لا تضغط يا {n}! ما قدرت تمسك نفسك ${12-left} ثانية؟ 😂`})};
+  every(()=>{if(done)return;left--;$("#nc").textContent=left;if(left%2===0)say(fill(rnd(lines)),rnd(["relax","finger","heart"]),"hop",1900);if(left<=0){done=true;finish(true,{title:"صمدت! 💪",msg:"أول مرة نشوف أحد يسمع الكلام. أكيد ما قريت التعليمات أصلًا يا {n} 😏"})}},1000);
+},
+tf(){
+  G.max++;const T=[["الشمس تطلع من الغرب",0],["الرياض عاصمة السعودية",1],["العنكبوت حشرة",0],["الطماطم فاكهة",1],["البطريق يطير",0],["١٠٠ أكبر من ٩٩",1],["القمر يضيء بنوره",0],["الحوت سمكة",0]];let r=0,good=0,tm;
+  frame(`<div class="card">${head("صح ولا خطأ؟ ⚡","جاوب بسرعة… وانتبه للأزرار")}<div class="big" id="tq" style="font-size:32px;min-height:84px">…</div><div class="timer"><i id="tb"></i></div><div class="row" id="tr"></div><p class="small" id="tc"></p></div>`);
+  say(fill("سهلة يا {n}… ولا؟"),"finger");
+  const next=()=>{if(r>=T.length)return finish(good>=6,{msg:`جبت ${good} من 8. `+(good>=6?rnd(PRAISE):"الأزرار لعبت عليك يا {n} 😂")});
+    const [q]=T[r++];$("#tq").textContent=q;$("#tc").textContent=`${r} من 8 · صح ${good}`;
+    const trick=r>2&&Math.random()<.6;
+    const yes=`<button class="btn ${trick?"main":"green"}" data-v="1">صح ✓</button>`,no=`<button class="btn ${trick?"green":"main"}" data-v="0">خطأ ✗</button>`;
+    $("#tr").innerHTML=yes+no;timerBar(3000);
+    if(trick)later(()=>{const w=$("#tr");if(w&&w.children.length===2)w.insertBefore(w.children[1],w.children[0])},700);
+    clearTimeout(tm);tm=later(()=>{SFX.bad();next()},3000)};
+  $("#tr").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;clearTimeout(tm);if(+b.dataset.v===T[r-1][1]){good++;SFX.tick()}else{SFX.bad();buzz()}next()};
+  later(next,700);
 },
 memory(){
-  G.max++;
-  frame(`<div class="card">${head("الذاكرة الخارقة","احفظ الأشياء الخمسة كويس! معك 6 ثواني")}<svg class="pic" viewBox="0 0 320 220"><rect width="320" height="220" fill="#7b3fe4"/><g font-size="46" text-anchor="middle"><text x="60" y="80">🍎</text><text x="160" y="70">🔑</text><text x="260" y="85">⌚</text><text x="100" y="175">🐱</text><text x="225" y="180">👓</text></g></svg><div class="big" id="mc">6</div></div>`);
-  let n=6;every(()=>{n--;const c=$("#mc");if(c)c.textContent=n;if(n===0){
-    frame(`<div class="card">${head("طيب… وش كان لون الخلفية؟","😈 ما سألناك عن الأشياء")}<div class="opts">${shuffle(["بنفسجي","أزرق","أخضر","وردي"]).map(x=>`<button class="btn" data-v="${x}">${x}</button>`).join("")}</div></div>`);
-    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.dataset.v==="بنفسجي";finish(ok,ok?{msg:"عيونك مثل الصقر 🦅… أو حظك حلو"}:{msg:"كانت بنفسجي! كنت مشغول تحفظ التفاحة؟ 🍎 "+rnd(BURN)})});
-    cleanup.forEach(f=>f());cleanup=[];
+  G.max++;const items=["red_apple","key","watch","glasses","cat"];const pos=[[6,10],[40,6],[72,14],[18,58],[58,56]];
+  frame(`<div class="card">${head("الذاكرة الخارقة 🧠","احفظ الأشياء الخمسة كويس! معك 6 ثواني")}<div class="mem" style="background:linear-gradient(135deg,#7b2ff7,#9d4edd)">${items.map((n,i)=>`<img src="${E(n)}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" alt="">`).join("")}</div><div class="big" id="mc">6</div></div>`);
+  say(fill("احفظ يا {n}، بسألك عنها"),"chest");
+  let n=6;every(()=>{n--;const c=$("#mc");if(c)c.textContent=n;if(n===0){stopAll();
+    frame(`<div class="card">${head("طيب… وش كان لون الخلفية؟ 😈","ما قلنا بنسألك عن الأشياء")}${opts(shuffle(["بنفسجي","أزرق","أخضر","وردي"]),"data-v")}</div>`);
+    say(fill("هههه ما توقعتها يا {n}؟"),"point","laugh");
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.textContent==="بنفسجي";finish(ok,ok?{msg:"عيونك مثل الصقر يا {n} 🦅… أو حظك حلو"}:{msg:"كانت بنفسجي! كنت مشغول تحفظ التفاحة يا {n}؟ 🍎"})});
   }},1000);
 },
 roach(){
-  G.max++;let hits=0,left=15,speed=900,done=false;
-  frame(`<div class="card">${head("امسك الصرصور! 🪳","اضغط عليه 5 مرات قبل 15 ثانية")}<p class="sub" id="rz">ضربات 0 من 5 · باقي 15</p><div class="arena" id="ar"><button class="roach" id="rr" aria-label="الصرصور" style="border:0;background:none;padding:0;left:120px;top:120px">${ROACH}</button></div></div>`);
+  G.max++;let hits=0,left=15,speed=900,done=false,mv;
+  frame(`<div class="card">${head("امسك الصرصور! 🪳","اضربه 5 مرات قبل 15 ثانية")}<p class="sub" id="rz">ضربات 0 من 5 · باقي 15</p><div class="arena" id="ar"><button class="roach" id="rr" aria-label="الصرصور" style="left:120px;top:120px"><img src="${E("cockroach")}" alt=""></button></div></div>`);
+  say(fill("هذا صاحبي، ما بتمسكه يا {n} 😂"),"stop");
   const ar=$("#ar"),rr=$("#rr");
-  const move=()=>{rr.style.left=Math.random()*(ar.clientWidth-74)+"px";rr.style.top=Math.random()*(ar.clientHeight-74)+"px";rr.style.transform=`rotate(${Math.floor(Math.random()*360)}deg)`};
-  let mv=every(move,speed);
+  const move=()=>{rr.style.left=Math.random()*(ar.clientWidth-78)+"px";rr.style.top=Math.random()*(ar.clientHeight-78)+"px";rr.style.transform=`rotate(${Math.floor(Math.random()*360)}deg)`};
+  mv=every(move,speed);
   const upd=()=>$("#rz").textContent=`ضربات ${hits} من 5 · باقي ${left}`;
   rr.addEventListener("pointerdown",e=>{e.preventDefault();if(done)return;
-    if(Math.random()<.3){beep("boing");move();$("#rz").textContent="هههه فاتك 😝";return}
-    hits++;beep("tick");buzz();upd();move();
-    if(hits>=5){done=true;return finish(true,{title:"مسكته! 🩴",msg:"الصرصور قدّم استقالته. بس ترا عنده إخوان 🪳🪳",emo:"🩴"})}
-    clearInterval(mv);speed=Math.max(380,speed-120);mv=every(move,speed);
-  });
-  every(()=>{if(done)return;left--;upd();if(left<=0){done=true;finish(false,{title:"هرب! 🪳",msg:`ضربته ${hits} مرات بس. الصرصور الحين يحكي عنك لأهله 😂`})}},1000);
+    if(Math.random()<.28){SFX.boing();move();say("هههه فاتك 😝","peace","laugh",1200);return}
+    hits++;SFX.pop();buzz(60);const r=ar.getBoundingClientRect(),sp=document.createElement("span");sp.className="splat";sp.textContent="💥";sp.style.left=(e.clientX-r.left-20)+"px";sp.style.top=(e.clientY-r.top-20)+"px";ar.appendChild(sp);setTimeout(()=>sp.remove(),700);
+    upd();move();
+    if(hits>=5){done=true;return finish(true,{title:"مسكته! 🩴",msg:"صاحبي قدّم استقالته… بس ترا عنده إخوان يا {n} 🪳🪳",pic:`<img src="${E("thong_sandal")}" style="width:90px" alt="">`})}
+    clearInterval(mv);speed=Math.max(360,speed-120);mv=every(move,speed)});
+  every(()=>{if(done)return;left--;upd();if(left<=0){done=true;finish(false,{title:"هرب! 🪳",msg:`ضربته ${hits} مرات بس. الصرصور الحين يحكي عنك لأهله يا {n} 😂`})}},1000);
+},
+lie(){
+  G.max++;const L=[["أنا أحب القهوة العربية ☕",0],["أنا عمري ما خسرت في البلوت 🃏",1],["أنا آكل كبسة كل جمعة 🍚",0]];
+  frame(`<div class="card lie">${head("اكتشف الكذبة 🤥","عمو سلمان بيقول 3 أشياء عن نفسه، وحدة منها كذب")}${opts(L.map(x=>x[0]))}</div>`);
+  say("وحدة منهم كذب… بس أنا ما أكذب 😇","chest");
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=L[+b.dataset.i][1]===1;finish(ok,ok?{title:"كشفتني! 😳",msg:"أي خسرت مرة… ومرتين… بس لا تقول لأحد يا {n} 🤫",p:"stop"}:{msg:"أنا أحب القهوة والكبسة، تشكك فيني يا {n}؟ الكذبة إني ما أخسر بلوت 🃏😂"})});
+},
+seq(){
+  G.max++;const Q=[["2، 4، 8، 16، ؟",["20","24","32","18"],"32"],["1، 1، 2، 3، 5، ؟",["7","8","6","9"],"8"],["ي، ف، م، أ، م، ي، ؟",["ي","ن","أ","س"],"ي"]];let r=0,good=0;
+  frame(`<div class="card">${head("كمّل التسلسل 🔢","3 أسئلة، شكلها سهلة 🙂")}<div class="big" id="sq" style="font-size:40px">…</div><div class="grid2" id="sa"></div></div>`);
+  say(fill("أرقام بسيطة يا {n}"),"think");
+  const ask=()=>{if(r>=Q.length)return finish(good>=2,{msg:`جبت ${good} من 3. `+(good>=2?rnd(PRAISE):"")+"<br><b>الأخير: أوائل الشهور، يناير فبراير مارس أبريل مايو يونيو… يوليو 📅</b>"});
+    const [q,o,a]=Q[r++];$("#sq").textContent=q;$("#sa").innerHTML=o.map(x=>`<button class="btn" data-v="${x}" style="margin:0">${x}</button>`).join("");
+    $("#sa").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;$("#sa").onclick=null;if(b.dataset.v===a){good++;SFX.tick()}else{SFX.bad();buzz()}later(ask,250)}};
+  ask();
 },
 loading(){
-  G.max++;let taps=0,phase=0;
-  frame(`<div class="card">${head("جاري تحميل المرحلة الجاية…","انتظر شوي")}<div class="loader"><i id="lb"></i></div><div class="big" id="lp" style="font-size:44px">0%</div><p class="note" id="ln">لا تلمس الشاشة عشان ما يخرب التحميل</p></div>`);
-  const tapper=()=>{taps++};document.addEventListener("pointerdown",tapper);cleanup.push(()=>document.removeEventListener("pointerdown",tapper));
-  let p=0;
-  const msgs=[["صار خطأ 🙃 نعيد التحميل من جديد",0],["أوه، النت قطع… نعيد 🤷",0]];
+  G.max++;let taps=0,phase=0,p=0;const stalled={};
+  frame(`<div class="card">${head("جاري تحميل المرحلة الجاية… ⏳","لا تلمس الشاشة عشان ما يخرب التحميل")}<div class="loader"><i id="lb"></i></div><div class="big" id="lp" style="font-size:46px">0%</div><p class="note" id="ln">عمو سلمان يحمّل لك المرحلة…</p></div>`);
+  $("#sv").hidden=true;
+  say("لحظة… أحمّل لك 😴","desk","zz",0);
+  const tapper=()=>{taps++;if(taps%3===0){say(fill(rnd(["لا تزعجني يا {n}! 😠","قلت لك لا تلمس!","يا {n} خلني أنام… أقصد أحمّل"])),"stop","hop",1600);later(()=>pose(phase<2?"desk":"sofa","zz"),1700)}};
+  later(()=>{document.addEventListener("pointerdown",tapper)},300);cleanup.push(()=>document.removeEventListener("pointerdown",tapper));
+  const stalls=[37,64,88];
+  const msgs=["صار خطأ 🙃 نعيد التحميل من الصفر","النت قطع عند عمو سلمان… نعيد 🤷"];
   const step=()=>{
-    if(p<99){p+=Math.random()<.5?1:3;p=Math.min(p,99)}
+    if(p<99)p+=1;
     $("#lb").style.width=p+"%";$("#lp").textContent=p+"%";
+    if(stalls.includes(p)&&!stalled[phase+"-"+p]){stalled[phase+"-"+p]=1;return later(step,1800)}
     if(p>=99){
-      if(phase<2){const m=msgs[phase];phase++;later(()=>{$("#ln").textContent=m[0];p=0;beep("bad");later(loop,900)},1600);return}
-      later(()=>{$("#lb").style.width="100%";$("#lp").textContent="100%";const ok=taps<=3;
-        finish(ok,ok?{title:"صبور! نادر 🧘",msg:"تحمّلت التحميل مرتين وما لمست الشاشة. أنت تعيش وين؟ 😂"}:{title:"صبرك خلص 😤",msg:`لمست الشاشة ${taps} مرة! ترا الشاشة ما لها ذنب 📱 التحميل كان وهمي أصلًا 😂`})},1200);return}
-    later(step,60);
+      if(phase<2){$("#ln").textContent=msgs[phase];phase++;SFX.bad();say(rnd(["أوبس 😅","ههه عيد","معليش 🙃"]),phase===2?"sofa":"desk","zz",2000);return later(()=>{p=0;step()},2500)}
+      $("#ln").textContent="99%… 99%… 99%…";return later(()=>{$("#lb").style.width="100%";$("#lp").textContent="100%";pose("yawn","nod");
+        later(()=>{const ok=taps<=3;finish(ok,ok?{title:"صبور! نادر 🧘",msg:"تحمّلت التحميل ثلاث مرات وما لمست الشاشة يا {n}. أنت تعيش وين؟ 😂",p:"yawn"}:{title:"صبرك خلص 😤",msg:`لمست الشاشة ${taps} مرة يا {n}! ترا التحميل وهمي أصلًا، كنت نايم 😴`,p:"yawn"})},1600)},3500)}
+    later(step,130);
   };
-  const loop=()=>step();later(loop,500);
+  later(step,800);
+},
+type(){
+  G.max++;const target=Array.from(NAME||"سلمان").filter(c=>c.trim());let typed=[],left=30,done=false;
+  const decoys=Array.from("ابتثجحخدذرزسشصضطظعغفقكلمنهوي").filter(c=>!target.includes(c));
+  const keys=()=>shuffle([...new Set(target),...shuffle(decoys).slice(0,Math.max(3,12-new Set(target).size))]);
+  frame(`<div class="card">${head("اكتب اسمك ✍️","بس اسمك… لو تعرفه 😏 معك 30 ثانية")}<div class="typed" id="ty">&nbsp;</div><div class="timer"><i id="tb"></i></div><div class="keys" id="kb"></div><div class="row" style="margin-top:8px"><button class="btn" id="bk">⌫ امسح</button></div></div>`);
+  say(fill("الحروف تتلخبط شوي يا {n} 😇"),"computer","hop");timerBar(30000);
+  const draw=()=>{$("#kb").innerHTML=keys().map(c=>`<button class="btn" data-k="${esc(c)}">${esc(c)}</button>`).join("");$("#ty").textContent=typed.join("")||" "};
+  draw();
+  $("#kb").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||done)return;typed.push(b.dataset.k);SFX.tick();draw();
+    if(typed.join("")===target.join("")){done=true;finish(true,{msg:"عرفت تكتب اسمك يا {n}! نبي نعطيك شهادة ✍️🎓"})}
+    else if(typed.length>=target.length+3){typed=[];draw();say("ههه غلط، عيد من الأول 😂","point","laugh",1500);SFX.bad()}};
+  $("#bk").onclick=()=>{typed.pop();draw()};
+  every(()=>{left--;if(left<=0&&!done){done=true;finish(false,{title:"ما عرفت تكتب اسمك! 🤦",msg:"30 ثانية يا {n} وما قدرت تكتب اسمك؟ وش بقى؟ 😂"})}},1000);
+},
+biggest(){
+  G.max++;let r=0,good=0,tm,best;
+  frame(`<div class="card">${head("اختر الرقم الأكبر 🔢","3 ثواني لكل جولة")}<div class="timer"><i id="tb"></i></div><div class="nums" id="nm"></div><p class="small" id="nc"></p></div>`);
+  say(fill("الكبير كبير يا {n}… ولا؟"),"finger");
+  const next=()=>{if(r>=5)return finish(good>=4,{msg:`جبت ${good} من 5. `+(good>=4?rnd(PRAISE):"الحجم يخدع يا {n} 😂")});
+    r++;const ns=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4);best=Math.max(...ns);const sorted=[...ns].sort((a,b)=>a-b);
+    $("#nm").innerHTML=ns.map(n=>`<button class="btn" data-v="${n}" style="font-size:${26+(3-sorted.indexOf(n))*22}px">${n}</button>`).join("");
+    $("#nc").textContent=`${r} من 5 · صح ${good}`;timerBar(3000);clearTimeout(tm);tm=later(()=>{SFX.bad();next()},3000)};
+  $("#nm").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;clearTimeout(tm);if(+b.dataset.v===best){good++;SFX.tick()}else{SFX.bad();buzz()}next()};
+  later(next,700);
 },
 press(){
   G.max++;let n=0,round=0;
-  frame(`<div class="card">${head("اضغط الزر 50 مرة","سهلة، عدّ معنا")}<div class="score" id="pn">0</div><button class="nope" id="pb" style="background:var(--blue);box-shadow:0 8px 0 #0f4a80">اضغط!</button><p class="note" id="pl">يلا!</p></div>`);
-  $("#pb").onclick=()=>{
-    n++;$("#pn").textContent=n;beep("tick");
-    if(n===49&&round===0){round=1;n=0;$("#pn").textContent=0;$("#pl").textContent="أوبس 😬 انمسح العداد… عيد";beep("bad");buzz();raise(5,3)}
-    else if(n===49&&round===1){$("#pb").disabled=true;finish(true,{title:"خلاص يكفي 😂",msg:"صدقت إنك بتضغط 50؟ ضغطت 98 مرة على زر ما يسوي شي. احترامي لإصبعك 🫡",emo:"👆"})}
-    else if(n%10===0)$("#pl").textContent=rnd(["كمّل كمّل 💪","إصبعك تعب؟","قربت… ولا؟ 😏","ما شاء الله عليك"]);
-  };
+  frame(`<div class="card">${head("اضغط الزر 50 مرة 👆","سهلة، عدّ معنا")}<div class="score" id="pn">0</div><button class="nope blueb" id="pb">اضغط!</button></div>`);
+  say(fill("50 بس يا {n}، يلا"),"thumb");
+  $("#pb").onclick=()=>{n++;$("#pn").textContent=n;SFX.tick();
+    if(n===49&&round===0){round=1;n=0;$("#pn").textContent=0;SFX.bad();buzz();raise(3,2);say("أوبس 😬 انمسح العداد… عيد","point","laugh",2400)}
+    else if(n===49&&round===1){$("#pb").disabled=true;finish(true,{title:"خلاص يكفي 😂",p:"chest",msg:"ضغطت 98 مرة يا {n} على زر ما يسوي شي…<br><b>لو استغفرت 50 مرة كان أحسن لك 🤲</b>"})}
+    else if(n%10===0)say(fill(rnd(["كمّل يا {n} 💪","إصبعك تعب؟","قربت… ولا؟ 😏","ما شاء الله عليك"])),"thumb","hop",1300)};
+},
+hold(){
+  G.max++;let t0=0,raf=0,tries=0,done=false,shown=false,warned=false;const need=8000;
+  frame(`<div class="card">${head("اضغط مطوّل 8 ثواني ✋","لو شلت إصبعك يرجع من الصفر. معك 3 محاولات")}<button class="hold" id="hd"><span id="hs">اضغط<br>ولا تشيل</span></button><p class="small" id="ht">المحاولة 1 من 3</p></div>`);
+  say(fill("ثماني ثواني يا {n}، سهلة… لو ما أزعجتك 😈"),"relax");
+  const hd=$("#hd");
+  const tick=()=>{const el=Date.now()-t0,p=Math.min(100,el/need*100);hd.style.setProperty("--p",p+"%");$("#hs").textContent=(Math.max(0,(need-el)/1000)).toFixed(1);
+    if(el>3000&&!shown){shown=true;const f=document.createElement("div");f.className="fake";f.innerHTML=`<img src="${E("mobile_phone")}" alt=""><div><b>رسالة جديدة 📩</b><br>${N()} تعال بسرعة!! 🚨</div>`;document.body.appendChild(f);later(()=>f.remove(),2500);SFX.pop();buzz(300)}
+    if(el>5500&&!warned){warned=true;say(fill("يا {n} شيل إصبعك، فيه أحد يناديك!"),"point","hop",1500)}
+    if(el>=need){done=true;cancelAnimationFrame(raf);return finish(true,{title:"صبرت! 🧘",msg:"ما أثرت فيك الرسالة يا {n}؟ قلبك حجر 🪨"})}
+    raf=requestAnimationFrame(tick)};
+  hd.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();try{hd.setPointerCapture(e.pointerId)}catch(_){}t0=Date.now();shown=false;warned=false;raf=requestAnimationFrame(tick)});
+  const up=()=>{if(done||!t0)return;cancelAnimationFrame(raf);t0=0;tries++;hd.style.setProperty("--p","0%");$("#hs").innerHTML="اضغط<br>ولا تشيل";SFX.bad();
+    if(tries>=3){done=true;return finish(false,{title:"شلت إصبعك! 😂",msg:"ثلاث محاولات يا {n} وما قدرت تمسك 8 ثواني؟ 🫠"})}
+    $("#ht").textContent=`المحاولة ${tries+1} من 3`;say("ههه شلته 😂 عيد","peace","laugh",1500)};
+  hd.addEventListener("pointerup",up);hd.addEventListener("pointercancel",up);
+  hd.addEventListener("contextmenu",e=>e.preventDefault());
+  cleanup.push(()=>{cancelAnimationFrame(raf);document.querySelector(".fake")?.remove()});
+},
+count(){
+  G.max++;const sheep=6+Math.floor(Math.random()*3),ele=3;
+  const items=shuffle([...Array(sheep).fill("ewe"),...Array(ele).fill("elephant")]);
+  frame(`<div class="card">${head("عدّ الخرفان بسرعة! 🐑","معك 3 ثواني")}<div class="scatter">${items.map((n,i)=>`<img src="${E(n)}" style="left:${(i%4)*24+Math.random()*6}%;top:${Math.floor(i/4)*32+Math.random()*8}%" alt="">`).join("")}</div></div>`);
+  say(fill("عدّ الخرفان يا {n}!"),"finger");
+  later(()=>{
+    frame(`<div class="card">${head("كم فيل كان فيه؟ 🐘","😈 كنت تعد الخرفان؟")}${opts(["2","3","4","5"],"data-v")}</div>`);
+    say(fill("هههه سألتك عن الفيلة يا {n}"),"point","laugh");
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.textContent==="3";finish(ok,ok?{msg:"عدّيت الفيلة بعد؟ أنت مو طبيعي يا {n} 🐘"}:{msg:"كانوا 3 فيلة! وأنت مشغول تعد الخرفان يا {n} 🐑😂"})})},3000);
+},
+watch(){
+  G.max++;
+  frame(`<div class="card">${head("سؤال عن عمو سلمان 👀","كان قدامك طول اللعبة")}<div class="q" style="font-size:26px">ساعة عمو سلمان في أي يد؟</div>${opts(["اليمين","اليسار","ما يلبس ساعة"])}</div>`);
+  hush();host.hidden=true;
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{host.hidden=false;const ok=+b.dataset.i===1;finish(ok,ok?{p:"heart",msg:"تراقبني يا {n}؟ 😳 حبيت الاهتمام ❤️"}:{p:"cross",msg:"في اليسار! كنت قدامك طول الوقت يا {n} وما انتبهت لي؟ زعلت 😤"})});
 },
 fake(){
-  frame(`<div class="card" style="text-align:center"><div class="emo">🎉</div><div class="q">مبروووك!</div><p>أنت الشخص رقم <b>1,000,000</b> اللي يوصل هنا!<br>ربحت جوال جديد 📱</p><button class="btn main" id="fk">استلم جائزتك الحين 🎁</button></div>`);
-  $("#fk").onclick=()=>finish(null,{title:"أمزح 😂",msg:"وش جوال جديد؟ ترا هذي لعبة ترفع الضغط مو مسابقة. الجائزة إنك خلّصت 🏅",emo:"🤡"});
+  frame(`<div class="card" style="text-align:center"><img src="${E("party_popper")}" style="width:110px" alt=""><div class="q">مبروووك يا ${N()}!</div><p>أنت الشخص رقم <b>1,000,000</b> اللي يوصل هنا!<br>ربحت آيفون جديد 📱</p><button class="btn main" id="fk">استلم جائزتك الحين 🎁</button></div>`);
+  confetti();say(fill("مبروك يا {n}! تستاهل 🥳"),"heart");
+  $("#fk").onclick=()=>finish(null,{title:"أمزح 😂",p:"point",msg:"وش آيفون يا {n}؟ هذي لعبة ترفع الضغط مو مسابقة 🤡",pic:`<img src="${E("clown_face")}" style="width:90px" alt="">`});
+},
+final(){
+  G.max++;
+  frame(`<div class="card">${head("آخر شي! 🏁","اضغط الزر <b>الأخضر</b> عشان تشوف نتيجتك")}<button class="btn green" data-v="g">الأحمر</button><button class="btn main" data-v="r">الأخضر</button><button class="btn blue" data-v="b">الأصفر</button></div>`);
+  say(fill("الأخضر يا {n}، لا تخربها بالآخر"),"thumb");
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=b.dataset.v==="g";finish(ok,ok?{msg:"ضغطت اللون مو الكلمة يا {n}. تعلمت أخيرًا 🎓"}:{msg:"الزر الأخضر هو اللي مكتوب عليه «الأحمر» يا {n} 😂 خربتها بآخر ثانية"})});
 }
 };
 
-/* ---------- النتيجة ---------- */
 function title(sc,mx){const p=sc/mx;
-  if(p<.25)return["مدير عام الغلطات 🤡","الكل ضحك، وأولهم الصرصور"];
-  if(p<.5)return["نص ذكي، نص سمكة 🐟","نشتري لك نظارة؟"];
-  if(p<.75)return["مقبول بشرط النظارة 👓","فيك خير، بس على خفيف"];
-  if(p<1)return["ذكي بس مستعجل 🏃","لو صبرت شوي كان صرت عبقري"];
-  return["عبقري مشكوك فيه 🕵️","كاملة؟ أكيد غشّيت"]}
+  if(p<.25)return["مدير عام الغلطات 🤡","عمو سلمان ضحك عليك لين دمّعت عيونه","point"];
+  if(p<.45)return["نص ذكي، نص سمكة 🐟","نشتري لك نظارة؟","peace"];
+  if(p<.65)return["مقبول بشرط النظارة 👓","فيك خير، بس على خفيف","think"];
+  if(p<.85)return["ذكي بس مستعجل 🏃","لو صبرت شوي كان صرت عبقري","thumb"];
+  return["عبقري مشكوك فيه 🕵️","أكيد غشّيت… بس برافو","heart"]}
 function results(){
-  const sv=document.querySelector(".save");if(sv)sv.hidden=true;
-  $("#pg").style.width="100%";
-  const [t,s]=title(G.score,G.max);
-  const angle=Math.max(-80,Math.min(80,(G.sys-150)*1.6));
+  stopAll();$("#sv").hidden=true;$("#pg").style.width="100%";
+  const [t,s,hp]=title(G.score,G.max);
+  const angle=Math.max(-80,Math.min(80,(G.sys-150)*1.3));
   const link=location.origin+location.pathname;
-  const share=`لعبت «ارفع ضغطك» 😤\nنتيجتي ${G.score} من ${G.max} ولقبي: ${t}\nضغطي وصل ${G.sys}/${G.dia} 🩺${G.saves?`\nوضغطت «احفظ تقدمك» ${G.saves} مرة 🤦`:""}\nتقدر تجيب أكثر مني؟\n${link}`;
+  const share=`عمو سلمان رفع ضغطي 😤\nأنا ${NAME||"لاعب"}، نتيجتي ${G.score} من ${G.max} ولقبي: ${t}\nضغطي وصل ${G.sys}/${G.dia} 🩺${G.saves?`\nوضغطت «احفظ تقدمك» ${G.saves} مرة 🤦`:""}\nتقدر تجيب أكثر مني؟ 👇\n${link}`;
   store.set("dg_best",Math.max(store.get("dg_best",0),G.score));
-  frame(`<div class="card" style="text-align:center"><p class="small" style="margin:0">نتيجتك</p><div class="score">${G.score}/${G.max}</div><h1 style="color:var(--red)">${t}</h1><p>${s}</p>
-    <div class="hero">${GAUGE}</div><p><b>ضغطك وصل ${G.sys}/${G.dia}</b> ${G.sys>=170?"🚑 نادوا الإسعاف":G.sys>=145?"🩺 خذ نفس":"😌 بارد أعصاب"}</p>
-    ${G.saves?`<p class="note">ضغطت «احفظ تقدمك» ${G.saves} مرة وما انحفظ شي 😂</p>`:`<p class="note">ما ضغطت «احفظ تقدمك» ولا مرة. شكلك ذيب 🐺</p>`}
-    <button class="btn main" id="wa">تحدّى أهلك وأصحابك بالواتساب</button>
-    <div class="row"><button class="btn" id="cp">انسخ النتيجة</button><button class="btn" id="again">العب مرة ثانية</button></div></div>`);
-  document.querySelector(".save").hidden=true;
-  setTimeout(()=>{const n=document.querySelector(".needle");if(n)n.style.transform=`rotate(${angle}deg)`},200);
+  app.innerHTML=`<div class="card" style="text-align:center;margin-top:100px"><img class="hop" src="${P(hp)}" style="height:190px;margin:-110px auto 0;display:block;filter:drop-shadow(0 10px 14px #0005)" alt="عمو سلمان"><p class="small" style="margin:0">${N()}، نتيجتك</p><div class="score">${G.score}/${G.max}</div><h1 style="color:var(--red);font-size:34px">${t}</h1><p>${s}</p>
+    <svg class="gauge" viewBox="0 0 300 180" aria-hidden="true"><path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#eee" stroke-width="26" stroke-linecap="round"/><path d="M30 160 A120 120 0 0 1 90 56" fill="none" stroke="#16a34a" stroke-width="26" stroke-linecap="round"/><path d="M90 56 A120 120 0 0 1 210 56" fill="none" stroke="#f4b400" stroke-width="26"/><path d="M210 56 A120 120 0 0 1 270 160" fill="none" stroke="#ef233c" stroke-width="26" stroke-linecap="round"/><g id="ndl" style="transform-origin:150px 160px;transform:rotate(-80deg);transition:transform 1.6s cubic-bezier(.5,-0.5,.3,1.6)"><path d="M150 160 L143 152 L150 50 L157 152Z" fill="#1d1b26"/></g><circle cx="150" cy="160" r="15" fill="#ef233c"/></svg>
+    <p><b>ضغطك وصل ${G.sys}/${G.dia}</b> ${G.sys>=180?"🚑 نادوا الإسعاف":G.sys>=150?"🩺 خذ نفس عميق":"😌 أعصابك باردة"}</p>
+    ${G.saves?`<p class="note">ضغطت «احفظ تقدمك» ${G.saves} مرة وما انحفظ شي 😂</p>`:`<p class="note">ما ضغطت «احفظ» ولا مرة. شكلك ذيب 🐺</p>`}
+    <button class="btn green" id="wa">تحدّى أهلك وأصحابك بالواتساب</button>
+    <div class="row"><button class="btn" id="cp">شارك النتيجة</button><button class="btn" id="again">العب مرة ثانية</button></div></div>`;
+  host.hidden=true;window.scrollTo(0,0);
+  setTimeout(()=>{const n=$("#ndl");if(n)n.style.transform=`rotate(${angle}deg)`},300);
+  if(G.score/G.max>=.65){confetti();SFX.good()}else{SFX.laugh();burst(["face_with_tears_of_joy","rolling_on_the_floor_laughing"],12)}
   $("#wa").onclick=()=>{const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(share);a.target="_blank";a.rel="noopener";a.click()};
   $("#cp").onclick=async()=>{try{if(navigator.share){await navigator.share({text:share});return}await navigator.clipboard.writeText(share);$("#cp").textContent="انتسخت ✓"}catch(e){}};
   $("#again").onclick=()=>{G={i:0,score:0,max:0,sys:120,dia:80,saves:0};setBP();start()};
-  beep(G.score>=G.max*.75?"good":"bad");
 }
 
-/* ---------- البداية ---------- */
 function start(){
-  cleanup.forEach(f=>f());cleanup=[];
-  const sv=document.querySelector(".save");if(sv)sv.hidden=true;
-  $("#pg").style.width="0";
+  stopAll();$("#sv").hidden=true;$("#pg").style.width="0";host.hidden=true;$("#ttl").textContent="ارفع ضغطك 😤";
   const best=store.get("dg_best",null);
-  const back=prevSaves?rnd([`المرة اللي فاتت ضغطت «احفظ تقدمك» ${prevSaves} مرة وما انحفظ شي 😂 عسى تعلّمت؟`,`أهلًا بعودتك! سجلك عندنا: ${prevSaves} محاولة حفظ فاشلة 📝`,`رجعت؟ لا تقول إنك جاي تحفظ تقدمك مرة ثانية 🙄 (${prevSaves} مرة قبل)`]):(visits?"رجعت؟ شكلك تحب الإهانة 😏":"");
-  app.innerHTML=`<div class="hero">${GAUGE}<h1 style="font-size:46px;color:var(--red)">ارفع ضغطك</h1><p>15 مرحلة سهلة جدًا…<br>على الأقل هذا اللي نقوله 😈</p></div>
-   ${back?`<p class="note">${back}</p>`:""}${best!=null?`<p class="small">أفضل نتيجة لك: ${best}</p>`:""}
-   <button class="btn main" id="go">ابدأ (لو تتحمل)</button>
-   <p class="small">نصيحة: شغّل الصوت 🔊 وخلّ أحد يشوف وجهك وأنت تلعب</p>`;
-  $("#go").onclick=()=>{visits++;store.set("dg_visits",visits);G.i=0;run()};
+  const back=prevSaves?rnd([`المرة اللي فاتت ضغطت «احفظ تقدمك» ${prevSaves} مرة وما انحفظ شي 😂 عسى تعلّمت؟`,`أهلًا بعودتك! سجلك عندي: ${prevSaves} محاولة حفظ فاشلة 📝`,`رجعت؟ لا تقول إنك جاي تحفظ تقدمك مرة ثانية 🙄 (${prevSaves} مرة قبل)`]):(visits?"رجعت؟ شكلك تحب الإهانة 😏":"");
+  app.innerHTML=`<div class="hero"><img class="salman enter" src="${P("wave")}" alt="عمو سلمان"></div>
+   <div class="card" style="text-align:center"><h1 style="font-size:40px;color:var(--red)">ارفع ضغطك</h1><p style="margin-top:0">السلام عليكم! أنا <b>عمو سلمان</b> 👋<br>عندي لك 30 مرحلة سهلة جدًا… على الأقل هذا اللي أقوله 😈</p>
+   ${back?`<p class="note">${esc(back)}</p>`:""}
+   <label for="nm" class="small">وش اسمك؟ عشان أعرف مين أتمسخر عليه</label>
+   <input class="name" id="nm" maxlength="14" placeholder="اسمك هنا" value="${esc(NAME)}">
+   <button class="btn main" id="go">ابدأ (لو تتحمل) 😤</button>
+   ${best!=null?`<p class="small">أفضل نتيجة لك: ${best}</p>`:""}<p class="small">شغّل الصوت 🔊 وخلّ أحد يشوف وجهك وأنت تلعب</p></div>`;
+  $("#go").onclick=()=>{
+    const v=$("#nm").value.trim().slice(0,14);
+    if(!v){const i=$("#nm");i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");i.focus();return}
+    NAME=v;store.set("dg_name",NAME);visits++;store.set("dg_visits",visits);
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
+    $("#ttl").textContent="عمو سلمان × "+NAME;
+    G={i:0,score:0,max:0,sys:120,dia:80,saves:0};setBP();
+    run();
+    say(fill("أهلًا {n}… شكلك تحسب نفسك ذكي. نشوف 😏"),"chest","enter",3200);
+  };
 }
 setBP();start();
 }
